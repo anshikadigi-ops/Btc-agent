@@ -1,0 +1,13 @@
+{
+  "version": "v2.1-ICT-Sniper",
+  "balance": 10000.0,
+  "open_trade": null,
+  "pending_setup": null,
+  "shadow_trades": [],
+  "last_trade_date_ist": "",
+  "last_bos_candle": "",
+  "wins": 0,
+  "losses": 0,
+  "total_signals": 0,
+  "report_sent_50": false
+}
