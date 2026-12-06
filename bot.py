@@ -11,14 +11,16 @@ if os.path.exists(STATE_FILE):
 else:
     state = {"balance": 11271.23, "open_trade": None, "wins": 0, "losses": 0}
 
-TELEGRAM_TOKEN = os.environ["TELEGRAM_TOKEN"]
-CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
-client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+TELEGRAM_TOKEN = os.environ["TELEGRAM_TOKEN"].strip()
+CHAT_ID = os.environ["TELEGRAM_CHAT_ID"].strip()
+client = genai.Client(api_key=os.environ["GEMINI_API_KEY"].strip())
 
 def send_tg(msg):
-    url = f"https://telegram.org{TELEGRAM_TOKEN}/sendMessage"
+    host = "api.telegram.org"
+    url = f"https://{host}/bot{TELEGRAM_TOKEN}/sendMessage"
     r = requests.post(url, json={"chat_id": CHAT_ID, "text": msg})
-    print("Telegram:", r.status_code)
+    print("Telegram:", r.status_code, r.text)
+
 
 # 2. Fetch Live BTC Data via Yahoo Finance (Never Blocks)
 btc = yf.Ticker("BTC-USD")
