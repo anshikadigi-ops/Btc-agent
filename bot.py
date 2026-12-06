@@ -19,11 +19,12 @@ def send_tg(msg):
     r = requests.post(url, json={"chat_id": CHAT_ID, "text": msg})
     print("Telegram status:", r.status_code, r.text)
 
-# 2. Fetch Live BTC Data from Kraken API (Works Globally without Block)
+# 2. Fetch Live BTC Data from Kraken API
 def get_klines(interval_min, limit=100):
-    url = f"https://kraken.com{interval_min}"
-    res = requests.get(url).json()
-    pair_key = list(res["result"].keys())[0]
+    base_url = "https://kraken.com"
+    query_params = {"pair": "XBTUSD", "interval": interval_min}
+    res = requests.get(base_url, params=query_params).json()
+    pair_key = [k for k in res["result"].keys() if k != "last"][0]
     data = res["result"][pair_key][-limit:]
     df = pd.DataFrame(data, columns=["time","open","high","low","close","vwap","vol","count"])
     for col in ["open","high","low","close"]:
