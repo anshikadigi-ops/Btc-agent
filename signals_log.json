@@ -93,5 +93,54 @@
   ],
   "time_ist": "2026-12-07 21:19:54 IST",
   "version": "v2.1-ICT-Sniper"
+ },
+ {
+  "id": "SIG-2",
+  "status": "MISSED",
+  "reason": "BOS_INVALIDATED",
+  "counts_as_signal": true,
+  "direction": "BUY",
+  "bos_level": 47447.56,
+  "impulse": {
+   "tf": "1m",
+   "time": "2026-12-07 15:33:00+00:00",
+   "body": 140.04,
+   "atr": 115.39
+  },
+  "fvg_zone": [
+   47318.68,
+   47355.39
+  ],
+  "hypothetical_entry": 47584.85,
+  "hypothetical_outcome": "PENDING",
+  "note": "hypothetical = BOS ke baad market entry, fixed 1:2",
+  "time_ist": "2026-12-07 22:24:08 IST",
+  "version": "v2.1-ICT-Sniper"
+ },
+ {
+  "id": "EVT-1796662448",
+  "status": "NO_SETUP",
+  "reason": "BOS mila par impulse+untouched FVG nahi",
+  "counts_as_signal": false,
+  "direction": "BUY",
+  "bos_level": 47458.01,
+  "diag": {
+   "3m": {
+    "candles_scanned": 12,
+    "not_impulsive": 12,
+    "wrong_direction": 0,
+    "fvg_too_small": 0,
+    "fvg_already_touched": 0
+   },
+   "1m": {
+    "candles_scanned": 38,
+    "not_impulsive": 35,
+    "wrong_direction": 1,
+    "fvg_too_small": 0,
+    "fvg_already_touched": 2
+   }
+  },
+  "time_ist": "2026-12-07 22:24:08 IST",
+  "version": "v2.1-ICT-Sniper"
  }
 ]
