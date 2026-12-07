@@ -112,10 +112,11 @@
    47355.39
   ],
   "hypothetical_entry": 47584.85,
-  "hypothetical_outcome": "PENDING",
+  "hypothetical_outcome": "LOSS",
   "note": "hypothetical = BOS ke baad market entry, fixed 1:2",
   "time_ist": "2026-12-07 22:24:08 IST",
-  "version": "v2.1-ICT-Sniper"
+  "version": "v2.1-ICT-Sniper",
+  "hypothetical_outcome_pnl": -52.83
  },
  {
   "id": "EVT-1796662448",
@@ -141,6 +142,32 @@
    }
   },
   "time_ist": "2026-12-07 22:24:08 IST",
+  "version": "v2.1-ICT-Sniper"
+ },
+ {
+  "id": "EVT-1796666144",
+  "status": "NO_SETUP",
+  "reason": "BOS mila par impulse+untouched FVG nahi",
+  "counts_as_signal": false,
+  "direction": "BUY",
+  "bos_level": 47458.01,
+  "diag": {
+   "3m": {
+    "candles_scanned": 12,
+    "not_impulsive": 12,
+    "wrong_direction": 0,
+    "fvg_too_small": 0,
+    "fvg_already_touched": 0
+   },
+   "1m": {
+    "candles_scanned": 39,
+    "not_impulsive": 34,
+    "wrong_direction": 2,
+    "fvg_too_small": 0,
+    "fvg_already_touched": 3
+   }
+  },
+  "time_ist": "2026-12-07 23:25:44 IST",
   "version": "v2.1-ICT-Sniper"
  }
 ]
