@@ -199,8 +199,11 @@ def detect_bos(m15c):
     return None
 
 
-def find_impulse_fvg(df, direction, tf, min_time, lookback):
+def find_impulse_fvg(df, direction, tf, min_time, lookback, stats=None):
     """Tez (impulsive) candle + uske peeche bana BAND, untouched FVG."""
+    st = stats if stats is not None else {}
+    for k in ("candles_scanned", "not_impulsive", "wrong_direction", "fvg_too_small", "fvg_already_touched"):
+        st.setdefault(k, 0)
     if len(df) < 30:
         return None
     atr = atr_series(df)
@@ -211,29 +214,36 @@ def find_impulse_fvg(df, direction, tf, min_time, lookback):
         a = atr.iloc[i]
         if pd.isna(a):
             continue
+        st["candles_scanned"] += 1
         o, h, l, c = (float(df[x].iloc[i]) for x in ("Open", "High", "Low", "Close"))
         body, rng = abs(c - o), h - l
         if rng <= 0 or body < IMPULSE_BODY_ATR * a or body < IMPULSE_BODY_RANGE * rng:
+            st["not_impulsive"] += 1
             continue
         if direction == "BUY" and c > o:
             gap_low = float(df["High"].iloc[i - 1])
             gap_high = float(df["Low"].iloc[i + 1])
             if gap_high - gap_low < ENTRY_FVG_MIN_ATR * a:
+                st["fvg_too_small"] += 1
                 continue
             later = df["Low"].iloc[i + 2:]
             if len(later) and float(later.min()) <= gap_high:
+                st["fvg_already_touched"] += 1
                 continue  # zone pehle hi touch ho chuka
             sl_base = l
         elif direction == "SELL" and c < o:
             gap_high = float(df["Low"].iloc[i - 1])
             gap_low = float(df["High"].iloc[i + 1])
             if gap_high - gap_low < ENTRY_FVG_MIN_ATR * a:
+                st["fvg_too_small"] += 1
                 continue
             later = df["High"].iloc[i + 2:]
             if len(later) and float(later.max()) >= gap_low:
+                st["fvg_already_touched"] += 1
                 continue
             sl_base = h
         else:
+            st["wrong_direction"] += 1
             continue
         return {
             "tf": tf,
@@ -535,14 +545,16 @@ def detect_setup(df_m1c, df_m3c, df_m15c):
     bos_close = bos["candle"] + pd.Timedelta(minutes=15)
     min_time = bos["candle"] - pd.Timedelta(minutes=15)
 
-    found = find_impulse_fvg(df_m3c, d, "3m", min_time, 30)
+    diag3, diag1 = {}, {}
+    found = find_impulse_fvg(df_m3c, d, "3m", min_time, 30, diag3)
     if not found:
-        found = find_impulse_fvg(df_m1c, d, "1m", min_time, 90)
+        found = find_impulse_fvg(df_m1c, d, "1m", min_time, 90, diag1)
     if not found:
         log_decision({
             "id": f"EVT-{int(now_utc().timestamp())}", "status": "NO_SETUP",
             "reason": "BOS mila par impulse+untouched FVG nahi", "counts_as_signal": False,
             "direction": d, "bos_level": bos["level"],
+            "diag": {"3m": diag3, "1m": diag1},
         })
         return
 
