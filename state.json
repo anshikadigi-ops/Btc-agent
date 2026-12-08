@@ -3,30 +3,7 @@
   "balance": 9979.52,
   "open_trade": null,
   "pending_setup": null,
-  "shadow_trades": [
-    {
-      "log_id": "SIG-9",
-      "direction": "BUY",
-      "entry": 47624.12,
-      "sl": 47424.12,
-      "tp": 47873.5,
-      "sl_pts": 200.0,
-      "tp_pts": 249.38,
-      "since": "2026-12-08 13:57:00+00:00",
-      "field": "hypothetical_outcome"
-    },
-    {
-      "log_id": "SIG-9",
-      "direction": "BUY",
-      "entry": 47624.12,
-      "sl": 47424.12,
-      "tp": 48024.12,
-      "sl_pts": 200.0,
-      "tp_pts": 400.0,
-      "since": "2026-12-08 13:57:00+00:00",
-      "field": "fixed_1_2_outcome"
-    }
-  ],
+  "shadow_trades": [],
   "last_trade_date_ist": "2026-12-08",
   "last_bos_candle": "2026-12-08 13:30:00+00:00",
   "wins": 1,

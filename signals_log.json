@@ -568,9 +568,11 @@
   "capped": true,
   "cap_note": "Capped before supply OB (47883.5-48124.39)",
   "net_rr": 0.87,
-  "hypothetical_outcome": "PENDING",
-  "fixed_1_2_outcome": "PENDING",
+  "hypothetical_outcome": "LOSS",
+  "fixed_1_2_outcome": "LOSS",
   "time_ist": "2026-12-08 19:31:43 IST",
-  "version": "v2.2-ICT-Sniper"
+  "version": "v2.2-ICT-Sniper",
+  "hypothetical_outcome_pnl": -36.0,
+  "fixed_1_2_outcome_pnl": -36.0
  }
 ]
