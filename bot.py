@@ -10,7 +10,7 @@ Rules (sab code se tay hote hain, koi AI guess nahi):
  4. SL: impulse ke far edge ke peeche, kam se kam 200 pts
  5. TP: 1:2, beech me M5/M15 ke untouched OB/FVG mile to TP wahin se pehle cap
  6. Net RR (commission ke baad) >= 1.5 warna BLOCK
- 7. Roz (IST) sirf 1 trade. Start $10,000, lot 0.15, $6 commission
+ 7. Daily trade limit ab OFF (MAX_TRADES_PER_DAY = 0). Start $10,000, lot 0.15, $6 commission
 """
 import os
 import json
@@ -20,7 +20,7 @@ import pandas as pd
 import yfinance as yf
 from datetime import datetime, timezone, timedelta
 
-VERSION = "v2.1-ICT-Sniper"
+VERSION = "v2.2-ICT-Sniper"
 IST = timezone(timedelta(hours=5, minutes=30))
 STATE_FILE = "state.json"
 LOG_FILE = "signals_log.json"
@@ -30,6 +30,7 @@ LOT = 0.15
 COMMISSION = 6.00
 MIN_SL_PTS = 200.0
 MIN_NET_RR = 1.50
+MAX_TRADES_PER_DAY = 0      # 0 = koi daily limit nahi (ek din me kitne bhi setup). Limit chahiye to 2, 3 likho
 TARGET_RR = 2.0
 IMPULSE_BODY_ATR = 1.2      # body >= 1.2 x ATR
 IMPULSE_BODY_RANGE = 0.60   # body >= 60% of candle range
@@ -59,6 +60,7 @@ def default_state():
         "pending_setup": None,
         "shadow_trades": [],
         "last_trade_date_ist": "",
+        "trades_today": {"date": "", "n": 0},
         "last_bos_candle": "",
         "wins": 0,
         "losses": 0,
@@ -126,6 +128,11 @@ def log_decision(entry):
     logs.append(entry)
     if entry.get("counts_as_signal"):
         state["total_signals"] += 1
+
+
+def trades_today(date_str):
+    td = state.get("trades_today") or {}
+    return td.get("n", 0) if td.get("date") == date_str else 0
 
 
 def next_sig_id():
@@ -467,15 +474,15 @@ def resolve_pending(df_m1c, df_m5c, df_m15c):
     sl = r2(entry - final_sl_pts if d == "BUY" else entry + final_sl_pts)
     tp12 = r2(entry + TARGET_RR * final_sl_pts if d == "BUY" else entry - TARGET_RR * final_sl_pts)
 
-    if state["last_trade_date_ist"] == fill_date:
-        filters["DAILY_1_TRADE_LIMIT"] = "BLOCK"
+    if MAX_TRADES_PER_DAY and trades_today(fill_date) >= MAX_TRADES_PER_DAY:
+        filters["DAILY_TRADE_LIMIT"] = "BLOCK"
         log_decision({**base, "status": "BLOCKED", "filters": filters, "sl": sl, "tp": tp12,
                       "hypothetical_outcome": "PENDING"})
         add_shadow(sig_id, d, entry, sl, tp12, fill_candle_ts, "hypothetical_outcome")
         state["pending_setup"] = None
-        send_tg(f"🚫 SETUP BLOCK ({d}): FVG me price aaya par aaj ka 1 trade ho chuka (daily limit). Trade nahi liya.")
+        send_tg(f"🚫 SETUP BLOCK ({d}): FVG me price aaya par aaj ke {MAX_TRADES_PER_DAY} trade ho chuke (daily limit). Trade nahi liya.")
         return
-    filters["DAILY_1_TRADE_LIMIT"] = "PASS"
+    filters["DAILY_TRADE_LIMIT"] = "PASS (no limit)" if not MAX_TRADES_PER_DAY else "PASS"
     filters["MIN_200PT_SL"] = f"PASS ({final_sl_pts} pts)"
 
     # Dynamic TP: beech me untouched M5/M15 OB/FVG
@@ -514,6 +521,8 @@ def resolve_pending(df_m1c, df_m5c, df_m15c):
 
     # ---------------- EXECUTE (paper)
     state["last_trade_date_ist"] = fill_date
+    n_today = trades_today(fill_date) + 1
+    state["trades_today"] = {"date": fill_date, "n": n_today}
     state["open_trade"] = {
         "log_id": sig_id, "direction": d, "entry": r2(entry), "sl": sl, "tp": tp,
         "tp_1_to_2": tp12, "entry_time": str(fill_candle_ts), "capped": capped,
@@ -537,6 +546,8 @@ def resolve_pending(df_m1c, df_m5c, df_m15c):
         f"Lot       : {LOT} (fixed) | Risk incl. comm: ${net_risk}\n\n"
         f"BOS level : {p['bos_level']} | Impulse: {p['impulse']['tf']} (body {p['impulse']['body']}, ATR {p['impulse']['atr']})\n"
         f"FVG zone  : {z_low} - {z_high}\n"
+        f"Entry hui : {ev_time.tz_convert(IST).strftime('%d %b %H:%M')} IST | alert me deri: "
+        f"{int((pd.Timestamp(now_utc()) - ev_time).total_seconds() // 60)} min\n"
         f"Filters   : " + ", ".join(f"{k}={v}" for k, v in filters.items()) + "\n\n"
         f"Paper balance: ${state['balance']:,.2f}\n"
         f"Signals: {state['total_signals']}/{REPORT_AT}\n"
@@ -590,8 +601,8 @@ def detect_setup(df_m1c, df_m3c, df_m15c):
     est_tp = est_entry + TARGET_RR * est_sl_pts if d == "BUY" else est_entry - TARGET_RR * est_sl_pts
     expiry = (bos_close + pd.Timedelta(minutes=15 * PENDING_EXPIRY_M15)).tz_convert(IST).strftime("%H:%M IST")
     warn = ""
-    if state["last_trade_date_ist"] == now_utc().astimezone(IST).strftime("%Y-%m-%d"):
-        warn = "\n⚠️ Aaj ka 1 trade ho chuka hai — ye setup shayad BLOCK hoga."
+    if MAX_TRADES_PER_DAY and trades_today(now_utc().astimezone(IST).strftime("%Y-%m-%d")) >= MAX_TRADES_PER_DAY:
+        warn = "\n⚠️ Aaj ki daily limit poori ho chuki hai — ye setup shayad BLOCK hoga."
     send_tg(
         f"👀 SETUP BAN RAHA HAI ({d}) — {VERSION}\n\n"
         f"Abhi trade NAHI hua. Price is zone me aaye tab entry hogi.\n\n"
@@ -600,6 +611,7 @@ def detect_setup(df_m1c, df_m3c, df_m15c):
         f"SL (anuman): {est_sl:,.2f} ({est_sl_pts:.0f} pts)\n"
         f"TP (1:2, anuman): {est_tp:,.2f}\n"
         f"BOS level  : {bos['level']:,.2f} | Impulse: {found['tf']}\n"
+        f"BOS candle band hui: {bos_close.tz_convert(IST).strftime('%H:%M')} IST\n"
         f"Valid till : {expiry} (ya BOS toote to pehle cancel)\n"
         f"Price abhi : {float(df_m1c['Close'].iloc[-1]):,.2f}{warn}\n\n"
         f"Final SL/TP aur TP-cap entry par tay honge. Entry hote hi 'ENTRY TRIGGERED' ka message aayega."
