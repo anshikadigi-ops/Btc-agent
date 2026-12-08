@@ -3,28 +3,51 @@
   "balance": 10054.0,
   "open_trade": null,
   "pending_setup": {
-    "direction": "BUY",
-    "bos_level": 47848.4,
-    "bos_close_time": "2026-12-07 23:30:00+00:00",
-    "created": "2026-12-07 23:37:00+00:00",
-    "market_entry": 47763.18,
+    "direction": "SELL",
+    "bos_level": 47155.13,
+    "bos_close_time": "2026-12-08 00:30:00+00:00",
+    "created": "2026-12-08 00:33:00+00:00",
+    "market_entry": 47078.41,
     "fvg_zone": [
-      47710.2,
-      47742.6
+      47430.25,
+      47475.89
     ],
-    "sl": 47684.04,
+    "sl": 47508.39,
     "impulse": {
-      "tf": "3m",
-      "time": "2026-12-07 23:09:00+00:00",
-      "body": 127.63,
-      "atr": 100.08
+      "tf": "1m",
+      "time": "2026-12-08 00:16:00+00:00",
+      "body": 91.73,
+      "atr": 64.71
     }
   },
-  "shadow_trades": [],
+  "shadow_trades": [
+    {
+      "log_id": "SIG-3",
+      "direction": "BUY",
+      "entry": 47742.6,
+      "sl": 47542.6,
+      "tp": 47896.4,
+      "sl_pts": 200.0,
+      "tp_pts": 153.8,
+      "since": "2026-12-07 23:39:00+00:00",
+      "field": "hypothetical_outcome"
+    },
+    {
+      "log_id": "SIG-3",
+      "direction": "BUY",
+      "entry": 47742.6,
+      "sl": 47542.6,
+      "tp": 48142.6,
+      "sl_pts": 200.0,
+      "tp_pts": 400.0,
+      "since": "2026-12-07 23:39:00+00:00",
+      "field": "fixed_1_2_outcome"
+    }
+  ],
   "last_trade_date_ist": "2026-12-07",
-  "last_bos_candle": "2026-12-07 23:15:00+00:00",
+  "last_bos_candle": "2026-12-08 00:15:00+00:00",
   "wins": 1,
   "losses": 0,
-  "total_signals": 2,
+  "total_signals": 3,
   "report_sent_50": false
 }
