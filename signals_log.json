@@ -219,10 +219,12 @@
   "capped": true,
   "cap_note": "Capped before supply OB (47906.4-48042.44)",
   "net_rr": 0.47,
-  "hypothetical_outcome": "PENDING",
-  "fixed_1_2_outcome": "PENDING",
+  "hypothetical_outcome": "LOSS",
+  "fixed_1_2_outcome": "LOSS",
   "time_ist": "2026-12-08 06:03:53 IST",
-  "version": "v2.1-ICT-Sniper"
+  "version": "v2.1-ICT-Sniper",
+  "hypothetical_outcome_pnl": -36.0,
+  "fixed_1_2_outcome_pnl": -36.0
  },
  {
   "id": "EVT-1796690033",
@@ -241,6 +243,29 @@
    47475.89
   ],
   "time_ist": "2026-12-08 06:03:53 IST",
+  "version": "v2.1-ICT-Sniper"
+ },
+ {
+  "id": "SIG-4",
+  "status": "MISSED",
+  "reason": "EXPIRED_6_M15_CANDLES",
+  "counts_as_signal": true,
+  "direction": "SELL",
+  "bos_level": 47155.13,
+  "impulse": {
+   "tf": "1m",
+   "time": "2026-12-08 00:16:00+00:00",
+   "body": 91.73,
+   "atr": 64.71
+  },
+  "fvg_zone": [
+   47430.25,
+   47475.89
+  ],
+  "hypothetical_entry": 47078.41,
+  "hypothetical_outcome": "PENDING",
+  "note": "hypothetical = BOS ke baad market entry, fixed 1:2",
+  "time_ist": "2026-12-08 07:32:17 IST",
   "version": "v2.1-ICT-Sniper"
  }
 ]
