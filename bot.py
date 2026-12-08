@@ -394,6 +394,16 @@ def record_missed(p, reason):
     })
     add_shadow(sig_id, d, entry, sl, tp, pd.Timestamp(p["created"]), "hypothetical_outcome")
     state["pending_setup"] = None
+    why = {
+        "BOS_INVALIDATED": "BOS toot gaya (M15 close wapas level ke paar)",
+        "ZONE_BROKEN": "price FVG ko cheerkar paar nikal gaya",
+        "EXPIRED_6_M15_CANDLES": "6 M15 candles me price FVG tak nahi lauta",
+    }.get(reason, reason)
+    send_tg(
+        f"❎ SETUP CANCEL ({d})\n{why}.\n"
+        f"Agar limit order laga rakha ho to hata do. Koi trade nahi liya gaya.\n"
+        f"Signals: {state['total_signals']}/{REPORT_AT} | {VERSION}"
+    )
 
 
 def resolve_pending(df_m1c, df_m5c, df_m15c):
@@ -463,6 +473,7 @@ def resolve_pending(df_m1c, df_m5c, df_m15c):
                       "hypothetical_outcome": "PENDING"})
         add_shadow(sig_id, d, entry, sl, tp12, fill_candle_ts, "hypothetical_outcome")
         state["pending_setup"] = None
+        send_tg(f"🚫 SETUP BLOCK ({d}): FVG me price aaya par aaj ka 1 trade ho chuka (daily limit). Trade nahi liya.")
         return
     filters["DAILY_1_TRADE_LIMIT"] = "PASS"
     filters["MIN_200PT_SL"] = f"PASS ({final_sl_pts} pts)"
@@ -497,6 +508,7 @@ def resolve_pending(df_m1c, df_m5c, df_m15c):
         add_shadow(sig_id, d, entry, sl, tp, fill_candle_ts, "hypothetical_outcome")
         add_shadow(sig_id, d, entry, sl, tp12, fill_candle_ts, "fixed_1_2_outcome")
         state["pending_setup"] = None
+        send_tg(f"🚫 SETUP BLOCK ({d}): FVG me price aaya par Net RR {net_rr} < {MIN_NET_RR} ({cap_note}). Trade nahi liya.")
         return
     filters["NET_RR_1.5_CHECK"] = f"PASS (Net RR {net_rr})"
 
@@ -515,7 +527,7 @@ def resolve_pending(df_m1c, df_m5c, df_m15c):
         add_shadow(sig_id, d, entry, sl, tp12, fill_candle_ts, "fixed_1_2_outcome")
     state["pending_setup"] = None
     send_tg(
-        f"🎯 ICT SNIPER TIP (paper) — {VERSION}\n\n"
+        f"🚨 ENTRY TRIGGERED — TRADE EXECUTE (paper) — {VERSION}\n\n"
         f"Direction : {d} {'📈' if d == 'BUY' else '📉'}\n"
         f"Entry     : {entry:,.2f} (FVG edge)\n"
         f"Stop Loss : {sl:,.2f} ({final_sl_pts} pts)\n"
@@ -570,6 +582,28 @@ def detect_setup(df_m1c, df_m3c, df_m15c):
         "direction": d, "bos_level": bos["level"], "impulse": state["pending_setup"]["impulse"],
         "fvg_zone": found["fvg_zone"],
     })
+    # --- PEHLE SE ALERT: setup ban gaya, ab entry ka intezaar
+    z_low, z_high = found["fvg_zone"]
+    est_entry = z_high if d == "BUY" else z_low
+    est_sl_pts = max(MIN_SL_PTS, abs(est_entry - found["sl_base"]))
+    est_sl = est_entry - est_sl_pts if d == "BUY" else est_entry + est_sl_pts
+    est_tp = est_entry + TARGET_RR * est_sl_pts if d == "BUY" else est_entry - TARGET_RR * est_sl_pts
+    expiry = (bos_close + pd.Timedelta(minutes=15 * PENDING_EXPIRY_M15)).tz_convert(IST).strftime("%H:%M IST")
+    warn = ""
+    if state["last_trade_date_ist"] == now_utc().astimezone(IST).strftime("%Y-%m-%d"):
+        warn = "\n⚠️ Aaj ka 1 trade ho chuka hai — ye setup shayad BLOCK hoga."
+    send_tg(
+        f"👀 SETUP BAN RAHA HAI ({d}) — {VERSION}\n\n"
+        f"Abhi trade NAHI hua. Price is zone me aaye tab entry hogi.\n\n"
+        f"Entry zone : {z_low:,.2f} - {z_high:,.2f}\n"
+        f"Entry (kinara): {est_entry:,.2f}\n"
+        f"SL (anuman): {est_sl:,.2f} ({est_sl_pts:.0f} pts)\n"
+        f"TP (1:2, anuman): {est_tp:,.2f}\n"
+        f"BOS level  : {bos['level']:,.2f} | Impulse: {found['tf']}\n"
+        f"Valid till : {expiry} (ya BOS toote to pehle cancel)\n"
+        f"Price abhi : {float(df_m1c['Close'].iloc[-1]):,.2f}{warn}\n\n"
+        f"Final SL/TP aur TP-cap entry par tay honge. Entry hote hi 'ENTRY TRIGGERED' ka message aayega."
+    )
 
 
 # ----------------------------------------------------------------- report
