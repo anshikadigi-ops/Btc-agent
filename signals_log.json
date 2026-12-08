@@ -513,9 +513,10 @@
    47622.47
   ],
   "hypothetical_entry": 47745.19,
-  "hypothetical_outcome": "PENDING",
+  "hypothetical_outcome": "LOSS",
   "note": "hypothetical = BOS ke baad market entry, fixed 1:2",
   "time_ist": "2026-12-08 18:01:33 IST",
-  "version": "v2.2-ICT-Sniper"
+  "version": "v2.2-ICT-Sniper",
+  "hypothetical_outcome_pnl": -36.0
  }
 ]
