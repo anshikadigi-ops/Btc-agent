@@ -7,25 +7,31 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: btc-agent
+  cancel-in-progress: false
+
 jobs:
   run-bot:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.10'
-      - run: pip install requests pandas yfinance google-genai
+      - run: pip install requests pandas yfinance
       - name: Run Trading Agent
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python bot.py
       - name: Save Trade State
+        if: always()
         run: |
           git config user.name "AutoBot"
           git config user.email "bot@github.com"
           git add state.json signals_log.json
           git commit -m "Update state and logs" || exit 0
+          git pull --rebase origin main
           git push
