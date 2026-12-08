@@ -332,10 +332,11 @@
    47555.02
   ],
   "hypothetical_entry": 47415.58,
-  "hypothetical_outcome": "PENDING",
+  "hypothetical_outcome": "LOSS",
   "note": "hypothetical = BOS ke baad market entry, fixed 1:2",
   "time_ist": "2026-12-08 14:16:04 IST",
-  "version": "v2.2-ICT-Sniper"
+  "version": "v2.2-ICT-Sniper",
+  "hypothetical_outcome_pnl": -55.26
  },
  {
   "id": "EVT-1796719565",
