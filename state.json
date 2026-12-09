@@ -3,29 +3,41 @@
   "balance": 10069.9,
   "open_trade": null,
   "pending_setup": {
-    "direction": "SELL",
-    "bos_level": 50389.22,
-    "bos_close_time": "2026-12-09 19:15:00+00:00",
-    "created": "2026-12-09 19:16:00+00:00",
-    "market_entry": 49706.17,
+    "direction": "BUY",
+    "bos_level": 49886.33,
+    "bos_close_time": "2026-12-09 20:45:00+00:00",
+    "created": "2026-12-09 20:46:00+00:00",
+    "market_entry": 50014.86,
     "fvg_zone": [
-      50624.89,
-      50820.11
+      49874.79,
+      49981.44
     ],
-    "sl": 50757.12,
+    "sl": 49872.87,
     "impulse": {
-      "tf": "3m",
-      "time": "2026-12-09 19:00:00+00:00",
-      "body": 159.99,
-      "atr": 104.95
+      "tf": "1m",
+      "time": "2026-12-09 20:43:00+00:00",
+      "body": 121.13,
+      "atr": 79.69
     }
   },
-  "shadow_trades": [],
+  "shadow_trades": [
+    {
+      "log_id": "SIG-19",
+      "direction": "SELL",
+      "entry": 49706.17,
+      "sl": 50757.12,
+      "tp": 47604.27,
+      "sl_pts": 1050.95,
+      "tp_pts": 2101.9,
+      "since": "2026-12-09 19:16:00+00:00",
+      "field": "hypothetical_outcome"
+    }
+  ],
   "last_trade_date_ist": "2026-12-09",
-  "last_bos_candle": "2026-12-09 19:00:00+00:00",
+  "last_bos_candle": "2026-12-09 20:30:00+00:00",
   "wins": 4,
   "losses": 4,
-  "total_signals": 18,
+  "total_signals": 19,
   "report_sent_50": false,
   "trades_today": {
     "date": "2026-12-09",

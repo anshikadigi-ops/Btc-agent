@@ -1214,5 +1214,47 @@
   ],
   "time_ist": "2026-12-10 00:46:10 IST",
   "version": "v2.2-ICT-Sniper"
+ },
+ {
+  "id": "SIG-19",
+  "status": "MISSED",
+  "reason": "EXPIRED_6_M15_CANDLES",
+  "counts_as_signal": true,
+  "direction": "SELL",
+  "bos_level": 50389.22,
+  "impulse": {
+   "tf": "3m",
+   "time": "2026-12-09 19:00:00+00:00",
+   "body": 159.99,
+   "atr": 104.95
+  },
+  "fvg_zone": [
+   50624.89,
+   50820.11
+  ],
+  "hypothetical_entry": 49706.17,
+  "hypothetical_outcome": "PENDING",
+  "note": "hypothetical = BOS ke baad market entry, fixed 1:2",
+  "time_ist": "2026-12-10 02:16:05 IST",
+  "version": "v2.2-ICT-Sniper"
+ },
+ {
+  "id": "EVT-1796849166",
+  "status": "SETUP_FOUND",
+  "counts_as_signal": false,
+  "direction": "BUY",
+  "bos_level": 49886.33,
+  "impulse": {
+   "tf": "1m",
+   "time": "2026-12-09 20:43:00+00:00",
+   "body": 121.13,
+   "atr": 79.69
+  },
+  "fvg_zone": [
+   49874.79,
+   49981.44
+  ],
+  "time_ist": "2026-12-10 02:16:06 IST",
+  "version": "v2.2-ICT-Sniper"
  }
 ]
