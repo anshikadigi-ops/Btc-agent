@@ -1035,10 +1035,11 @@
    48298.4
   ],
   "hypothetical_entry": 48622.84,
-  "hypothetical_outcome": "PENDING",
+  "hypothetical_outcome": "WIN",
   "note": "hypothetical = BOS ke baad market entry, fixed 1:2",
   "time_ist": "2026-12-09 16:16:08 IST",
-  "version": "v2.2-ICT-Sniper"
+  "version": "v2.2-ICT-Sniper",
+  "hypothetical_outcome_pnl": 131.82
  },
  {
   "id": "EVT-1796815889",
@@ -1113,6 +1114,42 @@
    49269.62
   ],
   "time_ist": "2026-12-09 18:16:08 IST",
+  "version": "v2.2-ICT-Sniper"
+ },
+ {
+  "id": "SIG-17",
+  "counts_as_signal": true,
+  "direction": "BUY",
+  "bos_level": 49150.0,
+  "impulse": {
+   "tf": "3m",
+   "time": "2026-12-09 12:36:00+00:00",
+   "body": 338.62,
+   "atr": 110.89
+  },
+  "fvg_zone": [
+   49044.33,
+   49269.62
+  ],
+  "entry": 49269.62,
+  "status": "EXECUTED",
+  "filters": {
+   "M15_BOS": "PASS",
+   "IMPULSE_1M_3M": "PASS",
+   "CLOSED_FVG_PULLBACK": "PASS",
+   "DAILY_TRADE_LIMIT": "PASS (no limit)",
+   "MIN_200PT_SL": "PASS (256.31 pts)",
+   "NET_RR_1.5_CHECK": "PASS (Net RR 1.59)"
+  },
+  "sl": 49013.31,
+  "tp": 49782.24,
+  "tp_1_to_2": 49782.24,
+  "capped": false,
+  "cap_note": "Not capped (clean path to 1:2)",
+  "net_rr": 1.59,
+  "actual_outcome": "PENDING",
+  "fixed_1_2_outcome": "SAME_AS_ACTUAL",
+  "time_ist": "2026-12-09 18:21:08 IST",
   "version": "v2.2-ICT-Sniper"
  }
 ]
