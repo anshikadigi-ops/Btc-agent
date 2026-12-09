@@ -1,23 +1,29 @@
 {
   "version": "v2.2-ICT-Sniper",
-  "balance": 9891.01,
-  "open_trade": {
-    "log_id": "SIG-13",
+  "balance": 9945.01,
+  "open_trade": null,
+  "pending_setup": {
     "direction": "BUY",
-    "entry": 47530.67,
-    "sl": 47330.67,
-    "tp": 47930.67,
-    "tp_1_to_2": 47930.67,
-    "entry_time": "2026-12-09 05:50:00+00:00",
-    "capped": false,
-    "net_rr": 1.5,
-    "lot": 0.15
+    "bos_level": 47566.16,
+    "bos_close_time": "2026-12-09 07:00:00+00:00",
+    "created": "2026-12-09 07:11:00+00:00",
+    "market_entry": 48265.81,
+    "fvg_zone": [
+      47707.9,
+      47801.06
+    ],
+    "sl": 47731.96,
+    "impulse": {
+      "tf": "1m",
+      "time": "2026-12-09 07:07:00+00:00",
+      "body": 79.76,
+      "atr": 48.35
+    }
   },
-  "pending_setup": null,
   "shadow_trades": [],
   "last_trade_date_ist": "2026-12-09",
-  "last_bos_candle": "2026-12-09 05:30:00+00:00",
-  "wins": 1,
+  "last_bos_candle": "2026-12-09 06:45:00+00:00",
+  "wins": 2,
   "losses": 4,
   "total_signals": 13,
   "report_sent_50": false,
