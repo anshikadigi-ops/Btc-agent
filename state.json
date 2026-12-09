@@ -1,18 +1,7 @@
 {
   "version": "v2.2-ICT-Sniper",
-  "balance": 10069.9,
-  "open_trade": {
-    "log_id": "SIG-20",
-    "direction": "BUY",
-    "entry": 49981.44,
-    "sl": 49781.44,
-    "tp": 50381.44,
-    "tp_1_to_2": 50381.44,
-    "entry_time": "2026-12-09 20:46:00+00:00",
-    "capped": false,
-    "net_rr": 1.5,
-    "lot": 0.15
-  },
+  "balance": 10033.9,
+  "open_trade": null,
   "pending_setup": null,
   "shadow_trades": [
     {
@@ -30,7 +19,7 @@
   "last_trade_date_ist": "2026-12-10",
   "last_bos_candle": "2026-12-09 20:30:00+00:00",
   "wins": 4,
-  "losses": 4,
+  "losses": 5,
   "total_signals": 20,
   "report_sent_50": false,
   "trades_today": {
