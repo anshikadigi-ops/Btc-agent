@@ -1362,5 +1362,24 @@
   "time_ist": "2026-12-10 05:25:53 IST",
   "version": "v2.2-ICT-Sniper",
   "hypothetical_outcome_pnl": -36.0
+ },
+ {
+  "id": "EVT-1796866866",
+  "status": "SETUP_FOUND",
+  "counts_as_signal": false,
+  "direction": "SELL",
+  "bos_level": 49544.15,
+  "impulse": {
+   "tf": "3m",
+   "time": "2026-12-10 01:27:00+00:00",
+   "body": 153.4,
+   "atr": 114.45
+  },
+  "fvg_zone": [
+   49565.31,
+   49623.52
+  ],
+  "time_ist": "2026-12-10 07:11:06 IST",
+  "version": "v2.2-ICT-Sniper"
  }
 ]
