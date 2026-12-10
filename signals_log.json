@@ -1400,10 +1400,11 @@
    49623.52
   ],
   "hypothetical_entry": 49233.59,
-  "hypothetical_outcome": "PENDING",
+  "hypothetical_outcome": "WIN",
   "note": "hypothetical = BOS ke baad market entry, fixed 1:2",
   "time_ist": "2026-12-10 08:31:37 IST",
-  "version": "v2.2-ICT-Sniper"
+  "version": "v2.2-ICT-Sniper",
+  "hypothetical_outcome_pnl": 126.14
  },
  {
   "id": "EVT-1796877086",
@@ -1468,10 +1469,11 @@
    48902.23
   ],
   "hypothetical_entry": 48756.06,
-  "hypothetical_outcome": "PENDING",
+  "hypothetical_outcome": "WIN",
   "note": "hypothetical = BOS ke baad market entry, fixed 1:2",
   "time_ist": "2026-12-10 12:01:29 IST",
-  "version": "v2.2-ICT-Sniper"
+  "version": "v2.2-ICT-Sniper",
+  "hypothetical_outcome_pnl": 54.0
  },
  {
   "id": "EVT-1796886968",
