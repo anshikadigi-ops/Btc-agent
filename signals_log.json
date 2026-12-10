@@ -1753,5 +1753,41 @@
   ],
   "time_ist": "2026-12-11 04:16:06 IST",
   "version": "v2.2-ICT-Sniper"
+ },
+ {
+  "id": "SIG-27",
+  "counts_as_signal": true,
+  "direction": "SELL",
+  "bos_level": 47150.37,
+  "impulse": {
+   "tf": "1m",
+   "time": "2026-12-10 22:44:00+00:00",
+   "body": 151.36,
+   "atr": 51.74
+  },
+  "fvg_zone": [
+   47027.42,
+   47053.47
+  ],
+  "entry": 47027.42,
+  "status": "EXECUTED",
+  "filters": {
+   "M15_BOS": "PASS",
+   "IMPULSE_1M_3M": "PASS",
+   "CLOSED_FVG_PULLBACK": "PASS",
+   "DAILY_TRADE_LIMIT": "PASS (no limit)",
+   "MIN_200PT_SL": "PASS (200.0 pts)",
+   "NET_RR_1.5_CHECK": "PASS (Net RR 1.5)"
+  },
+  "sl": 47227.42,
+  "tp": 46627.42,
+  "tp_1_to_2": 46627.42,
+  "capped": false,
+  "cap_note": "Not capped (clean path to 1:2)",
+  "net_rr": 1.5,
+  "actual_outcome": "PENDING",
+  "fixed_1_2_outcome": "SAME_AS_ACTUAL",
+  "time_ist": "2026-12-11 04:21:05 IST",
+  "version": "v2.2-ICT-Sniper"
  }
 ]
