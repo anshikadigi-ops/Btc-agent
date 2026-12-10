@@ -14,17 +14,6 @@
       "tp_pts": 2101.9,
       "since": "2026-12-09 19:16:00+00:00",
       "field": "hypothetical_outcome"
-    },
-    {
-      "log_id": "SIG-21",
-      "direction": "BUY",
-      "entry": 50547.42,
-      "sl": 50347.42,
-      "tp": 50947.42,
-      "sl_pts": 200.0,
-      "tp_pts": 400.0,
-      "since": "2026-12-09 23:46:00+00:00",
-      "field": "hypothetical_outcome"
     }
   ],
   "last_trade_date_ist": "2026-12-10",
