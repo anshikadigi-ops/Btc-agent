@@ -1546,5 +1546,28 @@
   ],
   "time_ist": "2026-12-10 18:16:07 IST",
   "version": "v2.2-ICT-Sniper"
+ },
+ {
+  "id": "SIG-24",
+  "status": "MISSED",
+  "reason": "ZONE_BROKEN",
+  "counts_as_signal": true,
+  "direction": "BUY",
+  "bos_level": 48291.55,
+  "impulse": {
+   "tf": "3m",
+   "time": "2026-12-10 12:39:00+00:00",
+   "body": 116.71,
+   "atr": 76.75
+  },
+  "fvg_zone": [
+   48262.62,
+   48306.46
+  ],
+  "hypothetical_entry": 48245.38,
+  "hypothetical_outcome": "PENDING",
+  "note": "hypothetical = BOS ke baad market entry, fixed 1:2",
+  "time_ist": "2026-12-10 18:21:10 IST",
+  "version": "v2.2-ICT-Sniper"
  }
 ]
