@@ -3,19 +3,7 @@
   "balance": 10045.94,
   "open_trade": null,
   "pending_setup": null,
-  "shadow_trades": [
-    {
-      "log_id": "SIG-34",
-      "direction": "SELL",
-      "entry": 46688.35,
-      "sl": 47000.36,
-      "tp": 46064.33,
-      "sl_pts": 312.01,
-      "tp_pts": 624.02,
-      "since": "2026-12-11 17:31:00+00:00",
-      "field": "hypothetical_outcome"
-    }
-  ],
+  "shadow_trades": [],
   "last_trade_date_ist": "2026-12-11",
   "last_bos_candle": "2026-12-11 17:30:00+00:00",
   "wins": 7,
