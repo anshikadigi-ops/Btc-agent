@@ -2263,9 +2263,11 @@
   "capped": true,
   "cap_note": "Capped above demand FVG (46008.65-46169.79)",
   "net_rr": 1.14,
-  "hypothetical_outcome": "PENDING",
-  "fixed_1_2_outcome": "PENDING",
+  "hypothetical_outcome": "LOSS",
+  "fixed_1_2_outcome": "LOSS",
   "time_ist": "2026-12-11 22:25:51 IST",
-  "version": "v2.2-ICT-Sniper"
+  "version": "v2.2-ICT-Sniper",
+  "hypothetical_outcome_pnl": -36.0,
+  "fixed_1_2_outcome_pnl": -36.0
  }
 ]
