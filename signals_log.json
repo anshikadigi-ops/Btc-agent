@@ -1961,9 +1961,29 @@
   "capped": false,
   "cap_note": "Not capped (clean path to 1:2)",
   "net_rr": 1.5,
-  "actual_outcome": "PENDING",
-  "fixed_1_2_outcome": "SAME_AS_ACTUAL",
+  "actual_outcome": "WIN",
+  "fixed_1_2_outcome": "WIN",
   "time_ist": "2026-12-11 10:41:04 IST",
+  "version": "v2.2-ICT-Sniper",
+  "net_pnl": 54.0
+ },
+ {
+  "id": "EVT-1796975463",
+  "status": "SETUP_FOUND",
+  "counts_as_signal": false,
+  "direction": "SELL",
+  "bos_level": 46664.75,
+  "impulse": {
+   "tf": "3m",
+   "time": "2026-12-11 07:30:00+00:00",
+   "body": 99.45,
+   "atr": 73.94
+  },
+  "fvg_zone": [
+   46699.11,
+   46789.54
+  ],
+  "time_ist": "2026-12-11 13:21:03 IST",
   "version": "v2.2-ICT-Sniper"
  }
 ]
