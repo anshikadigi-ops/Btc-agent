@@ -2415,9 +2415,36 @@
   "capped": false,
   "cap_note": "Not capped (clean path to 1:2)",
   "net_rr": 1.5,
-  "actual_outcome": "PENDING",
-  "fixed_1_2_outcome": "SAME_AS_ACTUAL",
+  "actual_outcome": "LOSS",
+  "fixed_1_2_outcome": "LOSS",
   "time_ist": "2026-12-12 01:05:55 IST",
+  "version": "v2.2-ICT-Sniper",
+  "net_pnl": -36.0
+ },
+ {
+  "id": "EVT-1797029463",
+  "status": "NO_SETUP",
+  "reason": "BOS mila par impulse+untouched FVG nahi",
+  "counts_as_signal": false,
+  "direction": "BUY",
+  "bos_level": 46780.71,
+  "diag": {
+   "3m": {
+    "candles_scanned": 11,
+    "not_impulsive": 10,
+    "wrong_direction": 0,
+    "fvg_too_small": 0,
+    "fvg_already_touched": 1
+   },
+   "1m": {
+    "candles_scanned": 35,
+    "not_impulsive": 30,
+    "wrong_direction": 1,
+    "fvg_too_small": 2,
+    "fvg_already_touched": 2
+   }
+  },
+  "time_ist": "2026-12-12 04:21:03 IST",
   "version": "v2.2-ICT-Sniper"
  }
 ]
