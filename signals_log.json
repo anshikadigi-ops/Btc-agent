@@ -1910,5 +1910,24 @@
   "note": "hypothetical = BOS ke baad market entry, fixed 1:2",
   "time_ist": "2026-12-11 09:46:08 IST",
   "version": "v2.2-ICT-Sniper"
+ },
+ {
+  "id": "EVT-1796965300",
+  "status": "SETUP_FOUND",
+  "counts_as_signal": false,
+  "direction": "SELL",
+  "bos_level": 46659.93,
+  "impulse": {
+   "tf": "3m",
+   "time": "2026-12-11 04:42:00+00:00",
+   "body": 110.97,
+   "atr": 73.24
+  },
+  "fvg_zone": [
+   46796.65,
+   46855.71
+  ],
+  "time_ist": "2026-12-11 10:31:40 IST",
+  "version": "v2.2-ICT-Sniper"
  }
 ]
