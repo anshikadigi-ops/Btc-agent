@@ -2616,5 +2616,40 @@
   ],
   "time_ist": "2026-12-12 13:46:06 IST",
   "version": "v2.2-ICT-Sniper"
+ },
+ {
+  "id": "SIG-38",
+  "counts_as_signal": true,
+  "direction": "SELL",
+  "bos_level": 47425.87,
+  "impulse": {
+   "tf": "1m",
+   "time": "2026-12-12 08:13:00+00:00",
+   "body": 74.4,
+   "atr": 21.86
+  },
+  "fvg_zone": [
+   47409.67,
+   47484.17
+  ],
+  "entry": 47409.67,
+  "status": "BLOCKED",
+  "filters": {
+   "M15_BOS": "PASS",
+   "IMPULSE_1M_3M": "PASS",
+   "CLOSED_FVG_PULLBACK": "PASS",
+   "DAILY_TRADE_LIMIT": "PASS (no limit)",
+   "MIN_200PT_SL": "PASS (200.0 pts)",
+   "NET_RR_1.5_CHECK": "BLOCK (Net RR 1.15 < 1.5)"
+  },
+  "sl": 47609.67,
+  "tp": 47093.31,
+  "capped": true,
+  "cap_note": "Capped above demand FVG (46975.12-47083.31)",
+  "net_rr": 1.15,
+  "hypothetical_outcome": "PENDING",
+  "fixed_1_2_outcome": "PENDING",
+  "time_ist": "2026-12-12 13:51:03 IST",
+  "version": "v2.2-ICT-Sniper"
  }
 ]
