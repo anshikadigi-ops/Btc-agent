@@ -2592,9 +2592,29 @@
   "cap_note": "Capped before supply OB (47596.7-47689.18)",
   "net_rr": -0.1,
   "hypothetical_outcome": "WIN",
-  "fixed_1_2_outcome": "PENDING",
+  "fixed_1_2_outcome": "LOSS",
   "time_ist": "2026-12-12 12:57:36 IST",
   "version": "v2.2-ICT-Sniper",
-  "hypothetical_outcome_pnl": -3.63
+  "hypothetical_outcome_pnl": -3.63,
+  "fixed_1_2_outcome_pnl": -36.0
+ },
+ {
+  "id": "EVT-1797063366",
+  "status": "SETUP_FOUND",
+  "counts_as_signal": false,
+  "direction": "SELL",
+  "bos_level": 47425.87,
+  "impulse": {
+   "tf": "1m",
+   "time": "2026-12-12 08:13:00+00:00",
+   "body": 74.4,
+   "atr": 21.86
+  },
+  "fvg_zone": [
+   47409.67,
+   47484.17
+  ],
+  "time_ist": "2026-12-12 13:46:06 IST",
+  "version": "v2.2-ICT-Sniper"
  }
 ]
