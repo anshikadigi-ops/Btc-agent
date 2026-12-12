@@ -2991,5 +2991,31 @@
   "note": "hypothetical = BOS ke baad market entry, fixed 1:2",
   "time_ist": "2026-12-13 02:21:03 IST",
   "version": "v2.2-ICT-Sniper"
+ },
+ {
+  "id": "EVT-1797109297",
+  "status": "NO_SETUP",
+  "reason": "BOS mila par impulse+untouched FVG nahi",
+  "counts_as_signal": false,
+  "direction": "BUY",
+  "bos_level": 47774.36,
+  "diag": {
+   "3m": {
+    "candles_scanned": 9,
+    "not_impulsive": 7,
+    "wrong_direction": 1,
+    "fvg_too_small": 0,
+    "fvg_already_touched": 1
+   },
+   "1m": {
+    "candles_scanned": 30,
+    "not_impulsive": 27,
+    "wrong_direction": 2,
+    "fvg_too_small": 1,
+    "fvg_already_touched": 0
+   }
+  },
+  "time_ist": "2026-12-13 02:31:37 IST",
+  "version": "v2.2-ICT-Sniper"
  }
 ]
