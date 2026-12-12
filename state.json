@@ -9,33 +9,11 @@
       "direction": "BUY",
       "entry": 47698.35,
       "sl": 47498.35,
-      "tp": 47955.97,
-      "sl_pts": 200.0,
-      "tp_pts": 257.62,
-      "since": "2026-12-12 18:48:00+00:00",
-      "field": "hypothetical_outcome"
-    },
-    {
-      "log_id": "SIG-41",
-      "direction": "BUY",
-      "entry": 47698.35,
-      "sl": 47498.35,
       "tp": 48098.35,
       "sl_pts": 200.0,
       "tp_pts": 400.0,
       "since": "2026-12-12 18:48:00+00:00",
       "field": "fixed_1_2_outcome"
-    },
-    {
-      "log_id": "SIG-42",
-      "direction": "SELL",
-      "entry": 47779.33,
-      "sl": 47979.33,
-      "tp": 47379.33,
-      "sl_pts": 200.0,
-      "tp_pts": 400.0,
-      "since": "2026-12-12 20:46:00+00:00",
-      "field": "hypothetical_outcome"
     }
   ],
   "last_trade_date_ist": "2026-12-12",
