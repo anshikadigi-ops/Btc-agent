@@ -2868,10 +2868,11 @@
   "cap_note": "Capped before supply FVG (47965.97-48062.64)",
   "net_rr": 0.91,
   "hypothetical_outcome": "WIN",
-  "fixed_1_2_outcome": "PENDING",
+  "fixed_1_2_outcome": "WIN",
   "time_ist": "2026-12-13 00:21:04 IST",
   "version": "v2.2-ICT-Sniper",
-  "hypothetical_outcome_pnl": 32.64
+  "hypothetical_outcome_pnl": 32.64,
+  "fixed_1_2_outcome_pnl": 54.0
  },
  {
   "id": "EVT-1797102964",
