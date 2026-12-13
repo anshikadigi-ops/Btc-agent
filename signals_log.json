@@ -836,8 +836,20 @@
    "block_reason": "OFF_SESSION_HOURS"
   },
   "hypothetical_entry": 47666.73,
-  "hypothetical_outcome": "PENDING",
+  "hypothetical_outcome": "LOSS",
   "time_ist": "2026-12-14 03:46:11 IST",
-  "version": "v2.3-ICT-Quality"
+  "version": "v2.3-ICT-Quality",
+  "hypothetical_outcome_pnl": -36.0,
+  "hypo_diag": {
+   "outcome": "LOSS",
+   "exit_candle_utc": "2026-12-13 23:02:00+00:00",
+   "exit_time_utc": "2026-12-13 23:03:00+00:00",
+   "exit_time_ist": "2026-12-14 04:33:00 IST",
+   "duration_mins": 46,
+   "mfe_pts": 112.77,
+   "mae_pts": 276.67,
+   "mfe_rr": 0.56,
+   "mae_rr": 1.38
+  }
  }
 ]

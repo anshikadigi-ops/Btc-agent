@@ -14,17 +14,6 @@
       "tp_pts": 400.0,
       "since": "2026-12-13 20:15:05.259146+00:00",
       "field": "hypothetical_outcome"
-    },
-    {
-      "log_id": "SIG-7",
-      "direction": "SELL",
-      "entry": 47712.75,
-      "sl": 47912.75,
-      "tp": 47312.75,
-      "sl_pts": 200.0,
-      "tp_pts": 400.0,
-      "since": "2026-12-13 22:16:11.468461+00:00",
-      "field": "hypothetical_outcome"
     }
   ],
   "trailing_sims": [],
