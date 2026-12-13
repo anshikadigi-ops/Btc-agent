@@ -3246,10 +3246,11 @@
   "capped": true,
   "cap_note": "Capped above demand FVG (48017.29-48089.01)",
   "net_rr": 0.36,
-  "hypothetical_outcome": "PENDING",
+  "hypothetical_outcome": "WIN",
   "fixed_1_2_outcome": "PENDING",
   "time_ist": "2026-12-13 14:35:50 IST",
-  "version": "v2.2-ICT-Sniper"
+  "version": "v2.2-ICT-Sniper",
+  "hypothetical_outcome_pnl": 13.09
  },
  {
   "id": "EVT-1797154280",
