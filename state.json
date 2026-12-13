@@ -2,10 +2,27 @@
   "version": "v2.2-ICT-Sniper",
   "balance": 9987.25,
   "open_trade": null,
-  "pending_setup": null,
+  "pending_setup": {
+    "direction": "BUY",
+    "bos_level": 48241.78,
+    "bos_close_time": "2026-12-13 05:15:00+00:00",
+    "created": "2026-12-13 05:16:00+00:00",
+    "market_entry": 48440.05,
+    "fvg_zone": [
+      48104.64,
+      48315.83
+    ],
+    "sl": 48089.01,
+    "impulse": {
+      "tf": "3m",
+      "time": "2026-12-13 05:00:00+00:00",
+      "body": 404.53,
+      "atr": 79.16
+    }
+  },
   "shadow_trades": [],
   "last_trade_date_ist": "2026-12-13",
-  "last_bos_candle": "2026-12-13 01:45:00+00:00",
+  "last_bos_candle": "2026-12-13 05:00:00+00:00",
   "wins": 8,
   "losses": 12,
   "total_signals": 43,
