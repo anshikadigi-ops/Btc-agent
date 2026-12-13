@@ -584,9 +584,47 @@
   "capped": false,
   "cap_note": "Clean path to 1:2",
   "net_rr": 1.5,
-  "actual_outcome": "PENDING",
-  "fixed_1_2_outcome": "SAME_AS_ACTUAL",
+  "actual_outcome": "LOSS",
+  "fixed_1_2_outcome": "LOSS",
   "time_ist": "2026-12-13 22:31:42 IST",
+  "version": "v2.3-ICT-Quality",
+  "net_pnl": -36.0,
+  "trade_diag": {
+   "outcome": "LOSS",
+   "exit_candle_utc": "2026-12-13 17:32:00+00:00",
+   "exit_time_utc": "2026-12-13 17:33:00+00:00",
+   "exit_time_ist": "2026-12-13 23:03:00 IST",
+   "duration_mins": 35,
+   "mfe_pts": 94.88,
+   "mae_pts": 251.43,
+   "mfe_rr": 0.47,
+   "mae_rr": 1.26
+  }
+ },
+ {
+  "id": "EVT-1797183359",
+  "status": "NO_SETUP",
+  "reason": "BOS mila par impulse+untouched FVG nahi",
+  "counts_as_signal": false,
+  "direction": "SELL",
+  "bos_level": 47630.97,
+  "diag": {
+   "3m": {
+    "candles_scanned": 15,
+    "not_impulsive": 14,
+    "wrong_direction": 1,
+    "fvg_too_small": 0,
+    "fvg_already_touched": 0
+   },
+   "1m": {
+    "candles_scanned": 49,
+    "not_impulsive": 44,
+    "wrong_direction": 4,
+    "fvg_too_small": 0,
+    "fvg_already_touched": 1
+   }
+  },
+  "time_ist": "2026-12-13 23:05:59 IST",
   "version": "v2.3-ICT-Quality"
  }
 ]
