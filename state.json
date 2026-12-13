@@ -1,34 +1,100 @@
 {
-  "version": "v2.2-ICT-Sniper",
-  "balance": 9987.25,
+  "version": "v2.3-ICT-Quality",
+  "balance": 10000.0,
   "open_trade": null,
-  "pending_setup": {
-    "direction": "SELL",
-    "bos_level": 48123.62,
-    "bos_close_time": "2026-12-13 10:15:00+00:00",
-    "created": "2026-12-13 10:16:00+00:00",
-    "market_entry": 48026.35,
-    "fvg_zone": [
-      48075.45,
-      48193.4
-    ],
-    "sl": 48187.65,
-    "impulse": {
-      "tf": "3m",
-      "time": "2026-12-13 10:00:00+00:00",
-      "body": 94.92,
-      "atr": 44.38
-    }
-  },
+  "pending_setup": null,
   "shadow_trades": [],
-  "last_trade_date_ist": "2026-12-13",
-  "last_bos_candle": "2026-12-13 10:00:00+00:00",
-  "wins": 8,
-  "losses": 12,
-  "total_signals": 45,
-  "report_sent_50": false,
+  "trailing_sims": [],
+  "daily_brief": {
+    "date_utc": "2026-12-13",
+    "date_ist": "2026-12-13",
+    "created_utc": "2026-12-13 11:23:29.234987+00:00",
+    "bias": "BEARISH",
+    "m_dir": "RANGE",
+    "w_dir": "UP",
+    "d_dir": "DOWN",
+    "prev_high": 48234.84,
+    "prev_low": 46915.12,
+    "inv_level": 51023.45,
+    "invalidated": false,
+    "h4_warned": false,
+    "htf_pois": [
+      {
+        "low": 49222.93,
+        "high": 50631.3,
+        "kind": "OB",
+        "tf": "H4",
+        "time": "2026-12-09 20:00:00+00:00",
+        "touched": false
+      },
+      {
+        "low": 53516.57,
+        "high": 58739.69,
+        "kind": "FVG",
+        "tf": "D",
+        "time": "2026-12-04 00:00:00+00:00",
+        "touched": false
+      },
+      {
+        "low": 66055.1,
+        "high": 67653.07,
+        "kind": "FVG",
+        "tf": "D",
+        "time": "2026-11-15 00:00:00+00:00",
+        "touched": false
+      }
+    ],
+    "daily_bull_zones": [],
+    "daily_bear_zones": [
+      {
+        "low": 71428.53,
+        "high": 73141.53,
+        "kind": "FVG",
+        "tf": "D",
+        "time": "2026-11-13 00:00:00+00:00"
+      },
+      {
+        "low": 68377.54,
+        "high": 71084.05,
+        "kind": "FVG",
+        "tf": "D",
+        "time": "2026-11-14 00:00:00+00:00"
+      },
+      {
+        "low": 66055.1,
+        "high": 67653.07,
+        "kind": "FVG",
+        "tf": "D",
+        "time": "2026-11-15 00:00:00+00:00"
+      },
+      {
+        "low": 53516.57,
+        "high": 58739.69,
+        "kind": "FVG",
+        "tf": "D",
+        "time": "2026-12-04 00:00:00+00:00"
+      }
+    ],
+    "weekly_bull_zones": [],
+    "weekly_bear_zones": [
+      {
+        "low": 65604.6,
+        "high": 73691.77,
+        "kind": "FVG",
+        "tf": "W",
+        "time": "2026-11-16 00:00:00+00:00"
+      }
+    ]
+  },
   "trades_today": {
-    "date": "2026-12-13",
-    "n": 1
-  }
+    "date": "",
+    "n": 0,
+    "losses": 0
+  },
+  "processed_bos": [],
+  "wins": 0,
+  "losses": 0,
+  "total_signals": 0,
+  "report_sent_30": false,
+  "report_sent_50": false
 }
