@@ -1,56 +1,22 @@
 {
   "version": "v2.3-ICT-Quality",
   "balance": 10054.0,
-  "open_trade": null,
-  "pending_setup": {
+  "open_trade": {
+    "log_id": "SIG-4",
     "direction": "SELL",
-    "bos_level": 47630.97,
-    "bos_close_time": "2026-12-13 16:45:00+00:00",
-    "bos_swept": true,
-    "created": "2026-12-13 16:46:00+00:00",
-    "market_entry": 47555.45,
-    "fvg_zone": [
-      47645.45,
-      47720.75
-    ],
-    "sl": 47744.88,
-    "impulse": {
-      "tf": "3m",
-      "time": "2026-12-13 16:33:00+00:00",
-      "body": 120.91,
-      "atr": 64.03,
-      "body_atr": 1.89,
-      "opp_wick_pct": 0.2,
-      "fvg_zone": [
-        47645.45,
-        47720.75
-      ],
-      "sl_base": 47744.88
-    },
-    "quality": {
-      "score": 65,
-      "grade": "B",
-      "bias_aligned": "saath",
-      "daily_bias": "BEARISH",
-      "in_session": true,
-      "sl_m15_atr": 1.09,
-      "magnet": null,
-      "opposing_htf": null,
-      "warnings": [
-        "H4 fractal (\u2191) ke khilaaf",
-        "H1 fractal (\u2191) ke khilaaf"
-      ],
-      "block_reason": null
-    },
-    "fractals": {
-      "M": "RANGE",
-      "W": "UP",
-      "D": "DOWN",
-      "H4": "UP",
-      "H1": "UP",
-      "M15": "DOWN"
-    }
+    "entry": 47645.45,
+    "sl": 47845.45,
+    "tp": 47245.45,
+    "tp_1_to_2": 47245.45,
+    "entry_time": "2026-12-13 16:58:00+00:00",
+    "capped": false,
+    "net_rr": 1.5,
+    "lot": 0.15,
+    "grade": "B",
+    "score": 65,
+    "trade_date_ist": "2026-12-13"
   },
+  "pending_setup": null,
   "shadow_trades": [],
   "trailing_sims": [],
   "daily_brief": {
@@ -136,7 +102,7 @@
   },
   "trades_today": {
     "date": "2026-12-13",
-    "n": 1,
+    "n": 2,
     "losses": 0
   },
   "processed_bos": [
@@ -149,7 +115,7 @@
   ],
   "wins": 1,
   "losses": 0,
-  "total_signals": 3,
+  "total_signals": 4,
   "report_sent_30": false,
   "report_sent_50": false
 }

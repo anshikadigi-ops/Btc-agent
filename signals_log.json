@@ -524,5 +524,69 @@
   },
   "time_ist": "2026-12-13 22:16:08 IST",
   "version": "v2.3-ICT-Quality"
+ },
+ {
+  "id": "SIG-4",
+  "counts_as_signal": true,
+  "direction": "SELL",
+  "bos_level": 47630.97,
+  "impulse": {
+   "tf": "3m",
+   "time": "2026-12-13 16:33:00+00:00",
+   "body": 120.91,
+   "atr": 64.03,
+   "body_atr": 1.89,
+   "opp_wick_pct": 0.2,
+   "fvg_zone": [
+    47645.45,
+    47720.75
+   ],
+   "sl_base": 47744.88
+  },
+  "fvg_zone": [
+   47645.45,
+   47720.75
+  ],
+  "entry": 47645.45,
+  "fractals": {
+   "M": "RANGE",
+   "W": "UP",
+   "D": "DOWN",
+   "H4": "UP",
+   "H1": "UP",
+   "M15": "DOWN"
+  },
+  "quality": {
+   "score": 65,
+   "grade": "B",
+   "bias_aligned": "saath",
+   "daily_bias": "BEARISH",
+   "in_session": true,
+   "sl_m15_atr": 1.09,
+   "magnet": null,
+   "opposing_htf": null,
+   "warnings": [
+    "H4 fractal (\u2191) ke khilaaf",
+    "H1 fractal (\u2191) ke khilaaf"
+   ],
+   "block_reason": null
+  },
+  "bos_swept": true,
+  "status": "EXECUTED",
+  "filters": {
+   "M15_BOS": "PASS",
+   "IMPULSE_FVG": "PASS",
+   "QUALITY_SCORE": "B (65/100)"
+  },
+  "sl": 47845.45,
+  "tp": 47245.45,
+  "tp_1_to_2": 47245.45,
+  "capped": false,
+  "cap_note": "Clean path to 1:2",
+  "net_rr": 1.5,
+  "actual_outcome": "PENDING",
+  "fixed_1_2_outcome": "SAME_AS_ACTUAL",
+  "time_ist": "2026-12-13 22:31:42 IST",
+  "version": "v2.3-ICT-Quality"
  }
 ]
