@@ -469,5 +469,54 @@
    "mfe_rr": 2.04,
    "mae_rr": 0.59
   }
+ },
+ {
+  "id": "EVT-1797180368",
+  "status": "SETUP_FOUND",
+  "counts_as_signal": false,
+  "direction": "SELL",
+  "bos_level": 47630.97,
+  "impulse": {
+   "tf": "3m",
+   "time": "2026-12-13 16:33:00+00:00",
+   "body": 120.91,
+   "atr": 64.03,
+   "body_atr": 1.89,
+   "opp_wick_pct": 0.2,
+   "fvg_zone": [
+    47645.45,
+    47720.75
+   ],
+   "sl_base": 47744.88
+  },
+  "fvg_zone": [
+   47645.45,
+   47720.75
+  ],
+  "quality": {
+   "score": 65,
+   "grade": "B",
+   "bias_aligned": "saath",
+   "daily_bias": "BEARISH",
+   "in_session": true,
+   "sl_m15_atr": 1.09,
+   "magnet": null,
+   "opposing_htf": null,
+   "warnings": [
+    "H4 fractal (\u2191) ke khilaaf",
+    "H1 fractal (\u2191) ke khilaaf"
+   ],
+   "block_reason": null
+  },
+  "fractals": {
+   "M": "RANGE",
+   "W": "UP",
+   "D": "DOWN",
+   "H4": "UP",
+   "H1": "UP",
+   "M15": "DOWN"
+  },
+  "time_ist": "2026-12-13 22:16:08 IST",
+  "version": "v2.3-ICT-Quality"
  }
 ]

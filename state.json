@@ -2,7 +2,55 @@
   "version": "v2.3-ICT-Quality",
   "balance": 10054.0,
   "open_trade": null,
-  "pending_setup": null,
+  "pending_setup": {
+    "direction": "SELL",
+    "bos_level": 47630.97,
+    "bos_close_time": "2026-12-13 16:45:00+00:00",
+    "bos_swept": true,
+    "created": "2026-12-13 16:46:00+00:00",
+    "market_entry": 47555.45,
+    "fvg_zone": [
+      47645.45,
+      47720.75
+    ],
+    "sl": 47744.88,
+    "impulse": {
+      "tf": "3m",
+      "time": "2026-12-13 16:33:00+00:00",
+      "body": 120.91,
+      "atr": 64.03,
+      "body_atr": 1.89,
+      "opp_wick_pct": 0.2,
+      "fvg_zone": [
+        47645.45,
+        47720.75
+      ],
+      "sl_base": 47744.88
+    },
+    "quality": {
+      "score": 65,
+      "grade": "B",
+      "bias_aligned": "saath",
+      "daily_bias": "BEARISH",
+      "in_session": true,
+      "sl_m15_atr": 1.09,
+      "magnet": null,
+      "opposing_htf": null,
+      "warnings": [
+        "H4 fractal (\u2191) ke khilaaf",
+        "H1 fractal (\u2191) ke khilaaf"
+      ],
+      "block_reason": null
+    },
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "UP",
+      "H1": "UP",
+      "M15": "DOWN"
+    }
+  },
   "shadow_trades": [],
   "trailing_sims": [
     {
@@ -12,9 +60,9 @@
       "sl_pts": 200.0,
       "tp_hit_ts": "2026-12-13 16:39:00+00:00",
       "trail_dist": 256.03,
-      "peak_price": 47457.4,
+      "peak_price": 47418.12,
       "trail_stop": 47617.4,
-      "last_checked": "2026-12-13 16:39:00+00:00"
+      "last_checked": "2026-12-13 16:46:00+00:00"
     }
   ],
   "daily_brief": {
@@ -108,7 +156,8 @@
     "2026-12-13 13:30:00+00:00",
     "2026-12-13 13:45:00+00:00",
     "2026-12-13 14:30:00+00:00",
-    "2026-12-13 15:15:00+00:00"
+    "2026-12-13 15:15:00+00:00",
+    "2026-12-13 16:30:00+00:00"
   ],
   "wins": 1,
   "losses": 0,
