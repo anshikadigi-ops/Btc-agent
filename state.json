@@ -20,19 +20,7 @@
       "atr": 44.38
     }
   },
-  "shadow_trades": [
-    {
-      "log_id": "SIG-45",
-      "direction": "SELL",
-      "entry": 48226.26,
-      "sl": 48426.26,
-      "tp": 47826.26,
-      "sl_pts": 200.0,
-      "tp_pts": 400.0,
-      "since": "2026-12-13 09:04:00+00:00",
-      "field": "fixed_1_2_outcome"
-    }
-  ],
+  "shadow_trades": [],
   "last_trade_date_ist": "2026-12-13",
   "last_bos_candle": "2026-12-13 10:00:00+00:00",
   "wins": 8,
