@@ -304,5 +304,62 @@
   "hypothetical_outcome": "PENDING",
   "time_ist": "2026-12-13 20:21:07 IST",
   "version": "v2.3-ICT-Quality"
+ },
+ {
+  "id": "EVT-1797175887",
+  "status": "SETUP_FOUND",
+  "counts_as_signal": false,
+  "direction": "SELL",
+  "bos_level": 47888.68,
+  "impulse": {
+   "tf": "3m",
+   "time": "2026-12-13 15:24:00+00:00",
+   "body": 121.35,
+   "atr": 74.09,
+   "body_atr": 1.64,
+   "opp_wick_pct": 0.0,
+   "fvg_zone": [
+    47857.4,
+    47930.27
+   ],
+   "sl_base": 47959.47
+  },
+  "fvg_zone": [
+   47857.4,
+   47930.27
+  ],
+  "quality": {
+   "score": 68,
+   "grade": "B",
+   "bias_aligned": "saath",
+   "daily_bias": "BEARISH",
+   "in_session": true,
+   "sl_m15_atr": 1.25,
+   "magnet": {
+    "low": 49222.93,
+    "high": 50631.3,
+    "kind": "OB",
+    "tf": "H4",
+    "time": "2026-12-09 20:00:00+00:00",
+    "relation": "BEHIND_SL",
+    "dist_from_sl": 1165.53
+   },
+   "opposing_htf": null,
+   "warnings": [
+    "H4 structure RANGE me hai",
+    "HTF Magnet: H4 Bearish OB 49,223-50,631 SL ke 1166 pts upar"
+   ],
+   "block_reason": null
+  },
+  "fractals": {
+   "M": "RANGE",
+   "W": "UP",
+   "D": "DOWN",
+   "H4": "RANGE",
+   "H1": "RANGE",
+   "M15": "RANGE"
+  },
+  "time_ist": "2026-12-13 21:01:27 IST",
+  "version": "v2.3-ICT-Quality"
  }
 ]

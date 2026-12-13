@@ -2,7 +2,63 @@
   "version": "v2.3-ICT-Quality",
   "balance": 10000.0,
   "open_trade": null,
-  "pending_setup": null,
+  "pending_setup": {
+    "direction": "SELL",
+    "bos_level": 47888.68,
+    "bos_close_time": "2026-12-13 15:30:00+00:00",
+    "bos_swept": true,
+    "created": "2026-12-13 15:31:00+00:00",
+    "market_entry": 47891.44,
+    "fvg_zone": [
+      47857.4,
+      47930.27
+    ],
+    "sl": 47959.47,
+    "impulse": {
+      "tf": "3m",
+      "time": "2026-12-13 15:24:00+00:00",
+      "body": 121.35,
+      "atr": 74.09,
+      "body_atr": 1.64,
+      "opp_wick_pct": 0.0,
+      "fvg_zone": [
+        47857.4,
+        47930.27
+      ],
+      "sl_base": 47959.47
+    },
+    "quality": {
+      "score": 68,
+      "grade": "B",
+      "bias_aligned": "saath",
+      "daily_bias": "BEARISH",
+      "in_session": true,
+      "sl_m15_atr": 1.25,
+      "magnet": {
+        "low": 49222.93,
+        "high": 50631.3,
+        "kind": "OB",
+        "tf": "H4",
+        "time": "2026-12-09 20:00:00+00:00",
+        "relation": "BEHIND_SL",
+        "dist_from_sl": 1165.53
+      },
+      "opposing_htf": null,
+      "warnings": [
+        "H4 structure RANGE me hai",
+        "HTF Magnet: H4 Bearish OB 49,223-50,631 SL ke 1166 pts upar"
+      ],
+      "block_reason": null
+    },
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "RANGE",
+      "H1": "RANGE",
+      "M15": "RANGE"
+    }
+  },
   "shadow_trades": [
     {
       "log_id": "SIG-1",
@@ -118,7 +174,8 @@
     "2026-12-13 11:30:00+00:00",
     "2026-12-13 13:30:00+00:00",
     "2026-12-13 13:45:00+00:00",
-    "2026-12-13 14:30:00+00:00"
+    "2026-12-13 14:30:00+00:00",
+    "2026-12-13 15:15:00+00:00"
   ],
   "wins": 0,
   "losses": 0,
