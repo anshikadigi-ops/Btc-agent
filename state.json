@@ -5,17 +5,6 @@
   "pending_setup": null,
   "shadow_trades": [
     {
-      "log_id": "SIG-44",
-      "direction": "BUY",
-      "entry": 48440.05,
-      "sl": 48089.01,
-      "tp": 49142.13,
-      "sl_pts": 351.04,
-      "tp_pts": 702.08,
-      "since": "2026-12-13 05:16:00+00:00",
-      "field": "hypothetical_outcome"
-    },
-    {
       "log_id": "SIG-45",
       "direction": "SELL",
       "entry": 48226.26,
