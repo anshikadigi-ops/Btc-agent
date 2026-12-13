@@ -2,64 +2,7 @@
   "version": "v2.3-ICT-Quality",
   "balance": 10000.0,
   "open_trade": null,
-  "pending_setup": {
-    "direction": "BUY",
-    "bos_level": 47862.62,
-    "bos_close_time": "2026-12-13 14:45:00+00:00",
-    "bos_swept": true,
-    "created": "2026-12-13 14:46:00+00:00",
-    "market_entry": 47920.67,
-    "fvg_zone": [
-      47819.05,
-      47863.08
-    ],
-    "sl": 47843.03,
-    "impulse": {
-      "tf": "1m",
-      "time": "2026-12-13 14:34:00+00:00",
-      "body": 67.7,
-      "atr": 42.19,
-      "body_atr": 1.6,
-      "opp_wick_pct": 0.0,
-      "fvg_zone": [
-        47819.05,
-        47863.08
-      ],
-      "sl_base": 47843.03
-    },
-    "quality": {
-      "score": 44,
-      "grade": "C",
-      "bias_aligned": "khilaaf",
-      "daily_bias": "BEARISH",
-      "in_session": true,
-      "sl_m15_atr": 1.2,
-      "magnet": null,
-      "opposing_htf": {
-        "low": 47888.68,
-        "high": 48659.15,
-        "kind": "OB",
-        "tf": "H4",
-        "time": "2026-12-13 04:00:00+00:00",
-        "dist_from_entry": 25.6
-      },
-      "warnings": [
-        "Daily bias (BEARISH) ke khilaaf",
-        "H4 structure RANGE me hai",
-        "1m impulse (3m se halka signal)",
-        "Raaste me H4 OB 47,889-48,659 (26 pts)"
-      ],
-      "block_reason": "LOW_QUALITY_SCORE (44/55)"
-    },
-    "fractals": {
-      "M": "RANGE",
-      "W": "UP",
-      "D": "DOWN",
-      "H4": "RANGE",
-      "H1": "RANGE",
-      "M15": "RANGE"
-    }
-  },
+  "pending_setup": null,
   "shadow_trades": [
     {
       "log_id": "SIG-1",
@@ -70,6 +13,17 @@
       "sl_pts": 200.0,
       "tp_pts": 400.0,
       "since": "2026-12-13 13:54:00+00:00",
+      "field": "hypothetical_outcome"
+    },
+    {
+      "log_id": "SIG-2",
+      "direction": "BUY",
+      "entry": 47863.08,
+      "sl": 47663.08,
+      "tp": 48263.08,
+      "sl_pts": 200.0,
+      "tp_pts": 400.0,
+      "since": "2026-12-13 14:50:00+00:00",
       "field": "hypothetical_outcome"
     }
   ],
@@ -168,7 +122,7 @@
   ],
   "wins": 0,
   "losses": 0,
-  "total_signals": 1,
+  "total_signals": 2,
   "report_sent_30": false,
   "report_sent_50": false
 }
