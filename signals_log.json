@@ -147,9 +147,21 @@
   },
   "sl": 47664.28,
   "tp": 48264.28,
-  "hypothetical_outcome": "PENDING",
+  "hypothetical_outcome": "LOSS",
   "time_ist": "2026-12-13 19:25:57 IST",
-  "version": "v2.3-ICT-Quality"
+  "version": "v2.3-ICT-Quality",
+  "hypothetical_outcome_pnl": -36.0,
+  "hypo_diag": {
+   "outcome": "LOSS",
+   "exit_candle_utc": "2026-12-13 16:35:00+00:00",
+   "exit_time_utc": "2026-12-13 16:36:00+00:00",
+   "exit_time_ist": "2026-12-13 22:06:00 IST",
+   "duration_mins": 162,
+   "mfe_pts": 178.03,
+   "mae_pts": 220.77,
+   "mfe_rr": 0.89,
+   "mae_rr": 1.1
+  }
  },
  {
   "id": "EVT-1797170500",
@@ -301,9 +313,21 @@
   },
   "sl": 47663.08,
   "tp": 48263.08,
-  "hypothetical_outcome": "PENDING",
+  "hypothetical_outcome": "LOSS",
   "time_ist": "2026-12-13 20:21:07 IST",
-  "version": "v2.3-ICT-Quality"
+  "version": "v2.3-ICT-Quality",
+  "hypothetical_outcome_pnl": -36.0,
+  "hypo_diag": {
+   "outcome": "LOSS",
+   "exit_candle_utc": "2026-12-13 16:35:00+00:00",
+   "exit_time_utc": "2026-12-13 16:36:00+00:00",
+   "exit_time_ist": "2026-12-13 22:06:00 IST",
+   "duration_mins": 106,
+   "mfe_pts": 179.23,
+   "mae_pts": 219.57,
+   "mfe_rr": 0.9,
+   "mae_rr": 1.1
+  }
  },
  {
   "id": "EVT-1797175887",
