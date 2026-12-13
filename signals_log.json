@@ -468,6 +468,12 @@
    "mae_pts": 117.21,
    "mfe_rr": 2.04,
    "mae_rr": 0.59
+  },
+  "trailing_result": {
+   "exit_price": 47617.4,
+   "peak_price": 47418.12,
+   "trailing_rr": 1.2,
+   "trailing_pnl": 30.0
   }
  },
  {
