@@ -682,5 +682,69 @@
   "hypothetical_outcome": "PENDING",
   "time_ist": "2026-12-14 00:16:10 IST",
   "version": "v2.3-ICT-Quality"
+ },
+ {
+  "id": "SIG-6",
+  "status": "BLOCKED",
+  "reason": "OFF_SESSION_HOURS",
+  "counts_as_signal": true,
+  "direction": "SELL",
+  "bos_level": 47888.68,
+  "impulse": {
+   "tf": "3m",
+   "time": "2026-12-13 20:00:00+00:00",
+   "body": 49.46,
+   "atr": 36.63,
+   "body_atr": 1.35,
+   "opp_wick_pct": 28.8,
+   "fvg_zone": [
+    47916.23,
+    47943.55
+   ],
+   "sl_base": 47948.65
+  },
+  "fvg_zone": [
+   47916.23,
+   47943.55
+  ],
+  "entry": 47916.23,
+  "sl": 48116.23,
+  "tp": 47516.23,
+  "fractals": {
+   "M": "RANGE",
+   "W": "UP",
+   "D": "DOWN",
+   "H4": "UP",
+   "H1": "RANGE",
+   "M15": "RANGE"
+  },
+  "quality": {
+   "score": 58,
+   "grade": "B",
+   "bias_aligned": "saath",
+   "daily_bias": "BEARISH",
+   "in_session": false,
+   "sl_m15_atr": 1.7,
+   "magnet": {
+    "low": 49222.93,
+    "high": 50631.3,
+    "kind": "OB",
+    "tf": "H4",
+    "time": "2026-12-09 20:00:00+00:00",
+    "relation": "BEHIND_SL",
+    "dist_from_sl": 1106.7
+   },
+   "opposing_htf": null,
+   "warnings": [
+    "H4 fractal (\u2191) ke khilaaf",
+    "HTF Magnet: H4 Bearish OB 49,223-50,631 SL ke 1107 pts upar",
+    "Off-hours (01:xx IST \u2014 active 09:00-23:00)"
+   ],
+   "block_reason": "OFF_SESSION_HOURS"
+  },
+  "hypothetical_entry": 47888.08,
+  "hypothetical_outcome": "PENDING",
+  "time_ist": "2026-12-14 01:45:05 IST",
+  "version": "v2.3-ICT-Quality"
  }
 ]
