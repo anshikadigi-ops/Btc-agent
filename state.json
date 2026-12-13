@@ -3,7 +3,19 @@
   "balance": 10018.0,
   "open_trade": null,
   "pending_setup": null,
-  "shadow_trades": [],
+  "shadow_trades": [
+    {
+      "log_id": "SIG-5",
+      "direction": "BUY",
+      "entry": 47987.67,
+      "sl": 47787.67,
+      "tp": 48387.67,
+      "sl_pts": 200.0,
+      "tp_pts": 400.0,
+      "since": "2026-12-13 18:46:10.364167+00:00",
+      "field": "hypothetical_outcome"
+    }
+  ],
   "trailing_sims": [],
   "daily_brief": {
     "date_utc": "2026-12-13",
@@ -99,11 +111,12 @@
     "2026-12-13 15:15:00+00:00",
     "2026-12-13 16:30:00+00:00",
     "2026-12-13 17:00:00+00:00",
-    "2026-12-13 17:30:00+00:00"
+    "2026-12-13 17:30:00+00:00",
+    "2026-12-13 18:30:00+00:00"
   ],
   "wins": 1,
   "losses": 1,
-  "total_signals": 4,
+  "total_signals": 5,
   "report_sent_30": false,
   "report_sent_50": false
 }
