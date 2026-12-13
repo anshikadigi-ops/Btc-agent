@@ -1,64 +1,22 @@
 {
   "version": "v2.3-ICT-Quality",
   "balance": 10000.0,
-  "open_trade": null,
-  "pending_setup": {
+  "open_trade": {
+    "log_id": "SIG-3",
     "direction": "SELL",
-    "bos_level": 47888.68,
-    "bos_close_time": "2026-12-13 15:30:00+00:00",
-    "bos_swept": true,
-    "created": "2026-12-13 15:31:00+00:00",
-    "market_entry": 47891.44,
-    "fvg_zone": [
-      47857.4,
-      47930.27
-    ],
-    "sl": 47959.47,
-    "impulse": {
-      "tf": "3m",
-      "time": "2026-12-13 15:24:00+00:00",
-      "body": 121.35,
-      "atr": 74.09,
-      "body_atr": 1.64,
-      "opp_wick_pct": 0.0,
-      "fvg_zone": [
-        47857.4,
-        47930.27
-      ],
-      "sl_base": 47959.47
-    },
-    "quality": {
-      "score": 68,
-      "grade": "B",
-      "bias_aligned": "saath",
-      "daily_bias": "BEARISH",
-      "in_session": true,
-      "sl_m15_atr": 1.25,
-      "magnet": {
-        "low": 49222.93,
-        "high": 50631.3,
-        "kind": "OB",
-        "tf": "H4",
-        "time": "2026-12-09 20:00:00+00:00",
-        "relation": "BEHIND_SL",
-        "dist_from_sl": 1165.53
-      },
-      "opposing_htf": null,
-      "warnings": [
-        "H4 structure RANGE me hai",
-        "HTF Magnet: H4 Bearish OB 49,223-50,631 SL ke 1166 pts upar"
-      ],
-      "block_reason": null
-    },
-    "fractals": {
-      "M": "RANGE",
-      "W": "UP",
-      "D": "DOWN",
-      "H4": "RANGE",
-      "H1": "RANGE",
-      "M15": "RANGE"
-    }
+    "entry": 47857.4,
+    "sl": 48057.4,
+    "tp": 47457.4,
+    "tp_1_to_2": 47457.4,
+    "entry_time": "2026-12-13 15:31:00+00:00",
+    "capped": false,
+    "net_rr": 1.5,
+    "lot": 0.15,
+    "grade": "B",
+    "score": 68,
+    "trade_date_ist": "2026-12-13"
   },
+  "pending_setup": null,
   "shadow_trades": [
     {
       "log_id": "SIG-1",
@@ -166,8 +124,8 @@
     ]
   },
   "trades_today": {
-    "date": "",
-    "n": 0,
+    "date": "2026-12-13",
+    "n": 1,
     "losses": 0
   },
   "processed_bos": [
@@ -179,7 +137,7 @@
   ],
   "wins": 0,
   "losses": 0,
-  "total_signals": 2,
+  "total_signals": 3,
   "report_sent_30": false,
   "report_sent_50": false
 }
