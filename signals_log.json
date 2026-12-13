@@ -3250,5 +3250,31 @@
   "fixed_1_2_outcome": "PENDING",
   "time_ist": "2026-12-13 14:35:50 IST",
   "version": "v2.2-ICT-Sniper"
+ },
+ {
+  "id": "EVT-1797154280",
+  "status": "NO_SETUP",
+  "reason": "BOS mila par impulse+untouched FVG nahi",
+  "counts_as_signal": false,
+  "direction": "BUY",
+  "bos_level": 48241.78,
+  "diag": {
+   "3m": {
+    "candles_scanned": 9,
+    "not_impulsive": 8,
+    "wrong_direction": 0,
+    "fvg_too_small": 1,
+    "fvg_already_touched": 0
+   },
+   "1m": {
+    "candles_scanned": 30,
+    "not_impulsive": 28,
+    "wrong_direction": 1,
+    "fvg_too_small": 1,
+    "fvg_already_touched": 0
+   }
+  },
+  "time_ist": "2026-12-13 15:01:20 IST",
+  "version": "v2.2-ICT-Sniper"
  }
 ]
