@@ -176,5 +176,63 @@
   },
   "time_ist": "2026-12-13 19:31:40 IST",
   "version": "v2.3-ICT-Quality"
+ },
+ {
+  "id": "EVT-1797173172",
+  "status": "SETUP_FOUND",
+  "counts_as_signal": false,
+  "direction": "BUY",
+  "bos_level": 47862.62,
+  "impulse": {
+   "tf": "1m",
+   "time": "2026-12-13 14:34:00+00:00",
+   "body": 67.7,
+   "atr": 42.19,
+   "body_atr": 1.6,
+   "opp_wick_pct": 0.0,
+   "fvg_zone": [
+    47819.05,
+    47863.08
+   ],
+   "sl_base": 47843.03
+  },
+  "fvg_zone": [
+   47819.05,
+   47863.08
+  ],
+  "quality": {
+   "score": 44,
+   "grade": "C",
+   "bias_aligned": "khilaaf",
+   "daily_bias": "BEARISH",
+   "in_session": true,
+   "sl_m15_atr": 1.2,
+   "magnet": null,
+   "opposing_htf": {
+    "low": 47888.68,
+    "high": 48659.15,
+    "kind": "OB",
+    "tf": "H4",
+    "time": "2026-12-13 04:00:00+00:00",
+    "dist_from_entry": 25.6
+   },
+   "warnings": [
+    "Daily bias (BEARISH) ke khilaaf",
+    "H4 structure RANGE me hai",
+    "1m impulse (3m se halka signal)",
+    "Raaste me H4 OB 47,889-48,659 (26 pts)"
+   ],
+   "block_reason": "LOW_QUALITY_SCORE (44/55)"
+  },
+  "fractals": {
+   "M": "RANGE",
+   "W": "UP",
+   "D": "DOWN",
+   "H4": "RANGE",
+   "H1": "RANGE",
+   "M15": "RANGE"
+  },
+  "time_ist": "2026-12-13 20:16:12 IST",
+  "version": "v2.3-ICT-Quality"
  }
 ]
