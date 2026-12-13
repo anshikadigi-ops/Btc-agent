@@ -1,24 +1,22 @@
 {
   "version": "v2.3-ICT-Quality",
-  "balance": 10000.0,
-  "open_trade": {
-    "log_id": "SIG-3",
-    "direction": "SELL",
-    "entry": 47857.4,
-    "sl": 48057.4,
-    "tp": 47457.4,
-    "tp_1_to_2": 47457.4,
-    "entry_time": "2026-12-13 15:31:00+00:00",
-    "capped": false,
-    "net_rr": 1.5,
-    "lot": 0.15,
-    "grade": "B",
-    "score": 68,
-    "trade_date_ist": "2026-12-13"
-  },
+  "balance": 10054.0,
+  "open_trade": null,
   "pending_setup": null,
   "shadow_trades": [],
-  "trailing_sims": [],
+  "trailing_sims": [
+    {
+      "log_id": "SIG-3",
+      "direction": "SELL",
+      "entry": 47857.4,
+      "sl_pts": 200.0,
+      "tp_hit_ts": "2026-12-13 16:39:00+00:00",
+      "trail_dist": 256.03,
+      "peak_price": 47457.4,
+      "trail_stop": 47617.4,
+      "last_checked": "2026-12-13 16:39:00+00:00"
+    }
+  ],
   "daily_brief": {
     "date_utc": "2026-12-13",
     "date_ist": "2026-12-13",
@@ -112,7 +110,7 @@
     "2026-12-13 14:30:00+00:00",
     "2026-12-13 15:15:00+00:00"
   ],
-  "wins": 0,
+  "wins": 1,
   "losses": 0,
   "total_signals": 3,
   "report_sent_30": false,
