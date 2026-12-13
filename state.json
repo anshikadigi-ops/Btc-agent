@@ -91,7 +91,9 @@
     "n": 0,
     "losses": 0
   },
-  "processed_bos": [],
+  "processed_bos": [
+    "2026-12-13 11:30:00+00:00"
+  ],
   "wins": 0,
   "losses": 0,
   "total_signals": 0,
