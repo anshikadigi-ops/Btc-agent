@@ -851,5 +851,31 @@
    "mfe_rr": 0.56,
    "mae_rr": 1.38
   }
+ },
+ {
+  "id": "EVT-1797207962",
+  "status": "NO_SETUP",
+  "reason": "BOS mila par impulse+untouched FVG nahi",
+  "counts_as_signal": false,
+  "direction": "SELL",
+  "bos_level": 47846.1,
+  "diag": {
+   "3m": {
+    "candles_scanned": 12,
+    "not_impulsive": 11,
+    "wrong_direction": 1,
+    "fvg_too_small": 0,
+    "fvg_already_touched": 0
+   },
+   "1m": {
+    "candles_scanned": 39,
+    "not_impulsive": 32,
+    "wrong_direction": 6,
+    "fvg_too_small": 0,
+    "fvg_already_touched": 1
+   }
+  },
+  "time_ist": "2026-12-14 05:56:02 IST",
+  "version": "v2.3-ICT-Quality"
  }
 ]
