@@ -1423,5 +1423,57 @@
   },
   "time_ist": "2026-12-14 14:01:39 IST",
   "version": "v2.3-ICT-Quality"
+ },
+ {
+  "id": "SIG-12",
+  "status": "MISSED",
+  "reason": "EXPIRED_6_M15_CANDLES",
+  "counts_as_signal": true,
+  "direction": "SELL",
+  "bos_level": 47101.78,
+  "impulse": {
+   "tf": "1m",
+   "time": "2026-12-14 08:24:00+00:00",
+   "body": 61.14,
+   "atr": 36.81,
+   "body_atr": 1.66,
+   "opp_wick_pct": 13.0,
+   "fvg_zone": [
+    47150.24,
+    47206.39
+   ],
+   "sl_base": 47225.05
+  },
+  "fvg_zone": [
+   47150.24,
+   47206.39
+  ],
+  "quality": {
+   "score": 76,
+   "grade": "A",
+   "bias_aligned": "saath",
+   "daily_bias": "BEARISH",
+   "in_session": true,
+   "sl_m15_atr": 1.18,
+   "magnet": null,
+   "opposing_htf": null,
+   "warnings": [
+    "H4 fractal (\u2191) ke khilaaf",
+    "1m impulse (3m se halka signal)"
+   ],
+   "block_reason": null
+  },
+  "fractals": {
+   "M": "RANGE",
+   "W": "UP",
+   "D": "DOWN",
+   "H4": "UP",
+   "H1": "DOWN",
+   "M15": "DOWN"
+  },
+  "hypothetical_entry": 47035.1,
+  "hypothetical_outcome": "PENDING",
+  "time_ist": "2026-12-14 15:31:42 IST",
+  "version": "v2.3-ICT-Quality"
  }
 ]
