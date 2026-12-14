@@ -1610,9 +1610,21 @@
   "capped": false,
   "cap_note": "Clean path to 1:2",
   "net_rr": 1.5,
-  "actual_outcome": "PENDING",
-  "fixed_1_2_outcome": "SAME_AS_ACTUAL",
+  "actual_outcome": "LOSS",
+  "fixed_1_2_outcome": "LOSS",
   "time_ist": "2026-12-14 19:01:33 IST",
-  "version": "v2.3-ICT-Quality"
+  "version": "v2.3-ICT-Quality",
+  "net_pnl": -36.0,
+  "trade_diag": {
+   "outcome": "LOSS",
+   "exit_candle_utc": "2026-12-14 13:50:00+00:00",
+   "exit_time_utc": "2026-12-14 13:51:00+00:00",
+   "exit_time_ist": "2026-12-14 19:21:00 IST",
+   "duration_mins": 26,
+   "mfe_pts": 18.83,
+   "mae_pts": 217.67,
+   "mfe_rr": 0.09,
+   "mae_rr": 1.09
+  }
  }
 ]
