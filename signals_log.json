@@ -1,1668 +1,1776 @@
 [
- {
-  "id": "EVT-1797162368",
-  "status": "NO_SETUP",
-  "reason": "BOS mila par impulse+untouched FVG nahi",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 47714.3,
-  "diag": {
-   "3m": {
-    "candles_scanned": 9,
-    "not_impulsive": 8,
-    "wrong_direction": 0,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 1
-   },
-   "1m": {
-    "candles_scanned": 30,
-    "not_impulsive": 25,
-    "wrong_direction": 3,
-    "fvg_too_small": 1,
-    "fvg_already_touched": 1
-   }
+  {
+    "id": "EVT-1797162368",
+    "status": "NO_SETUP",
+    "reason": "BOS mila par impulse+untouched FVG nahi",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 47714.3,
+    "diag": {
+      "3m": {
+        "candles_scanned": 9,
+        "not_impulsive": 8,
+        "wrong_direction": 0,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 1
+      },
+      "1m": {
+        "candles_scanned": 30,
+        "not_impulsive": 25,
+        "wrong_direction": 3,
+        "fvg_too_small": 1,
+        "fvg_already_touched": 1
+      }
+    },
+    "time_ist": "2026-12-13 17:16:08 IST",
+    "version": "v2.3-ICT-Quality"
   },
-  "time_ist": "2026-12-13 17:16:08 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "EVT-1797169561",
-  "status": "SETUP_FOUND",
-  "counts_as_signal": false,
-  "direction": "BUY",
-  "bos_level": 47862.62,
-  "impulse": {
-   "tf": "3m",
-   "time": "2026-12-13 13:36:00+00:00",
-   "body": 130.69,
-   "atr": 51.69,
-   "body_atr": 2.53,
-   "opp_wick_pct": 0.0,
-   "fvg_zone": [
-    47794.69,
-    47864.28
-   ],
-   "sl_base": 47797.58
+  {
+    "id": "EVT-1797169561",
+    "status": "SETUP_FOUND",
+    "counts_as_signal": false,
+    "direction": "BUY",
+    "bos_level": 47862.62,
+    "impulse": {
+      "tf": "3m",
+      "time": "2026-12-13 13:36:00+00:00",
+      "body": 130.69,
+      "atr": 51.69,
+      "body_atr": 2.53,
+      "opp_wick_pct": 0.0,
+      "fvg_zone": [
+        47794.69,
+        47864.28
+      ],
+      "sl_base": 47797.58
+    },
+    "fvg_zone": [
+      47794.69,
+      47864.28
+    ],
+    "quality": {
+      "score": 48,
+      "grade": "C",
+      "bias_aligned": "khilaaf",
+      "daily_bias": "BEARISH",
+      "in_session": true,
+      "sl_m15_atr": 1.2,
+      "magnet": null,
+      "opposing_htf": {
+        "low": 47888.68,
+        "high": 48659.15,
+        "kind": "OB",
+        "tf": "H4",
+        "time": "2026-12-13 04:00:00+00:00",
+        "dist_from_entry": 24.4
+      },
+      "warnings": [
+        "Daily bias (BEARISH) ke khilaaf",
+        "H4 structure RANGE me hai",
+        "Raaste me H4 OB 47,889-48,659 (24 pts)"
+      ],
+      "block_reason": "LOW_QUALITY_SCORE (48/55)"
+    },
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "RANGE",
+      "H1": "RANGE",
+      "M15": "DOWN"
+    },
+    "time_ist": "2026-12-13 19:16:01 IST",
+    "version": "v2.3-ICT-Quality"
   },
-  "fvg_zone": [
-   47794.69,
-   47864.28
-  ],
-  "quality": {
-   "score": 48,
-   "grade": "C",
-   "bias_aligned": "khilaaf",
-   "daily_bias": "BEARISH",
-   "in_session": true,
-   "sl_m15_atr": 1.2,
-   "magnet": null,
-   "opposing_htf": {
-    "low": 47888.68,
-    "high": 48659.15,
-    "kind": "OB",
-    "tf": "H4",
-    "time": "2026-12-13 04:00:00+00:00",
-    "dist_from_entry": 24.4
-   },
-   "warnings": [
-    "Daily bias (BEARISH) ke khilaaf",
-    "H4 structure RANGE me hai",
-    "Raaste me H4 OB 47,889-48,659 (24 pts)"
-   ],
-   "block_reason": "LOW_QUALITY_SCORE (48/55)"
+  {
+    "id": "SIG-1",
+    "counts_as_signal": true,
+    "direction": "BUY",
+    "bos_level": 47862.62,
+    "impulse": {
+      "tf": "3m",
+      "time": "2026-12-13 13:36:00+00:00",
+      "body": 130.69,
+      "atr": 51.69,
+      "body_atr": 2.53,
+      "opp_wick_pct": 0.0,
+      "fvg_zone": [
+        47794.69,
+        47864.28
+      ],
+      "sl_base": 47797.58
+    },
+    "fvg_zone": [
+      47794.69,
+      47864.28
+    ],
+    "entry": 47864.28,
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "RANGE",
+      "H1": "RANGE",
+      "M15": "DOWN"
+    },
+    "quality": {
+      "score": 48,
+      "grade": "C",
+      "bias_aligned": "khilaaf",
+      "daily_bias": "BEARISH",
+      "in_session": true,
+      "sl_m15_atr": 1.2,
+      "magnet": null,
+      "opposing_htf": {
+        "low": 47888.68,
+        "high": 48659.15,
+        "kind": "OB",
+        "tf": "H4",
+        "time": "2026-12-13 04:00:00+00:00",
+        "dist_from_entry": 24.4
+      },
+      "warnings": [
+        "Daily bias (BEARISH) ke khilaaf",
+        "H4 structure RANGE me hai",
+        "Raaste me H4 OB 47,889-48,659 (24 pts)"
+      ],
+      "block_reason": "LOW_QUALITY_SCORE (48/55)"
+    },
+    "bos_swept": true,
+    "status": "BLOCKED",
+    "reason": "LOW_QUALITY_SCORE (48/55)",
+    "filters": {
+      "M15_BOS": "PASS",
+      "IMPULSE_FVG": "PASS",
+      "QUALITY_SCORE": "C (48/100)",
+      "QUALITY_GATE": "BLOCK (LOW_QUALITY_SCORE (48/55))"
+    },
+    "sl": 47664.28,
+    "tp": 48264.28,
+    "hypothetical_outcome": "LOSS",
+    "time_ist": "2026-12-13 19:25:57 IST",
+    "version": "v2.3-ICT-Quality",
+    "hypothetical_outcome_pnl": -36.0,
+    "hypo_diag": {
+      "outcome": "LOSS",
+      "exit_candle_utc": "2026-12-13 16:35:00+00:00",
+      "exit_time_utc": "2026-12-13 16:36:00+00:00",
+      "exit_time_ist": "2026-12-13 22:06:00 IST",
+      "duration_mins": 162,
+      "mfe_pts": 178.03,
+      "mae_pts": 220.77,
+      "mfe_rr": 0.89,
+      "mae_rr": 1.1
+    }
   },
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "RANGE",
-   "H1": "RANGE",
-   "M15": "DOWN"
+  {
+    "id": "EVT-1797170500",
+    "status": "NO_SETUP",
+    "reason": "BOS mila par impulse+untouched FVG nahi",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 47888.68,
+    "diag": {
+      "3m": {
+        "candles_scanned": 9,
+        "not_impulsive": 7,
+        "wrong_direction": 2,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 0
+      },
+      "1m": {
+        "candles_scanned": 30,
+        "not_impulsive": 26,
+        "wrong_direction": 2,
+        "fvg_too_small": 1,
+        "fvg_already_touched": 1
+      }
+    },
+    "time_ist": "2026-12-13 19:31:40 IST",
+    "version": "v2.3-ICT-Quality"
   },
-  "time_ist": "2026-12-13 19:16:01 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "SIG-1",
-  "counts_as_signal": true,
-  "direction": "BUY",
-  "bos_level": 47862.62,
-  "impulse": {
-   "tf": "3m",
-   "time": "2026-12-13 13:36:00+00:00",
-   "body": 130.69,
-   "atr": 51.69,
-   "body_atr": 2.53,
-   "opp_wick_pct": 0.0,
-   "fvg_zone": [
-    47794.69,
-    47864.28
-   ],
-   "sl_base": 47797.58
+  {
+    "id": "EVT-1797173172",
+    "status": "SETUP_FOUND",
+    "counts_as_signal": false,
+    "direction": "BUY",
+    "bos_level": 47862.62,
+    "impulse": {
+      "tf": "1m",
+      "time": "2026-12-13 14:34:00+00:00",
+      "body": 67.7,
+      "atr": 42.19,
+      "body_atr": 1.6,
+      "opp_wick_pct": 0.0,
+      "fvg_zone": [
+        47819.05,
+        47863.08
+      ],
+      "sl_base": 47843.03
+    },
+    "fvg_zone": [
+      47819.05,
+      47863.08
+    ],
+    "quality": {
+      "score": 44,
+      "grade": "C",
+      "bias_aligned": "khilaaf",
+      "daily_bias": "BEARISH",
+      "in_session": true,
+      "sl_m15_atr": 1.2,
+      "magnet": null,
+      "opposing_htf": {
+        "low": 47888.68,
+        "high": 48659.15,
+        "kind": "OB",
+        "tf": "H4",
+        "time": "2026-12-13 04:00:00+00:00",
+        "dist_from_entry": 25.6
+      },
+      "warnings": [
+        "Daily bias (BEARISH) ke khilaaf",
+        "H4 structure RANGE me hai",
+        "1m impulse (3m se halka signal)",
+        "Raaste me H4 OB 47,889-48,659 (26 pts)"
+      ],
+      "block_reason": "LOW_QUALITY_SCORE (44/55)"
+    },
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "RANGE",
+      "H1": "RANGE",
+      "M15": "RANGE"
+    },
+    "time_ist": "2026-12-13 20:16:12 IST",
+    "version": "v2.3-ICT-Quality"
   },
-  "fvg_zone": [
-   47794.69,
-   47864.28
-  ],
-  "entry": 47864.28,
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "RANGE",
-   "H1": "RANGE",
-   "M15": "DOWN"
+  {
+    "id": "SIG-2",
+    "counts_as_signal": true,
+    "direction": "BUY",
+    "bos_level": 47862.62,
+    "impulse": {
+      "tf": "1m",
+      "time": "2026-12-13 14:34:00+00:00",
+      "body": 67.7,
+      "atr": 42.19,
+      "body_atr": 1.6,
+      "opp_wick_pct": 0.0,
+      "fvg_zone": [
+        47819.05,
+        47863.08
+      ],
+      "sl_base": 47843.03
+    },
+    "fvg_zone": [
+      47819.05,
+      47863.08
+    ],
+    "entry": 47863.08,
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "RANGE",
+      "H1": "RANGE",
+      "M15": "RANGE"
+    },
+    "quality": {
+      "score": 44,
+      "grade": "C",
+      "bias_aligned": "khilaaf",
+      "daily_bias": "BEARISH",
+      "in_session": true,
+      "sl_m15_atr": 1.19,
+      "magnet": null,
+      "opposing_htf": {
+        "low": 47888.68,
+        "high": 48665.15,
+        "kind": "OB",
+        "tf": "H4",
+        "time": "2026-12-13 04:00:00+00:00",
+        "dist_from_entry": 25.6
+      },
+      "warnings": [
+        "Daily bias (BEARISH) ke khilaaf",
+        "H4 structure RANGE me hai",
+        "1m impulse (3m se halka signal)",
+        "Raaste me H4 OB 47,889-48,665 (26 pts)"
+      ],
+      "block_reason": "LOW_QUALITY_SCORE (44/55)"
+    },
+    "bos_swept": true,
+    "status": "BLOCKED",
+    "reason": "LOW_QUALITY_SCORE (44/55)",
+    "filters": {
+      "M15_BOS": "PASS",
+      "IMPULSE_FVG": "PASS",
+      "QUALITY_SCORE": "C (44/100)",
+      "QUALITY_GATE": "BLOCK (LOW_QUALITY_SCORE (44/55))"
+    },
+    "sl": 47663.08,
+    "tp": 48263.08,
+    "hypothetical_outcome": "LOSS",
+    "time_ist": "2026-12-13 20:21:07 IST",
+    "version": "v2.3-ICT-Quality",
+    "hypothetical_outcome_pnl": -36.0,
+    "hypo_diag": {
+      "outcome": "LOSS",
+      "exit_candle_utc": "2026-12-13 16:35:00+00:00",
+      "exit_time_utc": "2026-12-13 16:36:00+00:00",
+      "exit_time_ist": "2026-12-13 22:06:00 IST",
+      "duration_mins": 106,
+      "mfe_pts": 179.23,
+      "mae_pts": 219.57,
+      "mfe_rr": 0.9,
+      "mae_rr": 1.1
+    }
   },
-  "quality": {
-   "score": 48,
-   "grade": "C",
-   "bias_aligned": "khilaaf",
-   "daily_bias": "BEARISH",
-   "in_session": true,
-   "sl_m15_atr": 1.2,
-   "magnet": null,
-   "opposing_htf": {
-    "low": 47888.68,
-    "high": 48659.15,
-    "kind": "OB",
-    "tf": "H4",
-    "time": "2026-12-13 04:00:00+00:00",
-    "dist_from_entry": 24.4
-   },
-   "warnings": [
-    "Daily bias (BEARISH) ke khilaaf",
-    "H4 structure RANGE me hai",
-    "Raaste me H4 OB 47,889-48,659 (24 pts)"
-   ],
-   "block_reason": "LOW_QUALITY_SCORE (48/55)"
+  {
+    "id": "EVT-1797175887",
+    "status": "SETUP_FOUND",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 47888.68,
+    "impulse": {
+      "tf": "3m",
+      "time": "2026-12-13 15:24:00+00:00",
+      "body": 121.35,
+      "atr": 74.09,
+      "body_atr": 1.64,
+      "opp_wick_pct": 0.0,
+      "fvg_zone": [
+        47857.4,
+        47930.27
+      ],
+      "sl_base": 47959.47
+    },
+    "fvg_zone": [
+      47857.4,
+      47930.27
+    ],
+    "quality": {
+      "score": 68,
+      "grade": "B",
+      "bias_aligned": "saath",
+      "daily_bias": "BEARISH",
+      "in_session": true,
+      "sl_m15_atr": 1.25,
+      "magnet": {
+        "low": 49222.93,
+        "high": 50631.3,
+        "kind": "OB",
+        "tf": "H4",
+        "time": "2026-12-09 20:00:00+00:00",
+        "relation": "BEHIND_SL",
+        "dist_from_sl": 1165.53
+      },
+      "opposing_htf": null,
+      "warnings": [
+        "H4 structure RANGE me hai",
+        "HTF Magnet: H4 Bearish OB 49,223-50,631 SL ke 1166 pts upar"
+      ],
+      "block_reason": null
+    },
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "RANGE",
+      "H1": "RANGE",
+      "M15": "RANGE"
+    },
+    "time_ist": "2026-12-13 21:01:27 IST",
+    "version": "v2.3-ICT-Quality"
   },
-  "bos_swept": true,
-  "status": "BLOCKED",
-  "reason": "LOW_QUALITY_SCORE (48/55)",
-  "filters": {
-   "M15_BOS": "PASS",
-   "IMPULSE_FVG": "PASS",
-   "QUALITY_SCORE": "C (48/100)",
-   "QUALITY_GATE": "BLOCK (LOW_QUALITY_SCORE (48/55))"
+  {
+    "id": "SIG-3",
+    "counts_as_signal": true,
+    "direction": "SELL",
+    "bos_level": 47888.68,
+    "impulse": {
+      "tf": "3m",
+      "time": "2026-12-13 15:24:00+00:00",
+      "body": 121.35,
+      "atr": 74.09,
+      "body_atr": 1.64,
+      "opp_wick_pct": 0.0,
+      "fvg_zone": [
+        47857.4,
+        47930.27
+      ],
+      "sl_base": 47959.47
+    },
+    "fvg_zone": [
+      47857.4,
+      47930.27
+    ],
+    "entry": 47857.4,
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "RANGE",
+      "H1": "RANGE",
+      "M15": "RANGE"
+    },
+    "quality": {
+      "score": 68,
+      "grade": "B",
+      "bias_aligned": "saath",
+      "daily_bias": "BEARISH",
+      "in_session": true,
+      "sl_m15_atr": 1.25,
+      "magnet": {
+        "low": 49222.93,
+        "high": 50631.3,
+        "kind": "OB",
+        "tf": "H4",
+        "time": "2026-12-09 20:00:00+00:00",
+        "relation": "BEHIND_SL",
+        "dist_from_sl": 1165.53
+      },
+      "opposing_htf": null,
+      "warnings": [
+        "H4 structure RANGE me hai",
+        "HTF Magnet: H4 Bearish OB 49,223-50,631 SL ke 1166 pts upar"
+      ],
+      "block_reason": null
+    },
+    "bos_swept": true,
+    "status": "EXECUTED",
+    "filters": {
+      "M15_BOS": "PASS",
+      "IMPULSE_FVG": "PASS",
+      "QUALITY_SCORE": "B (68/100)"
+    },
+    "sl": 48057.4,
+    "tp": 47457.4,
+    "tp_1_to_2": 47457.4,
+    "capped": false,
+    "cap_note": "Clean path to 1:2",
+    "net_rr": 1.5,
+    "actual_outcome": "WIN",
+    "fixed_1_2_outcome": "WIN",
+    "time_ist": "2026-12-13 21:05:56 IST",
+    "version": "v2.3-ICT-Quality",
+    "net_pnl": 54.0,
+    "trade_diag": {
+      "outcome": "WIN",
+      "exit_candle_utc": "2026-12-13 16:39:00+00:00",
+      "exit_time_utc": "2026-12-13 16:40:00+00:00",
+      "exit_time_ist": "2026-12-13 22:10:00 IST",
+      "duration_mins": 69,
+      "mfe_pts": 408.75,
+      "mae_pts": 117.21,
+      "mfe_rr": 2.04,
+      "mae_rr": 0.59
+    },
+    "trailing_result": {
+      "exit_price": 47617.4,
+      "peak_price": 47418.12,
+      "trailing_rr": 1.2,
+      "trailing_pnl": 30.0
+    }
   },
-  "sl": 47664.28,
-  "tp": 48264.28,
-  "hypothetical_outcome": "LOSS",
-  "time_ist": "2026-12-13 19:25:57 IST",
-  "version": "v2.3-ICT-Quality",
-  "hypothetical_outcome_pnl": -36.0,
-  "hypo_diag": {
-   "outcome": "LOSS",
-   "exit_candle_utc": "2026-12-13 16:35:00+00:00",
-   "exit_time_utc": "2026-12-13 16:36:00+00:00",
-   "exit_time_ist": "2026-12-13 22:06:00 IST",
-   "duration_mins": 162,
-   "mfe_pts": 178.03,
-   "mae_pts": 220.77,
-   "mfe_rr": 0.89,
-   "mae_rr": 1.1
+  {
+    "id": "EVT-1797180368",
+    "status": "SETUP_FOUND",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 47630.97,
+    "impulse": {
+      "tf": "3m",
+      "time": "2026-12-13 16:33:00+00:00",
+      "body": 120.91,
+      "atr": 64.03,
+      "body_atr": 1.89,
+      "opp_wick_pct": 0.2,
+      "fvg_zone": [
+        47645.45,
+        47720.75
+      ],
+      "sl_base": 47744.88
+    },
+    "fvg_zone": [
+      47645.45,
+      47720.75
+    ],
+    "quality": {
+      "score": 65,
+      "grade": "B",
+      "bias_aligned": "saath",
+      "daily_bias": "BEARISH",
+      "in_session": true,
+      "sl_m15_atr": 1.09,
+      "magnet": null,
+      "opposing_htf": null,
+      "warnings": [
+        "H4 fractal (\u2191) ke khilaaf",
+        "H1 fractal (\u2191) ke khilaaf"
+      ],
+      "block_reason": null
+    },
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "UP",
+      "H1": "UP",
+      "M15": "DOWN"
+    },
+    "time_ist": "2026-12-13 22:16:08 IST",
+    "version": "v2.3-ICT-Quality"
+  },
+  {
+    "id": "SIG-4",
+    "counts_as_signal": true,
+    "direction": "SELL",
+    "bos_level": 47630.97,
+    "impulse": {
+      "tf": "3m",
+      "time": "2026-12-13 16:33:00+00:00",
+      "body": 120.91,
+      "atr": 64.03,
+      "body_atr": 1.89,
+      "opp_wick_pct": 0.2,
+      "fvg_zone": [
+        47645.45,
+        47720.75
+      ],
+      "sl_base": 47744.88
+    },
+    "fvg_zone": [
+      47645.45,
+      47720.75
+    ],
+    "entry": 47645.45,
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "UP",
+      "H1": "UP",
+      "M15": "DOWN"
+    },
+    "quality": {
+      "score": 65,
+      "grade": "B",
+      "bias_aligned": "saath",
+      "daily_bias": "BEARISH",
+      "in_session": true,
+      "sl_m15_atr": 1.09,
+      "magnet": null,
+      "opposing_htf": null,
+      "warnings": [
+        "H4 fractal (\u2191) ke khilaaf",
+        "H1 fractal (\u2191) ke khilaaf"
+      ],
+      "block_reason": null
+    },
+    "bos_swept": true,
+    "status": "EXECUTED",
+    "filters": {
+      "M15_BOS": "PASS",
+      "IMPULSE_FVG": "PASS",
+      "QUALITY_SCORE": "B (65/100)"
+    },
+    "sl": 47845.45,
+    "tp": 47245.45,
+    "tp_1_to_2": 47245.45,
+    "capped": false,
+    "cap_note": "Clean path to 1:2",
+    "net_rr": 1.5,
+    "actual_outcome": "LOSS",
+    "fixed_1_2_outcome": "LOSS",
+    "time_ist": "2026-12-13 22:31:42 IST",
+    "version": "v2.3-ICT-Quality",
+    "net_pnl": -36.0,
+    "trade_diag": {
+      "outcome": "LOSS",
+      "exit_candle_utc": "2026-12-13 17:32:00+00:00",
+      "exit_time_utc": "2026-12-13 17:33:00+00:00",
+      "exit_time_ist": "2026-12-13 23:03:00 IST",
+      "duration_mins": 35,
+      "mfe_pts": 94.88,
+      "mae_pts": 251.43,
+      "mfe_rr": 0.47,
+      "mae_rr": 1.26
+    }
+  },
+  {
+    "id": "EVT-1797183359",
+    "status": "NO_SETUP",
+    "reason": "BOS mila par impulse+untouched FVG nahi",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 47630.97,
+    "diag": {
+      "3m": {
+        "candles_scanned": 15,
+        "not_impulsive": 14,
+        "wrong_direction": 1,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 0
+      },
+      "1m": {
+        "candles_scanned": 49,
+        "not_impulsive": 44,
+        "wrong_direction": 4,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 1
+      }
+    },
+    "time_ist": "2026-12-13 23:05:59 IST",
+    "version": "v2.3-ICT-Quality"
+  },
+  {
+    "id": "SIG-5",
+    "status": "BLOCKED",
+    "reason": "OFF_SESSION_HOURS",
+    "counts_as_signal": true,
+    "direction": "BUY",
+    "bos_level": 48037.13,
+    "impulse": {
+      "tf": "1m",
+      "time": "2026-12-13 18:22:00+00:00",
+      "body": 42.66,
+      "atr": 21.51,
+      "body_atr": 1.98,
+      "opp_wick_pct": 0.0,
+      "fvg_zone": [
+        47950.94,
+        47987.67
+      ],
+      "sl_base": 47934.36
+    },
+    "fvg_zone": [
+      47950.94,
+      47987.67
+    ],
+    "entry": 47987.67,
+    "sl": 47787.67,
+    "tp": 48387.67,
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "UP",
+      "H1": "UP",
+      "M15": "DOWN"
+    },
+    "quality": {
+      "score": 76,
+      "grade": "A",
+      "bias_aligned": "khilaaf",
+      "daily_bias": "BEARISH",
+      "in_session": false,
+      "sl_m15_atr": 1.2,
+      "magnet": null,
+      "opposing_htf": null,
+      "warnings": [
+        "Daily bias (BEARISH) ke khilaaf",
+        "1m impulse (3m se halka signal)",
+        "Off-hours (00:xx IST \u2014 active 09:00-23:00)"
+      ],
+      "block_reason": "OFF_SESSION_HOURS"
+    },
+    "hypothetical_entry": 48059.96,
+    "hypothetical_outcome": "LOSS",
+    "time_ist": "2026-12-14 00:16:10 IST",
+    "version": "v2.3-ICT-Quality",
+    "hypothetical_outcome_pnl": -36.0,
+    "hypo_diag": {
+      "outcome": "LOSS",
+      "exit_candle_utc": "2026-12-13 21:45:00+00:00",
+      "exit_time_utc": "2026-12-13 21:46:00+00:00",
+      "exit_time_ist": "2026-12-14 03:16:00 IST",
+      "duration_mins": 179,
+      "mfe_pts": 59.07,
+      "mae_pts": 214.44,
+      "mfe_rr": 0.3,
+      "mae_rr": 1.07
+    }
+  },
+  {
+    "id": "SIG-6",
+    "status": "BLOCKED",
+    "reason": "OFF_SESSION_HOURS",
+    "counts_as_signal": true,
+    "direction": "SELL",
+    "bos_level": 47888.68,
+    "impulse": {
+      "tf": "3m",
+      "time": "2026-12-13 20:00:00+00:00",
+      "body": 49.46,
+      "atr": 36.63,
+      "body_atr": 1.35,
+      "opp_wick_pct": 28.8,
+      "fvg_zone": [
+        47916.23,
+        47943.55
+      ],
+      "sl_base": 47948.65
+    },
+    "fvg_zone": [
+      47916.23,
+      47943.55
+    ],
+    "entry": 47916.23,
+    "sl": 48116.23,
+    "tp": 47516.23,
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "UP",
+      "H1": "RANGE",
+      "M15": "RANGE"
+    },
+    "quality": {
+      "score": 58,
+      "grade": "B",
+      "bias_aligned": "saath",
+      "daily_bias": "BEARISH",
+      "in_session": false,
+      "sl_m15_atr": 1.7,
+      "magnet": {
+        "low": 49222.93,
+        "high": 50631.3,
+        "kind": "OB",
+        "tf": "H4",
+        "time": "2026-12-09 20:00:00+00:00",
+        "relation": "BEHIND_SL",
+        "dist_from_sl": 1106.7
+      },
+      "opposing_htf": null,
+      "warnings": [
+        "H4 fractal (\u2191) ke khilaaf",
+        "HTF Magnet: H4 Bearish OB 49,223-50,631 SL ke 1107 pts upar",
+        "Off-hours (01:xx IST \u2014 active 09:00-23:00)"
+      ],
+      "block_reason": "OFF_SESSION_HOURS"
+    },
+    "hypothetical_entry": 47888.08,
+    "hypothetical_outcome": "WIN",
+    "time_ist": "2026-12-14 01:45:05 IST",
+    "version": "v2.3-ICT-Quality",
+    "hypothetical_outcome_pnl": 54.0,
+    "hypo_diag": {
+      "outcome": "WIN",
+      "exit_candle_utc": "2026-12-14 01:12:00+00:00",
+      "exit_time_utc": "2026-12-14 01:13:00+00:00",
+      "exit_time_ist": "2026-12-14 06:43:00 IST",
+      "duration_mins": 297,
+      "mfe_pts": 453.92,
+      "mae_pts": 102.94,
+      "mfe_rr": 2.27,
+      "mae_rr": 0.51
+    }
+  },
+  {
+    "id": "EVT-1797199299",
+    "status": "NO_SETUP",
+    "reason": "BOS mila par impulse+untouched FVG nahi",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 47888.68,
+    "diag": {
+      "3m": {
+        "candles_scanned": 9,
+        "not_impulsive": 9,
+        "wrong_direction": 0,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 0
+      },
+      "1m": {
+        "candles_scanned": 30,
+        "not_impulsive": 25,
+        "wrong_direction": 2,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 3
+      }
+    },
+    "time_ist": "2026-12-14 03:31:39 IST",
+    "version": "v2.3-ICT-Quality"
+  },
+  {
+    "id": "SIG-7",
+    "status": "BLOCKED",
+    "reason": "OFF_SESSION_HOURS",
+    "counts_as_signal": true,
+    "direction": "SELL",
+    "bos_level": 47846.1,
+    "impulse": {
+      "tf": "3m",
+      "time": "2026-12-13 22:09:00+00:00",
+      "body": 90.18,
+      "atr": 49.79,
+      "body_atr": 1.81,
+      "opp_wick_pct": 23.1,
+      "fvg_zone": [
+        47712.75,
+        47752.35
+      ],
+      "sl_base": 47803.94
+    },
+    "fvg_zone": [
+      47712.75,
+      47752.35
+    ],
+    "entry": 47712.75,
+    "sl": 47912.75,
+    "tp": 47312.75,
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "UP",
+      "H1": "DOWN",
+      "M15": "DOWN"
+    },
+    "quality": {
+      "score": 80,
+      "grade": "A",
+      "bias_aligned": "saath",
+      "daily_bias": "BEARISH",
+      "in_session": false,
+      "sl_m15_atr": 1.99,
+      "magnet": null,
+      "opposing_htf": null,
+      "warnings": [
+        "H4 fractal (\u2191) ke khilaaf",
+        "Off-hours (03:xx IST \u2014 active 09:00-23:00)"
+      ],
+      "block_reason": "OFF_SESSION_HOURS"
+    },
+    "hypothetical_entry": 47666.73,
+    "hypothetical_outcome": "LOSS",
+    "time_ist": "2026-12-14 03:46:11 IST",
+    "version": "v2.3-ICT-Quality",
+    "hypothetical_outcome_pnl": -36.0,
+    "hypo_diag": {
+      "outcome": "LOSS",
+      "exit_candle_utc": "2026-12-13 23:02:00+00:00",
+      "exit_time_utc": "2026-12-13 23:03:00+00:00",
+      "exit_time_ist": "2026-12-14 04:33:00 IST",
+      "duration_mins": 46,
+      "mfe_pts": 112.77,
+      "mae_pts": 276.67,
+      "mfe_rr": 0.56,
+      "mae_rr": 1.38
+    }
+  },
+  {
+    "id": "EVT-1797207962",
+    "status": "NO_SETUP",
+    "reason": "BOS mila par impulse+untouched FVG nahi",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 47846.1,
+    "diag": {
+      "3m": {
+        "candles_scanned": 12,
+        "not_impulsive": 11,
+        "wrong_direction": 1,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 0
+      },
+      "1m": {
+        "candles_scanned": 39,
+        "not_impulsive": 32,
+        "wrong_direction": 6,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 1
+      }
+    },
+    "time_ist": "2026-12-14 05:56:02 IST",
+    "version": "v2.3-ICT-Quality"
+  },
+  {
+    "id": "SIG-8",
+    "status": "BLOCKED",
+    "reason": "OFF_SESSION_HOURS",
+    "counts_as_signal": true,
+    "direction": "BUY",
+    "bos_level": 47855.41,
+    "impulse": {
+      "tf": "1m",
+      "time": "2026-12-14 00:06:00+00:00",
+      "body": 50.43,
+      "atr": 36.37,
+      "body_atr": 1.39,
+      "opp_wick_pct": 3.1,
+      "fvg_zone": [
+        47614.47,
+        47632.43
+      ],
+      "sl_base": 47615.19
+    },
+    "fvg_zone": [
+      47614.47,
+      47632.43
+    ],
+    "entry": 47632.43,
+    "sl": 47432.43,
+    "tp": 48032.43,
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "UP",
+      "H1": "DOWN",
+      "M15": "RANGE"
+    },
+    "quality": {
+      "score": 61,
+      "grade": "B",
+      "bias_aligned": "khilaaf",
+      "daily_bias": "BEARISH",
+      "in_session": false,
+      "sl_m15_atr": 1.68,
+      "magnet": null,
+      "opposing_htf": null,
+      "warnings": [
+        "Daily bias (BEARISH) ke khilaaf",
+        "H1 fractal (\u2193) ke khilaaf",
+        "1m impulse (3m se halka signal)",
+        "Off-hours (06:xx IST \u2014 active 09:00-23:00)"
+      ],
+      "block_reason": "OFF_SESSION_HOURS"
+    },
+    "hypothetical_entry": 47743.79,
+    "hypothetical_outcome": "LOSS",
+    "time_ist": "2026-12-14 06:05:56 IST",
+    "version": "v2.3-ICT-Quality",
+    "hypothetical_outcome_pnl": -36.0,
+    "hypo_diag": {
+      "outcome": "LOSS",
+      "exit_candle_utc": "2026-12-14 01:47:00+00:00",
+      "exit_time_utc": "2026-12-14 01:48:00+00:00",
+      "exit_time_ist": "2026-12-14 07:18:00 IST",
+      "duration_mins": 72,
+      "mfe_pts": 171.59,
+      "mae_pts": 201.24,
+      "mfe_rr": 0.86,
+      "mae_rr": 1.01
+    }
+  },
+  {
+    "id": "EVT-1797209172",
+    "status": "NO_SETUP",
+    "reason": "BOS mila par impulse+untouched FVG nahi",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 47846.1,
+    "diag": {
+      "3m": {
+        "candles_scanned": 9,
+        "not_impulsive": 6,
+        "wrong_direction": 1,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 2
+      },
+      "1m": {
+        "candles_scanned": 30,
+        "not_impulsive": 26,
+        "wrong_direction": 3,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 1
+      }
+    },
+    "time_ist": "2026-12-14 06:16:12 IST",
+    "version": "v2.3-ICT-Quality"
+  },
+  {
+    "id": "EVT-1797210968",
+    "status": "NO_SETUP",
+    "reason": "BOS mila par impulse+untouched FVG nahi",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 47516.35,
+    "diag": {
+      "3m": {
+        "candles_scanned": 9,
+        "not_impulsive": 9,
+        "wrong_direction": 0,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 0
+      },
+      "1m": {
+        "candles_scanned": 30,
+        "not_impulsive": 29,
+        "wrong_direction": 0,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 1
+      }
+    },
+    "time_ist": "2026-12-14 06:46:08 IST",
+    "version": "v2.3-ICT-Quality"
+  },
+  {
+    "id": "EVT-1797212768",
+    "status": "NO_SETUP",
+    "reason": "BOS mila par impulse+untouched FVG nahi",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 47516.35,
+    "diag": {
+      "3m": {
+        "candles_scanned": 9,
+        "not_impulsive": 8,
+        "wrong_direction": 0,
+        "fvg_too_small": 1,
+        "fvg_already_touched": 0
+      },
+      "1m": {
+        "candles_scanned": 30,
+        "not_impulsive": 28,
+        "wrong_direction": 1,
+        "fvg_too_small": 1,
+        "fvg_already_touched": 0
+      }
+    },
+    "time_ist": "2026-12-14 07:16:08 IST",
+    "version": "v2.3-ICT-Quality"
+  },
+  {
+    "id": "SIG-9",
+    "status": "BLOCKED",
+    "reason": "OFF_SESSION_HOURS",
+    "counts_as_signal": true,
+    "direction": "SELL",
+    "bos_level": 47418.12,
+    "impulse": {
+      "tf": "1m",
+      "time": "2026-12-14 01:56:00+00:00",
+      "body": 80.67,
+      "atr": 66.32,
+      "body_atr": 1.22,
+      "opp_wick_pct": 0.0,
+      "fvg_zone": [
+        47261.62,
+        47301.97
+      ],
+      "sl_base": 47321.02
+    },
+    "fvg_zone": [
+      47261.62,
+      47301.97
+    ],
+    "entry": 47261.62,
+    "sl": 47461.62,
+    "tp": 46861.62,
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "UP",
+      "H1": "DOWN",
+      "M15": "DOWN"
+    },
+    "quality": {
+      "score": 73,
+      "grade": "A",
+      "bias_aligned": "saath",
+      "daily_bias": "BEARISH",
+      "in_session": false,
+      "sl_m15_atr": 1.05,
+      "magnet": null,
+      "opposing_htf": null,
+      "warnings": [
+        "H4 fractal (\u2191) ke khilaaf",
+        "1m impulse (3m se halka signal)",
+        "Off-hours (07:xx IST \u2014 active 09:00-23:00)"
+      ],
+      "block_reason": "OFF_SESSION_HOURS"
+    },
+    "hypothetical_entry": 47155.56,
+    "hypothetical_outcome": "LOSS",
+    "time_ist": "2026-12-14 07:31:45 IST",
+    "version": "v2.3-ICT-Quality",
+    "hypothetical_outcome_pnl": -36.0,
+    "hypo_diag": {
+      "outcome": "LOSS",
+      "exit_candle_utc": "2026-12-14 02:18:00+00:00",
+      "exit_time_utc": "2026-12-14 02:19:00+00:00",
+      "exit_time_ist": "2026-12-14 07:49:00 IST",
+      "duration_mins": 17,
+      "mfe_pts": 154.41,
+      "mae_pts": 255.6,
+      "mfe_rr": 0.77,
+      "mae_rr": 1.28
+    }
+  },
+  {
+    "id": "SIG-10",
+    "status": "BLOCKED",
+    "reason": "OFF_SESSION_HOURS",
+    "counts_as_signal": true,
+    "direction": "SELL",
+    "bos_level": 47573.84,
+    "impulse": {
+      "tf": "1m",
+      "time": "2026-12-14 02:53:00+00:00",
+      "body": 65.1,
+      "atr": 48.54,
+      "body_atr": 1.34,
+      "opp_wick_pct": 0.0,
+      "fvg_zone": [
+        47755.6,
+        47777.93
+      ],
+      "sl_base": 47822.82
+    },
+    "fvg_zone": [
+      47755.6,
+      47777.93
+    ],
+    "entry": 47755.6,
+    "sl": 47955.6,
+    "tp": 47355.6,
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "UP",
+      "H1": "DOWN",
+      "M15": "DOWN"
+    },
+    "quality": {
+      "score": 73,
+      "grade": "A",
+      "bias_aligned": "saath",
+      "daily_bias": "BEARISH",
+      "in_session": false,
+      "sl_m15_atr": 0.84,
+      "magnet": null,
+      "opposing_htf": null,
+      "warnings": [
+        "H4 fractal (\u2191) ke khilaaf",
+        "1m impulse (3m se halka signal)",
+        "SL tight hai (SL/M15_ATR = 0.84)",
+        "Off-hours (08:xx IST \u2014 active 09:00-23:00)"
+      ],
+      "block_reason": "OFF_SESSION_HOURS"
+    },
+    "hypothetical_entry": 47539.93,
+    "hypothetical_outcome": "WIN",
+    "time_ist": "2026-12-14 08:46:09 IST",
+    "version": "v2.3-ICT-Quality",
+    "hypothetical_outcome_pnl": 54.0,
+    "hypo_diag": {
+      "outcome": "WIN",
+      "exit_candle_utc": "2026-12-14 03:26:00+00:00",
+      "exit_time_utc": "2026-12-14 03:27:00+00:00",
+      "exit_time_ist": "2026-12-14 08:57:00 IST",
+      "duration_mins": 10,
+      "mfe_pts": 418.93,
+      "mae_pts": 0.0,
+      "mfe_rr": 2.09,
+      "mae_rr": 0.0
+    }
+  },
+  {
+    "id": "EVT-1797219088",
+    "status": "NO_SETUP",
+    "reason": "BOS mila par impulse+untouched FVG nahi",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 47422.29,
+    "diag": {
+      "3m": {
+        "candles_scanned": 9,
+        "not_impulsive": 9,
+        "wrong_direction": 0,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 0
+      },
+      "1m": {
+        "candles_scanned": 30,
+        "not_impulsive": 26,
+        "wrong_direction": 1,
+        "fvg_too_small": 1,
+        "fvg_already_touched": 2
+      }
+    },
+    "time_ist": "2026-12-14 09:01:28 IST",
+    "version": "v2.3-ICT-Quality"
+  },
+  {
+    "id": "EVT-1797222694",
+    "status": "NO_SETUP",
+    "reason": "BOS mila par impulse+untouched FVG nahi",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 47251.07,
+    "diag": {
+      "3m": {
+        "candles_scanned": 9,
+        "not_impulsive": 9,
+        "wrong_direction": 0,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 0
+      },
+      "1m": {
+        "candles_scanned": 30,
+        "not_impulsive": 28,
+        "wrong_direction": 1,
+        "fvg_too_small": 1,
+        "fvg_already_touched": 0
+      }
+    },
+    "time_ist": "2026-12-14 10:01:34 IST",
+    "version": "v2.3-ICT-Quality"
+  },
+  {
+    "id": "EVT-1797229893",
+    "status": "NO_SETUP",
+    "reason": "BOS mila par impulse+untouched FVG nahi",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 47511.56,
+    "diag": {
+      "3m": {
+        "candles_scanned": 9,
+        "not_impulsive": 9,
+        "wrong_direction": 0,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 0
+      },
+      "1m": {
+        "candles_scanned": 30,
+        "not_impulsive": 28,
+        "wrong_direction": 1,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 1
+      }
+    },
+    "time_ist": "2026-12-14 12:01:33 IST",
+    "version": "v2.3-ICT-Quality"
+  },
+  {
+    "id": "EVT-1797233490",
+    "status": "SETUP_FOUND",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 47250.12,
+    "impulse": {
+      "tf": "3m",
+      "time": "2026-12-14 07:24:00+00:00",
+      "body": 73.27,
+      "atr": 57.42,
+      "body_atr": 1.28,
+      "opp_wick_pct": 0.9,
+      "fvg_zone": [
+        47249.99,
+        47307.82
+      ],
+      "sl_base": 47313.97
+    },
+    "fvg_zone": [
+      47249.99,
+      47307.82
+    ],
+    "quality": {
+      "score": 77,
+      "grade": "A",
+      "bias_aligned": "saath",
+      "daily_bias": "BEARISH",
+      "in_session": true,
+      "sl_m15_atr": 1.33,
+      "magnet": null,
+      "opposing_htf": null,
+      "warnings": [
+        "H4 fractal (\u2191) ke khilaaf"
+      ],
+      "block_reason": null
+    },
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "UP",
+      "H1": "DOWN",
+      "M15": "DOWN"
+    },
+    "time_ist": "2026-12-14 13:01:30 IST",
+    "version": "v2.3-ICT-Quality"
+  },
+  {
+    "id": "SIG-11",
+    "counts_as_signal": true,
+    "direction": "SELL",
+    "bos_level": 47250.12,
+    "impulse": {
+      "tf": "3m",
+      "time": "2026-12-14 07:24:00+00:00",
+      "body": 73.27,
+      "atr": 57.42,
+      "body_atr": 1.28,
+      "opp_wick_pct": 0.9,
+      "fvg_zone": [
+        47249.99,
+        47307.82
+      ],
+      "sl_base": 47313.97
+    },
+    "fvg_zone": [
+      47249.99,
+      47307.82
+    ],
+    "entry": 47249.99,
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "UP",
+      "H1": "DOWN",
+      "M15": "DOWN"
+    },
+    "quality": {
+      "score": 77,
+      "grade": "A",
+      "bias_aligned": "saath",
+      "daily_bias": "BEARISH",
+      "in_session": true,
+      "sl_m15_atr": 1.32,
+      "magnet": null,
+      "opposing_htf": null,
+      "warnings": [
+        "H4 fractal (\u2191) ke khilaaf"
+      ],
+      "block_reason": null
+    },
+    "bos_swept": false,
+    "status": "EXECUTED",
+    "filters": {
+      "M15_BOS": "PASS",
+      "IMPULSE_FVG": "PASS",
+      "QUALITY_SCORE": "A (77/100)"
+    },
+    "sl": 47449.99,
+    "tp": 46849.99,
+    "tp_1_to_2": 46849.99,
+    "capped": false,
+    "cap_note": "Clean path to 1:2",
+    "net_rr": 1.5,
+    "actual_outcome": "LOSS",
+    "fixed_1_2_outcome": "LOSS",
+    "time_ist": "2026-12-14 13:06:03 IST",
+    "version": "v2.3-ICT-Quality",
+    "net_pnl": -36.0,
+    "trade_diag": {
+      "outcome": "LOSS",
+      "exit_candle_utc": "2026-12-14 07:35:00+00:00",
+      "exit_time_utc": "2026-12-14 07:36:00+00:00",
+      "exit_time_ist": "2026-12-14 13:06:00 IST",
+      "duration_mins": 5,
+      "mfe_pts": 0.0,
+      "mae_pts": 209.85,
+      "mfe_rr": 0.0,
+      "mae_rr": 1.05
+    }
+  },
+  {
+    "id": "EVT-1797237099",
+    "status": "SETUP_FOUND",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 47101.78,
+    "impulse": {
+      "tf": "1m",
+      "time": "2026-12-14 08:24:00+00:00",
+      "body": 61.14,
+      "atr": 36.81,
+      "body_atr": 1.66,
+      "opp_wick_pct": 13.0,
+      "fvg_zone": [
+        47150.24,
+        47206.39
+      ],
+      "sl_base": 47225.05
+    },
+    "fvg_zone": [
+      47150.24,
+      47206.39
+    ],
+    "quality": {
+      "score": 76,
+      "grade": "A",
+      "bias_aligned": "saath",
+      "daily_bias": "BEARISH",
+      "in_session": true,
+      "sl_m15_atr": 1.18,
+      "magnet": null,
+      "opposing_htf": null,
+      "warnings": [
+        "H4 fractal (\u2191) ke khilaaf",
+        "1m impulse (3m se halka signal)"
+      ],
+      "block_reason": null
+    },
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "UP",
+      "H1": "DOWN",
+      "M15": "DOWN"
+    },
+    "time_ist": "2026-12-14 14:01:39 IST",
+    "version": "v2.3-ICT-Quality"
+  },
+  {
+    "id": "SIG-12",
+    "status": "MISSED",
+    "reason": "EXPIRED_6_M15_CANDLES",
+    "counts_as_signal": true,
+    "direction": "SELL",
+    "bos_level": 47101.78,
+    "impulse": {
+      "tf": "1m",
+      "time": "2026-12-14 08:24:00+00:00",
+      "body": 61.14,
+      "atr": 36.81,
+      "body_atr": 1.66,
+      "opp_wick_pct": 13.0,
+      "fvg_zone": [
+        47150.24,
+        47206.39
+      ],
+      "sl_base": 47225.05
+    },
+    "fvg_zone": [
+      47150.24,
+      47206.39
+    ],
+    "quality": {
+      "score": 76,
+      "grade": "A",
+      "bias_aligned": "saath",
+      "daily_bias": "BEARISH",
+      "in_session": true,
+      "sl_m15_atr": 1.18,
+      "magnet": null,
+      "opposing_htf": null,
+      "warnings": [
+        "H4 fractal (\u2191) ke khilaaf",
+        "1m impulse (3m se halka signal)"
+      ],
+      "block_reason": null
+    },
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "UP",
+      "H1": "DOWN",
+      "M15": "DOWN"
+    },
+    "hypothetical_entry": 47035.1,
+    "hypothetical_outcome": "WIN",
+    "time_ist": "2026-12-14 15:31:42 IST",
+    "version": "v2.3-ICT-Quality",
+    "hypothetical_outcome_pnl": 54.0,
+    "hypo_diag": {
+      "outcome": "WIN",
+      "exit_candle_utc": "2026-12-14 14:53:00+00:00",
+      "exit_time_utc": "2026-12-14 14:54:00+00:00",
+      "exit_time_ist": "2026-12-14 20:24:00 IST",
+      "duration_mins": 383,
+      "mfe_pts": 455.34,
+      "mae_pts": 77.24,
+      "mfe_rr": 2.28,
+      "mae_rr": 0.39
+    }
+  },
+  {
+    "id": "EVT-1797250577",
+    "status": "NO_SETUP",
+    "reason": "BOS mila par impulse+untouched FVG nahi",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 46741.4,
+    "diag": {
+      "3m": {
+        "candles_scanned": 9,
+        "not_impulsive": 9,
+        "wrong_direction": 0,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 0
+      },
+      "1m": {
+        "candles_scanned": 30,
+        "not_impulsive": 30,
+        "wrong_direction": 0,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 0
+      }
+    },
+    "time_ist": "2026-12-14 17:46:17 IST",
+    "version": "v2.3-ICT-Quality"
+  },
+  {
+    "id": "EVT-1797254182",
+    "status": "SETUP_FOUND",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 46741.65,
+    "impulse": {
+      "tf": "1m",
+      "time": "2026-12-14 12:54:00+00:00",
+      "body": 43.73,
+      "atr": 31.4,
+      "body_atr": 1.39,
+      "opp_wick_pct": 0.0,
+      "fvg_zone": [
+        46852.45,
+        46891.27
+      ],
+      "sl_base": 46909.34
+    },
+    "fvg_zone": [
+      46852.45,
+      46891.27
+    ],
+    "quality": {
+      "score": 73,
+      "grade": "A",
+      "bias_aligned": "saath",
+      "daily_bias": "BEARISH",
+      "in_session": true,
+      "sl_m15_atr": 1.35,
+      "magnet": null,
+      "opposing_htf": null,
+      "warnings": [
+        "H4 fractal (\u2191) ke khilaaf",
+        "1m impulse (3m se halka signal)"
+      ],
+      "block_reason": null
+    },
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "UP",
+      "H1": "DOWN",
+      "M15": "DOWN"
+    },
+    "time_ist": "2026-12-14 18:46:22 IST",
+    "version": "v2.3-ICT-Quality"
+  },
+  {
+    "id": "SIG-13",
+    "counts_as_signal": true,
+    "direction": "SELL",
+    "bos_level": 46741.65,
+    "impulse": {
+      "tf": "1m",
+      "time": "2026-12-14 12:54:00+00:00",
+      "body": 43.73,
+      "atr": 31.4,
+      "body_atr": 1.39,
+      "opp_wick_pct": 0.0,
+      "fvg_zone": [
+        46852.45,
+        46891.27
+      ],
+      "sl_base": 46909.34
+    },
+    "fvg_zone": [
+      46852.45,
+      46891.27
+    ],
+    "entry": 46852.45,
+    "fractals": {
+      "M": "RANGE",
+      "W": "UP",
+      "D": "DOWN",
+      "H4": "UP",
+      "H1": "DOWN",
+      "M15": "DOWN"
+    },
+    "quality": {
+      "score": 73,
+      "grade": "A",
+      "bias_aligned": "saath",
+      "daily_bias": "BEARISH",
+      "in_session": true,
+      "sl_m15_atr": 1.34,
+      "magnet": null,
+      "opposing_htf": null,
+      "warnings": [
+        "H4 fractal (\u2191) ke khilaaf",
+        "1m impulse (3m se halka signal)"
+      ],
+      "block_reason": null
+    },
+    "bos_swept": false,
+    "status": "EXECUTED",
+    "filters": {
+      "M15_BOS": "PASS",
+      "IMPULSE_FVG": "PASS",
+      "QUALITY_SCORE": "A (73/100)"
+    },
+    "sl": 47052.45,
+    "tp": 46452.45,
+    "tp_1_to_2": 46452.45,
+    "capped": false,
+    "cap_note": "Clean path to 1:2",
+    "net_rr": 1.5,
+    "actual_outcome": "LOSS",
+    "fixed_1_2_outcome": "LOSS",
+    "time_ist": "2026-12-14 19:01:33 IST",
+    "version": "v2.3-ICT-Quality",
+    "net_pnl": -36.0,
+    "trade_diag": {
+      "outcome": "LOSS",
+      "exit_candle_utc": "2026-12-14 13:50:00+00:00",
+      "exit_time_utc": "2026-12-14 13:51:00+00:00",
+      "exit_time_ist": "2026-12-14 19:21:00 IST",
+      "duration_mins": 26,
+      "mfe_pts": 18.83,
+      "mae_pts": 217.67,
+      "mfe_rr": 0.09,
+      "mae_rr": 1.09
+    }
+  },
+  {
+    "id": "EVT-1797261370",
+    "status": "NO_SETUP",
+    "reason": "BOS mila par impulse+untouched FVG nahi",
+    "counts_as_signal": false,
+    "direction": "SELL",
+    "bos_level": 46640.26,
+    "diag": {
+      "3m": {
+        "candles_scanned": 14,
+        "not_impulsive": 12,
+        "wrong_direction": 1,
+        "fvg_too_small": 1,
+        "fvg_already_touched": 0
+      },
+      "1m": {
+        "candles_scanned": 45,
+        "not_impulsive": 40,
+        "wrong_direction": 3,
+        "fvg_too_small": 0,
+        "fvg_already_touched": 2
+      }
+    },
+    "time_ist": "2026-12-14 20:46:10 IST",
+    "version": "v2.3-ICT-Quality"
+  },
+  {
+    "id": "SIG-1",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 47696.98,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-14T21:16:18.138565+05:30"
+  },
+  {
+    "id": "SIG-2",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 47406.59,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-14T21:16:18.138565+05:30"
+  },
+  {
+    "id": "SIG-3",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 47512.51,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-14T21:16:18.138565+05:30"
+  },
+  {
+    "id": "SIG-4",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 47606.86,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-14T21:16:18.138565+05:30"
+  },
+  {
+    "id": "SIG-5",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 47449.68,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-14T21:16:18.138565+05:30"
+  },
+  {
+    "id": "SIG-6",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 47302.67,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-14T21:16:18.138565+05:30"
+  },
+  {
+    "id": "SIG-7",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 47398.46,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-14T21:16:18.138565+05:30"
+  },
+  {
+    "id": "SIG-8",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 47191.94,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-14T21:16:18.138565+05:30"
+  },
+  {
+    "id": "SIG-9",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 46856.59,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-14T21:16:18.138565+05:30"
+  },
+  {
+    "id": "SIG-10",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 46835.66,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-14T21:16:18.138565+05:30"
+  },
+  {
+    "id": "SIG-11",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 46815.71,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-14T21:16:18.138565+05:30"
+  },
+  {
+    "id": "SIG-12",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 46983.06,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-14T21:16:18.138565+05:30"
   }
- },
- {
-  "id": "EVT-1797170500",
-  "status": "NO_SETUP",
-  "reason": "BOS mila par impulse+untouched FVG nahi",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 47888.68,
-  "diag": {
-   "3m": {
-    "candles_scanned": 9,
-    "not_impulsive": 7,
-    "wrong_direction": 2,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 0
-   },
-   "1m": {
-    "candles_scanned": 30,
-    "not_impulsive": 26,
-    "wrong_direction": 2,
-    "fvg_too_small": 1,
-    "fvg_already_touched": 1
-   }
-  },
-  "time_ist": "2026-12-13 19:31:40 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "EVT-1797173172",
-  "status": "SETUP_FOUND",
-  "counts_as_signal": false,
-  "direction": "BUY",
-  "bos_level": 47862.62,
-  "impulse": {
-   "tf": "1m",
-   "time": "2026-12-13 14:34:00+00:00",
-   "body": 67.7,
-   "atr": 42.19,
-   "body_atr": 1.6,
-   "opp_wick_pct": 0.0,
-   "fvg_zone": [
-    47819.05,
-    47863.08
-   ],
-   "sl_base": 47843.03
-  },
-  "fvg_zone": [
-   47819.05,
-   47863.08
-  ],
-  "quality": {
-   "score": 44,
-   "grade": "C",
-   "bias_aligned": "khilaaf",
-   "daily_bias": "BEARISH",
-   "in_session": true,
-   "sl_m15_atr": 1.2,
-   "magnet": null,
-   "opposing_htf": {
-    "low": 47888.68,
-    "high": 48659.15,
-    "kind": "OB",
-    "tf": "H4",
-    "time": "2026-12-13 04:00:00+00:00",
-    "dist_from_entry": 25.6
-   },
-   "warnings": [
-    "Daily bias (BEARISH) ke khilaaf",
-    "H4 structure RANGE me hai",
-    "1m impulse (3m se halka signal)",
-    "Raaste me H4 OB 47,889-48,659 (26 pts)"
-   ],
-   "block_reason": "LOW_QUALITY_SCORE (44/55)"
-  },
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "RANGE",
-   "H1": "RANGE",
-   "M15": "RANGE"
-  },
-  "time_ist": "2026-12-13 20:16:12 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "SIG-2",
-  "counts_as_signal": true,
-  "direction": "BUY",
-  "bos_level": 47862.62,
-  "impulse": {
-   "tf": "1m",
-   "time": "2026-12-13 14:34:00+00:00",
-   "body": 67.7,
-   "atr": 42.19,
-   "body_atr": 1.6,
-   "opp_wick_pct": 0.0,
-   "fvg_zone": [
-    47819.05,
-    47863.08
-   ],
-   "sl_base": 47843.03
-  },
-  "fvg_zone": [
-   47819.05,
-   47863.08
-  ],
-  "entry": 47863.08,
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "RANGE",
-   "H1": "RANGE",
-   "M15": "RANGE"
-  },
-  "quality": {
-   "score": 44,
-   "grade": "C",
-   "bias_aligned": "khilaaf",
-   "daily_bias": "BEARISH",
-   "in_session": true,
-   "sl_m15_atr": 1.19,
-   "magnet": null,
-   "opposing_htf": {
-    "low": 47888.68,
-    "high": 48665.15,
-    "kind": "OB",
-    "tf": "H4",
-    "time": "2026-12-13 04:00:00+00:00",
-    "dist_from_entry": 25.6
-   },
-   "warnings": [
-    "Daily bias (BEARISH) ke khilaaf",
-    "H4 structure RANGE me hai",
-    "1m impulse (3m se halka signal)",
-    "Raaste me H4 OB 47,889-48,665 (26 pts)"
-   ],
-   "block_reason": "LOW_QUALITY_SCORE (44/55)"
-  },
-  "bos_swept": true,
-  "status": "BLOCKED",
-  "reason": "LOW_QUALITY_SCORE (44/55)",
-  "filters": {
-   "M15_BOS": "PASS",
-   "IMPULSE_FVG": "PASS",
-   "QUALITY_SCORE": "C (44/100)",
-   "QUALITY_GATE": "BLOCK (LOW_QUALITY_SCORE (44/55))"
-  },
-  "sl": 47663.08,
-  "tp": 48263.08,
-  "hypothetical_outcome": "LOSS",
-  "time_ist": "2026-12-13 20:21:07 IST",
-  "version": "v2.3-ICT-Quality",
-  "hypothetical_outcome_pnl": -36.0,
-  "hypo_diag": {
-   "outcome": "LOSS",
-   "exit_candle_utc": "2026-12-13 16:35:00+00:00",
-   "exit_time_utc": "2026-12-13 16:36:00+00:00",
-   "exit_time_ist": "2026-12-13 22:06:00 IST",
-   "duration_mins": 106,
-   "mfe_pts": 179.23,
-   "mae_pts": 219.57,
-   "mfe_rr": 0.9,
-   "mae_rr": 1.1
-  }
- },
- {
-  "id": "EVT-1797175887",
-  "status": "SETUP_FOUND",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 47888.68,
-  "impulse": {
-   "tf": "3m",
-   "time": "2026-12-13 15:24:00+00:00",
-   "body": 121.35,
-   "atr": 74.09,
-   "body_atr": 1.64,
-   "opp_wick_pct": 0.0,
-   "fvg_zone": [
-    47857.4,
-    47930.27
-   ],
-   "sl_base": 47959.47
-  },
-  "fvg_zone": [
-   47857.4,
-   47930.27
-  ],
-  "quality": {
-   "score": 68,
-   "grade": "B",
-   "bias_aligned": "saath",
-   "daily_bias": "BEARISH",
-   "in_session": true,
-   "sl_m15_atr": 1.25,
-   "magnet": {
-    "low": 49222.93,
-    "high": 50631.3,
-    "kind": "OB",
-    "tf": "H4",
-    "time": "2026-12-09 20:00:00+00:00",
-    "relation": "BEHIND_SL",
-    "dist_from_sl": 1165.53
-   },
-   "opposing_htf": null,
-   "warnings": [
-    "H4 structure RANGE me hai",
-    "HTF Magnet: H4 Bearish OB 49,223-50,631 SL ke 1166 pts upar"
-   ],
-   "block_reason": null
-  },
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "RANGE",
-   "H1": "RANGE",
-   "M15": "RANGE"
-  },
-  "time_ist": "2026-12-13 21:01:27 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "SIG-3",
-  "counts_as_signal": true,
-  "direction": "SELL",
-  "bos_level": 47888.68,
-  "impulse": {
-   "tf": "3m",
-   "time": "2026-12-13 15:24:00+00:00",
-   "body": 121.35,
-   "atr": 74.09,
-   "body_atr": 1.64,
-   "opp_wick_pct": 0.0,
-   "fvg_zone": [
-    47857.4,
-    47930.27
-   ],
-   "sl_base": 47959.47
-  },
-  "fvg_zone": [
-   47857.4,
-   47930.27
-  ],
-  "entry": 47857.4,
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "RANGE",
-   "H1": "RANGE",
-   "M15": "RANGE"
-  },
-  "quality": {
-   "score": 68,
-   "grade": "B",
-   "bias_aligned": "saath",
-   "daily_bias": "BEARISH",
-   "in_session": true,
-   "sl_m15_atr": 1.25,
-   "magnet": {
-    "low": 49222.93,
-    "high": 50631.3,
-    "kind": "OB",
-    "tf": "H4",
-    "time": "2026-12-09 20:00:00+00:00",
-    "relation": "BEHIND_SL",
-    "dist_from_sl": 1165.53
-   },
-   "opposing_htf": null,
-   "warnings": [
-    "H4 structure RANGE me hai",
-    "HTF Magnet: H4 Bearish OB 49,223-50,631 SL ke 1166 pts upar"
-   ],
-   "block_reason": null
-  },
-  "bos_swept": true,
-  "status": "EXECUTED",
-  "filters": {
-   "M15_BOS": "PASS",
-   "IMPULSE_FVG": "PASS",
-   "QUALITY_SCORE": "B (68/100)"
-  },
-  "sl": 48057.4,
-  "tp": 47457.4,
-  "tp_1_to_2": 47457.4,
-  "capped": false,
-  "cap_note": "Clean path to 1:2",
-  "net_rr": 1.5,
-  "actual_outcome": "WIN",
-  "fixed_1_2_outcome": "WIN",
-  "time_ist": "2026-12-13 21:05:56 IST",
-  "version": "v2.3-ICT-Quality",
-  "net_pnl": 54.0,
-  "trade_diag": {
-   "outcome": "WIN",
-   "exit_candle_utc": "2026-12-13 16:39:00+00:00",
-   "exit_time_utc": "2026-12-13 16:40:00+00:00",
-   "exit_time_ist": "2026-12-13 22:10:00 IST",
-   "duration_mins": 69,
-   "mfe_pts": 408.75,
-   "mae_pts": 117.21,
-   "mfe_rr": 2.04,
-   "mae_rr": 0.59
-  },
-  "trailing_result": {
-   "exit_price": 47617.4,
-   "peak_price": 47418.12,
-   "trailing_rr": 1.2,
-   "trailing_pnl": 30.0
-  }
- },
- {
-  "id": "EVT-1797180368",
-  "status": "SETUP_FOUND",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 47630.97,
-  "impulse": {
-   "tf": "3m",
-   "time": "2026-12-13 16:33:00+00:00",
-   "body": 120.91,
-   "atr": 64.03,
-   "body_atr": 1.89,
-   "opp_wick_pct": 0.2,
-   "fvg_zone": [
-    47645.45,
-    47720.75
-   ],
-   "sl_base": 47744.88
-  },
-  "fvg_zone": [
-   47645.45,
-   47720.75
-  ],
-  "quality": {
-   "score": 65,
-   "grade": "B",
-   "bias_aligned": "saath",
-   "daily_bias": "BEARISH",
-   "in_session": true,
-   "sl_m15_atr": 1.09,
-   "magnet": null,
-   "opposing_htf": null,
-   "warnings": [
-    "H4 fractal (\u2191) ke khilaaf",
-    "H1 fractal (\u2191) ke khilaaf"
-   ],
-   "block_reason": null
-  },
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "UP",
-   "H1": "UP",
-   "M15": "DOWN"
-  },
-  "time_ist": "2026-12-13 22:16:08 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "SIG-4",
-  "counts_as_signal": true,
-  "direction": "SELL",
-  "bos_level": 47630.97,
-  "impulse": {
-   "tf": "3m",
-   "time": "2026-12-13 16:33:00+00:00",
-   "body": 120.91,
-   "atr": 64.03,
-   "body_atr": 1.89,
-   "opp_wick_pct": 0.2,
-   "fvg_zone": [
-    47645.45,
-    47720.75
-   ],
-   "sl_base": 47744.88
-  },
-  "fvg_zone": [
-   47645.45,
-   47720.75
-  ],
-  "entry": 47645.45,
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "UP",
-   "H1": "UP",
-   "M15": "DOWN"
-  },
-  "quality": {
-   "score": 65,
-   "grade": "B",
-   "bias_aligned": "saath",
-   "daily_bias": "BEARISH",
-   "in_session": true,
-   "sl_m15_atr": 1.09,
-   "magnet": null,
-   "opposing_htf": null,
-   "warnings": [
-    "H4 fractal (\u2191) ke khilaaf",
-    "H1 fractal (\u2191) ke khilaaf"
-   ],
-   "block_reason": null
-  },
-  "bos_swept": true,
-  "status": "EXECUTED",
-  "filters": {
-   "M15_BOS": "PASS",
-   "IMPULSE_FVG": "PASS",
-   "QUALITY_SCORE": "B (65/100)"
-  },
-  "sl": 47845.45,
-  "tp": 47245.45,
-  "tp_1_to_2": 47245.45,
-  "capped": false,
-  "cap_note": "Clean path to 1:2",
-  "net_rr": 1.5,
-  "actual_outcome": "LOSS",
-  "fixed_1_2_outcome": "LOSS",
-  "time_ist": "2026-12-13 22:31:42 IST",
-  "version": "v2.3-ICT-Quality",
-  "net_pnl": -36.0,
-  "trade_diag": {
-   "outcome": "LOSS",
-   "exit_candle_utc": "2026-12-13 17:32:00+00:00",
-   "exit_time_utc": "2026-12-13 17:33:00+00:00",
-   "exit_time_ist": "2026-12-13 23:03:00 IST",
-   "duration_mins": 35,
-   "mfe_pts": 94.88,
-   "mae_pts": 251.43,
-   "mfe_rr": 0.47,
-   "mae_rr": 1.26
-  }
- },
- {
-  "id": "EVT-1797183359",
-  "status": "NO_SETUP",
-  "reason": "BOS mila par impulse+untouched FVG nahi",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 47630.97,
-  "diag": {
-   "3m": {
-    "candles_scanned": 15,
-    "not_impulsive": 14,
-    "wrong_direction": 1,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 0
-   },
-   "1m": {
-    "candles_scanned": 49,
-    "not_impulsive": 44,
-    "wrong_direction": 4,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 1
-   }
-  },
-  "time_ist": "2026-12-13 23:05:59 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "SIG-5",
-  "status": "BLOCKED",
-  "reason": "OFF_SESSION_HOURS",
-  "counts_as_signal": true,
-  "direction": "BUY",
-  "bos_level": 48037.13,
-  "impulse": {
-   "tf": "1m",
-   "time": "2026-12-13 18:22:00+00:00",
-   "body": 42.66,
-   "atr": 21.51,
-   "body_atr": 1.98,
-   "opp_wick_pct": 0.0,
-   "fvg_zone": [
-    47950.94,
-    47987.67
-   ],
-   "sl_base": 47934.36
-  },
-  "fvg_zone": [
-   47950.94,
-   47987.67
-  ],
-  "entry": 47987.67,
-  "sl": 47787.67,
-  "tp": 48387.67,
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "UP",
-   "H1": "UP",
-   "M15": "DOWN"
-  },
-  "quality": {
-   "score": 76,
-   "grade": "A",
-   "bias_aligned": "khilaaf",
-   "daily_bias": "BEARISH",
-   "in_session": false,
-   "sl_m15_atr": 1.2,
-   "magnet": null,
-   "opposing_htf": null,
-   "warnings": [
-    "Daily bias (BEARISH) ke khilaaf",
-    "1m impulse (3m se halka signal)",
-    "Off-hours (00:xx IST \u2014 active 09:00-23:00)"
-   ],
-   "block_reason": "OFF_SESSION_HOURS"
-  },
-  "hypothetical_entry": 48059.96,
-  "hypothetical_outcome": "LOSS",
-  "time_ist": "2026-12-14 00:16:10 IST",
-  "version": "v2.3-ICT-Quality",
-  "hypothetical_outcome_pnl": -36.0,
-  "hypo_diag": {
-   "outcome": "LOSS",
-   "exit_candle_utc": "2026-12-13 21:45:00+00:00",
-   "exit_time_utc": "2026-12-13 21:46:00+00:00",
-   "exit_time_ist": "2026-12-14 03:16:00 IST",
-   "duration_mins": 179,
-   "mfe_pts": 59.07,
-   "mae_pts": 214.44,
-   "mfe_rr": 0.3,
-   "mae_rr": 1.07
-  }
- },
- {
-  "id": "SIG-6",
-  "status": "BLOCKED",
-  "reason": "OFF_SESSION_HOURS",
-  "counts_as_signal": true,
-  "direction": "SELL",
-  "bos_level": 47888.68,
-  "impulse": {
-   "tf": "3m",
-   "time": "2026-12-13 20:00:00+00:00",
-   "body": 49.46,
-   "atr": 36.63,
-   "body_atr": 1.35,
-   "opp_wick_pct": 28.8,
-   "fvg_zone": [
-    47916.23,
-    47943.55
-   ],
-   "sl_base": 47948.65
-  },
-  "fvg_zone": [
-   47916.23,
-   47943.55
-  ],
-  "entry": 47916.23,
-  "sl": 48116.23,
-  "tp": 47516.23,
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "UP",
-   "H1": "RANGE",
-   "M15": "RANGE"
-  },
-  "quality": {
-   "score": 58,
-   "grade": "B",
-   "bias_aligned": "saath",
-   "daily_bias": "BEARISH",
-   "in_session": false,
-   "sl_m15_atr": 1.7,
-   "magnet": {
-    "low": 49222.93,
-    "high": 50631.3,
-    "kind": "OB",
-    "tf": "H4",
-    "time": "2026-12-09 20:00:00+00:00",
-    "relation": "BEHIND_SL",
-    "dist_from_sl": 1106.7
-   },
-   "opposing_htf": null,
-   "warnings": [
-    "H4 fractal (\u2191) ke khilaaf",
-    "HTF Magnet: H4 Bearish OB 49,223-50,631 SL ke 1107 pts upar",
-    "Off-hours (01:xx IST \u2014 active 09:00-23:00)"
-   ],
-   "block_reason": "OFF_SESSION_HOURS"
-  },
-  "hypothetical_entry": 47888.08,
-  "hypothetical_outcome": "WIN",
-  "time_ist": "2026-12-14 01:45:05 IST",
-  "version": "v2.3-ICT-Quality",
-  "hypothetical_outcome_pnl": 54.0,
-  "hypo_diag": {
-   "outcome": "WIN",
-   "exit_candle_utc": "2026-12-14 01:12:00+00:00",
-   "exit_time_utc": "2026-12-14 01:13:00+00:00",
-   "exit_time_ist": "2026-12-14 06:43:00 IST",
-   "duration_mins": 297,
-   "mfe_pts": 453.92,
-   "mae_pts": 102.94,
-   "mfe_rr": 2.27,
-   "mae_rr": 0.51
-  }
- },
- {
-  "id": "EVT-1797199299",
-  "status": "NO_SETUP",
-  "reason": "BOS mila par impulse+untouched FVG nahi",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 47888.68,
-  "diag": {
-   "3m": {
-    "candles_scanned": 9,
-    "not_impulsive": 9,
-    "wrong_direction": 0,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 0
-   },
-   "1m": {
-    "candles_scanned": 30,
-    "not_impulsive": 25,
-    "wrong_direction": 2,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 3
-   }
-  },
-  "time_ist": "2026-12-14 03:31:39 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "SIG-7",
-  "status": "BLOCKED",
-  "reason": "OFF_SESSION_HOURS",
-  "counts_as_signal": true,
-  "direction": "SELL",
-  "bos_level": 47846.1,
-  "impulse": {
-   "tf": "3m",
-   "time": "2026-12-13 22:09:00+00:00",
-   "body": 90.18,
-   "atr": 49.79,
-   "body_atr": 1.81,
-   "opp_wick_pct": 23.1,
-   "fvg_zone": [
-    47712.75,
-    47752.35
-   ],
-   "sl_base": 47803.94
-  },
-  "fvg_zone": [
-   47712.75,
-   47752.35
-  ],
-  "entry": 47712.75,
-  "sl": 47912.75,
-  "tp": 47312.75,
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "UP",
-   "H1": "DOWN",
-   "M15": "DOWN"
-  },
-  "quality": {
-   "score": 80,
-   "grade": "A",
-   "bias_aligned": "saath",
-   "daily_bias": "BEARISH",
-   "in_session": false,
-   "sl_m15_atr": 1.99,
-   "magnet": null,
-   "opposing_htf": null,
-   "warnings": [
-    "H4 fractal (\u2191) ke khilaaf",
-    "Off-hours (03:xx IST \u2014 active 09:00-23:00)"
-   ],
-   "block_reason": "OFF_SESSION_HOURS"
-  },
-  "hypothetical_entry": 47666.73,
-  "hypothetical_outcome": "LOSS",
-  "time_ist": "2026-12-14 03:46:11 IST",
-  "version": "v2.3-ICT-Quality",
-  "hypothetical_outcome_pnl": -36.0,
-  "hypo_diag": {
-   "outcome": "LOSS",
-   "exit_candle_utc": "2026-12-13 23:02:00+00:00",
-   "exit_time_utc": "2026-12-13 23:03:00+00:00",
-   "exit_time_ist": "2026-12-14 04:33:00 IST",
-   "duration_mins": 46,
-   "mfe_pts": 112.77,
-   "mae_pts": 276.67,
-   "mfe_rr": 0.56,
-   "mae_rr": 1.38
-  }
- },
- {
-  "id": "EVT-1797207962",
-  "status": "NO_SETUP",
-  "reason": "BOS mila par impulse+untouched FVG nahi",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 47846.1,
-  "diag": {
-   "3m": {
-    "candles_scanned": 12,
-    "not_impulsive": 11,
-    "wrong_direction": 1,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 0
-   },
-   "1m": {
-    "candles_scanned": 39,
-    "not_impulsive": 32,
-    "wrong_direction": 6,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 1
-   }
-  },
-  "time_ist": "2026-12-14 05:56:02 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "SIG-8",
-  "status": "BLOCKED",
-  "reason": "OFF_SESSION_HOURS",
-  "counts_as_signal": true,
-  "direction": "BUY",
-  "bos_level": 47855.41,
-  "impulse": {
-   "tf": "1m",
-   "time": "2026-12-14 00:06:00+00:00",
-   "body": 50.43,
-   "atr": 36.37,
-   "body_atr": 1.39,
-   "opp_wick_pct": 3.1,
-   "fvg_zone": [
-    47614.47,
-    47632.43
-   ],
-   "sl_base": 47615.19
-  },
-  "fvg_zone": [
-   47614.47,
-   47632.43
-  ],
-  "entry": 47632.43,
-  "sl": 47432.43,
-  "tp": 48032.43,
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "UP",
-   "H1": "DOWN",
-   "M15": "RANGE"
-  },
-  "quality": {
-   "score": 61,
-   "grade": "B",
-   "bias_aligned": "khilaaf",
-   "daily_bias": "BEARISH",
-   "in_session": false,
-   "sl_m15_atr": 1.68,
-   "magnet": null,
-   "opposing_htf": null,
-   "warnings": [
-    "Daily bias (BEARISH) ke khilaaf",
-    "H1 fractal (\u2193) ke khilaaf",
-    "1m impulse (3m se halka signal)",
-    "Off-hours (06:xx IST \u2014 active 09:00-23:00)"
-   ],
-   "block_reason": "OFF_SESSION_HOURS"
-  },
-  "hypothetical_entry": 47743.79,
-  "hypothetical_outcome": "LOSS",
-  "time_ist": "2026-12-14 06:05:56 IST",
-  "version": "v2.3-ICT-Quality",
-  "hypothetical_outcome_pnl": -36.0,
-  "hypo_diag": {
-   "outcome": "LOSS",
-   "exit_candle_utc": "2026-12-14 01:47:00+00:00",
-   "exit_time_utc": "2026-12-14 01:48:00+00:00",
-   "exit_time_ist": "2026-12-14 07:18:00 IST",
-   "duration_mins": 72,
-   "mfe_pts": 171.59,
-   "mae_pts": 201.24,
-   "mfe_rr": 0.86,
-   "mae_rr": 1.01
-  }
- },
- {
-  "id": "EVT-1797209172",
-  "status": "NO_SETUP",
-  "reason": "BOS mila par impulse+untouched FVG nahi",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 47846.1,
-  "diag": {
-   "3m": {
-    "candles_scanned": 9,
-    "not_impulsive": 6,
-    "wrong_direction": 1,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 2
-   },
-   "1m": {
-    "candles_scanned": 30,
-    "not_impulsive": 26,
-    "wrong_direction": 3,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 1
-   }
-  },
-  "time_ist": "2026-12-14 06:16:12 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "EVT-1797210968",
-  "status": "NO_SETUP",
-  "reason": "BOS mila par impulse+untouched FVG nahi",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 47516.35,
-  "diag": {
-   "3m": {
-    "candles_scanned": 9,
-    "not_impulsive": 9,
-    "wrong_direction": 0,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 0
-   },
-   "1m": {
-    "candles_scanned": 30,
-    "not_impulsive": 29,
-    "wrong_direction": 0,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 1
-   }
-  },
-  "time_ist": "2026-12-14 06:46:08 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "EVT-1797212768",
-  "status": "NO_SETUP",
-  "reason": "BOS mila par impulse+untouched FVG nahi",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 47516.35,
-  "diag": {
-   "3m": {
-    "candles_scanned": 9,
-    "not_impulsive": 8,
-    "wrong_direction": 0,
-    "fvg_too_small": 1,
-    "fvg_already_touched": 0
-   },
-   "1m": {
-    "candles_scanned": 30,
-    "not_impulsive": 28,
-    "wrong_direction": 1,
-    "fvg_too_small": 1,
-    "fvg_already_touched": 0
-   }
-  },
-  "time_ist": "2026-12-14 07:16:08 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "SIG-9",
-  "status": "BLOCKED",
-  "reason": "OFF_SESSION_HOURS",
-  "counts_as_signal": true,
-  "direction": "SELL",
-  "bos_level": 47418.12,
-  "impulse": {
-   "tf": "1m",
-   "time": "2026-12-14 01:56:00+00:00",
-   "body": 80.67,
-   "atr": 66.32,
-   "body_atr": 1.22,
-   "opp_wick_pct": 0.0,
-   "fvg_zone": [
-    47261.62,
-    47301.97
-   ],
-   "sl_base": 47321.02
-  },
-  "fvg_zone": [
-   47261.62,
-   47301.97
-  ],
-  "entry": 47261.62,
-  "sl": 47461.62,
-  "tp": 46861.62,
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "UP",
-   "H1": "DOWN",
-   "M15": "DOWN"
-  },
-  "quality": {
-   "score": 73,
-   "grade": "A",
-   "bias_aligned": "saath",
-   "daily_bias": "BEARISH",
-   "in_session": false,
-   "sl_m15_atr": 1.05,
-   "magnet": null,
-   "opposing_htf": null,
-   "warnings": [
-    "H4 fractal (\u2191) ke khilaaf",
-    "1m impulse (3m se halka signal)",
-    "Off-hours (07:xx IST \u2014 active 09:00-23:00)"
-   ],
-   "block_reason": "OFF_SESSION_HOURS"
-  },
-  "hypothetical_entry": 47155.56,
-  "hypothetical_outcome": "LOSS",
-  "time_ist": "2026-12-14 07:31:45 IST",
-  "version": "v2.3-ICT-Quality",
-  "hypothetical_outcome_pnl": -36.0,
-  "hypo_diag": {
-   "outcome": "LOSS",
-   "exit_candle_utc": "2026-12-14 02:18:00+00:00",
-   "exit_time_utc": "2026-12-14 02:19:00+00:00",
-   "exit_time_ist": "2026-12-14 07:49:00 IST",
-   "duration_mins": 17,
-   "mfe_pts": 154.41,
-   "mae_pts": 255.6,
-   "mfe_rr": 0.77,
-   "mae_rr": 1.28
-  }
- },
- {
-  "id": "SIG-10",
-  "status": "BLOCKED",
-  "reason": "OFF_SESSION_HOURS",
-  "counts_as_signal": true,
-  "direction": "SELL",
-  "bos_level": 47573.84,
-  "impulse": {
-   "tf": "1m",
-   "time": "2026-12-14 02:53:00+00:00",
-   "body": 65.1,
-   "atr": 48.54,
-   "body_atr": 1.34,
-   "opp_wick_pct": 0.0,
-   "fvg_zone": [
-    47755.6,
-    47777.93
-   ],
-   "sl_base": 47822.82
-  },
-  "fvg_zone": [
-   47755.6,
-   47777.93
-  ],
-  "entry": 47755.6,
-  "sl": 47955.6,
-  "tp": 47355.6,
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "UP",
-   "H1": "DOWN",
-   "M15": "DOWN"
-  },
-  "quality": {
-   "score": 73,
-   "grade": "A",
-   "bias_aligned": "saath",
-   "daily_bias": "BEARISH",
-   "in_session": false,
-   "sl_m15_atr": 0.84,
-   "magnet": null,
-   "opposing_htf": null,
-   "warnings": [
-    "H4 fractal (\u2191) ke khilaaf",
-    "1m impulse (3m se halka signal)",
-    "SL tight hai (SL/M15_ATR = 0.84)",
-    "Off-hours (08:xx IST \u2014 active 09:00-23:00)"
-   ],
-   "block_reason": "OFF_SESSION_HOURS"
-  },
-  "hypothetical_entry": 47539.93,
-  "hypothetical_outcome": "WIN",
-  "time_ist": "2026-12-14 08:46:09 IST",
-  "version": "v2.3-ICT-Quality",
-  "hypothetical_outcome_pnl": 54.0,
-  "hypo_diag": {
-   "outcome": "WIN",
-   "exit_candle_utc": "2026-12-14 03:26:00+00:00",
-   "exit_time_utc": "2026-12-14 03:27:00+00:00",
-   "exit_time_ist": "2026-12-14 08:57:00 IST",
-   "duration_mins": 10,
-   "mfe_pts": 418.93,
-   "mae_pts": 0.0,
-   "mfe_rr": 2.09,
-   "mae_rr": 0.0
-  }
- },
- {
-  "id": "EVT-1797219088",
-  "status": "NO_SETUP",
-  "reason": "BOS mila par impulse+untouched FVG nahi",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 47422.29,
-  "diag": {
-   "3m": {
-    "candles_scanned": 9,
-    "not_impulsive": 9,
-    "wrong_direction": 0,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 0
-   },
-   "1m": {
-    "candles_scanned": 30,
-    "not_impulsive": 26,
-    "wrong_direction": 1,
-    "fvg_too_small": 1,
-    "fvg_already_touched": 2
-   }
-  },
-  "time_ist": "2026-12-14 09:01:28 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "EVT-1797222694",
-  "status": "NO_SETUP",
-  "reason": "BOS mila par impulse+untouched FVG nahi",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 47251.07,
-  "diag": {
-   "3m": {
-    "candles_scanned": 9,
-    "not_impulsive": 9,
-    "wrong_direction": 0,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 0
-   },
-   "1m": {
-    "candles_scanned": 30,
-    "not_impulsive": 28,
-    "wrong_direction": 1,
-    "fvg_too_small": 1,
-    "fvg_already_touched": 0
-   }
-  },
-  "time_ist": "2026-12-14 10:01:34 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "EVT-1797229893",
-  "status": "NO_SETUP",
-  "reason": "BOS mila par impulse+untouched FVG nahi",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 47511.56,
-  "diag": {
-   "3m": {
-    "candles_scanned": 9,
-    "not_impulsive": 9,
-    "wrong_direction": 0,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 0
-   },
-   "1m": {
-    "candles_scanned": 30,
-    "not_impulsive": 28,
-    "wrong_direction": 1,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 1
-   }
-  },
-  "time_ist": "2026-12-14 12:01:33 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "EVT-1797233490",
-  "status": "SETUP_FOUND",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 47250.12,
-  "impulse": {
-   "tf": "3m",
-   "time": "2026-12-14 07:24:00+00:00",
-   "body": 73.27,
-   "atr": 57.42,
-   "body_atr": 1.28,
-   "opp_wick_pct": 0.9,
-   "fvg_zone": [
-    47249.99,
-    47307.82
-   ],
-   "sl_base": 47313.97
-  },
-  "fvg_zone": [
-   47249.99,
-   47307.82
-  ],
-  "quality": {
-   "score": 77,
-   "grade": "A",
-   "bias_aligned": "saath",
-   "daily_bias": "BEARISH",
-   "in_session": true,
-   "sl_m15_atr": 1.33,
-   "magnet": null,
-   "opposing_htf": null,
-   "warnings": [
-    "H4 fractal (\u2191) ke khilaaf"
-   ],
-   "block_reason": null
-  },
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "UP",
-   "H1": "DOWN",
-   "M15": "DOWN"
-  },
-  "time_ist": "2026-12-14 13:01:30 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "SIG-11",
-  "counts_as_signal": true,
-  "direction": "SELL",
-  "bos_level": 47250.12,
-  "impulse": {
-   "tf": "3m",
-   "time": "2026-12-14 07:24:00+00:00",
-   "body": 73.27,
-   "atr": 57.42,
-   "body_atr": 1.28,
-   "opp_wick_pct": 0.9,
-   "fvg_zone": [
-    47249.99,
-    47307.82
-   ],
-   "sl_base": 47313.97
-  },
-  "fvg_zone": [
-   47249.99,
-   47307.82
-  ],
-  "entry": 47249.99,
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "UP",
-   "H1": "DOWN",
-   "M15": "DOWN"
-  },
-  "quality": {
-   "score": 77,
-   "grade": "A",
-   "bias_aligned": "saath",
-   "daily_bias": "BEARISH",
-   "in_session": true,
-   "sl_m15_atr": 1.32,
-   "magnet": null,
-   "opposing_htf": null,
-   "warnings": [
-    "H4 fractal (\u2191) ke khilaaf"
-   ],
-   "block_reason": null
-  },
-  "bos_swept": false,
-  "status": "EXECUTED",
-  "filters": {
-   "M15_BOS": "PASS",
-   "IMPULSE_FVG": "PASS",
-   "QUALITY_SCORE": "A (77/100)"
-  },
-  "sl": 47449.99,
-  "tp": 46849.99,
-  "tp_1_to_2": 46849.99,
-  "capped": false,
-  "cap_note": "Clean path to 1:2",
-  "net_rr": 1.5,
-  "actual_outcome": "LOSS",
-  "fixed_1_2_outcome": "LOSS",
-  "time_ist": "2026-12-14 13:06:03 IST",
-  "version": "v2.3-ICT-Quality",
-  "net_pnl": -36.0,
-  "trade_diag": {
-   "outcome": "LOSS",
-   "exit_candle_utc": "2026-12-14 07:35:00+00:00",
-   "exit_time_utc": "2026-12-14 07:36:00+00:00",
-   "exit_time_ist": "2026-12-14 13:06:00 IST",
-   "duration_mins": 5,
-   "mfe_pts": 0.0,
-   "mae_pts": 209.85,
-   "mfe_rr": 0.0,
-   "mae_rr": 1.05
-  }
- },
- {
-  "id": "EVT-1797237099",
-  "status": "SETUP_FOUND",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 47101.78,
-  "impulse": {
-   "tf": "1m",
-   "time": "2026-12-14 08:24:00+00:00",
-   "body": 61.14,
-   "atr": 36.81,
-   "body_atr": 1.66,
-   "opp_wick_pct": 13.0,
-   "fvg_zone": [
-    47150.24,
-    47206.39
-   ],
-   "sl_base": 47225.05
-  },
-  "fvg_zone": [
-   47150.24,
-   47206.39
-  ],
-  "quality": {
-   "score": 76,
-   "grade": "A",
-   "bias_aligned": "saath",
-   "daily_bias": "BEARISH",
-   "in_session": true,
-   "sl_m15_atr": 1.18,
-   "magnet": null,
-   "opposing_htf": null,
-   "warnings": [
-    "H4 fractal (\u2191) ke khilaaf",
-    "1m impulse (3m se halka signal)"
-   ],
-   "block_reason": null
-  },
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "UP",
-   "H1": "DOWN",
-   "M15": "DOWN"
-  },
-  "time_ist": "2026-12-14 14:01:39 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "SIG-12",
-  "status": "MISSED",
-  "reason": "EXPIRED_6_M15_CANDLES",
-  "counts_as_signal": true,
-  "direction": "SELL",
-  "bos_level": 47101.78,
-  "impulse": {
-   "tf": "1m",
-   "time": "2026-12-14 08:24:00+00:00",
-   "body": 61.14,
-   "atr": 36.81,
-   "body_atr": 1.66,
-   "opp_wick_pct": 13.0,
-   "fvg_zone": [
-    47150.24,
-    47206.39
-   ],
-   "sl_base": 47225.05
-  },
-  "fvg_zone": [
-   47150.24,
-   47206.39
-  ],
-  "quality": {
-   "score": 76,
-   "grade": "A",
-   "bias_aligned": "saath",
-   "daily_bias": "BEARISH",
-   "in_session": true,
-   "sl_m15_atr": 1.18,
-   "magnet": null,
-   "opposing_htf": null,
-   "warnings": [
-    "H4 fractal (\u2191) ke khilaaf",
-    "1m impulse (3m se halka signal)"
-   ],
-   "block_reason": null
-  },
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "UP",
-   "H1": "DOWN",
-   "M15": "DOWN"
-  },
-  "hypothetical_entry": 47035.1,
-  "hypothetical_outcome": "WIN",
-  "time_ist": "2026-12-14 15:31:42 IST",
-  "version": "v2.3-ICT-Quality",
-  "hypothetical_outcome_pnl": 54.0,
-  "hypo_diag": {
-   "outcome": "WIN",
-   "exit_candle_utc": "2026-12-14 14:53:00+00:00",
-   "exit_time_utc": "2026-12-14 14:54:00+00:00",
-   "exit_time_ist": "2026-12-14 20:24:00 IST",
-   "duration_mins": 383,
-   "mfe_pts": 455.34,
-   "mae_pts": 77.24,
-   "mfe_rr": 2.28,
-   "mae_rr": 0.39
-  }
- },
- {
-  "id": "EVT-1797250577",
-  "status": "NO_SETUP",
-  "reason": "BOS mila par impulse+untouched FVG nahi",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 46741.4,
-  "diag": {
-   "3m": {
-    "candles_scanned": 9,
-    "not_impulsive": 9,
-    "wrong_direction": 0,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 0
-   },
-   "1m": {
-    "candles_scanned": 30,
-    "not_impulsive": 30,
-    "wrong_direction": 0,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 0
-   }
-  },
-  "time_ist": "2026-12-14 17:46:17 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "EVT-1797254182",
-  "status": "SETUP_FOUND",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 46741.65,
-  "impulse": {
-   "tf": "1m",
-   "time": "2026-12-14 12:54:00+00:00",
-   "body": 43.73,
-   "atr": 31.4,
-   "body_atr": 1.39,
-   "opp_wick_pct": 0.0,
-   "fvg_zone": [
-    46852.45,
-    46891.27
-   ],
-   "sl_base": 46909.34
-  },
-  "fvg_zone": [
-   46852.45,
-   46891.27
-  ],
-  "quality": {
-   "score": 73,
-   "grade": "A",
-   "bias_aligned": "saath",
-   "daily_bias": "BEARISH",
-   "in_session": true,
-   "sl_m15_atr": 1.35,
-   "magnet": null,
-   "opposing_htf": null,
-   "warnings": [
-    "H4 fractal (\u2191) ke khilaaf",
-    "1m impulse (3m se halka signal)"
-   ],
-   "block_reason": null
-  },
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "UP",
-   "H1": "DOWN",
-   "M15": "DOWN"
-  },
-  "time_ist": "2026-12-14 18:46:22 IST",
-  "version": "v2.3-ICT-Quality"
- },
- {
-  "id": "SIG-13",
-  "counts_as_signal": true,
-  "direction": "SELL",
-  "bos_level": 46741.65,
-  "impulse": {
-   "tf": "1m",
-   "time": "2026-12-14 12:54:00+00:00",
-   "body": 43.73,
-   "atr": 31.4,
-   "body_atr": 1.39,
-   "opp_wick_pct": 0.0,
-   "fvg_zone": [
-    46852.45,
-    46891.27
-   ],
-   "sl_base": 46909.34
-  },
-  "fvg_zone": [
-   46852.45,
-   46891.27
-  ],
-  "entry": 46852.45,
-  "fractals": {
-   "M": "RANGE",
-   "W": "UP",
-   "D": "DOWN",
-   "H4": "UP",
-   "H1": "DOWN",
-   "M15": "DOWN"
-  },
-  "quality": {
-   "score": 73,
-   "grade": "A",
-   "bias_aligned": "saath",
-   "daily_bias": "BEARISH",
-   "in_session": true,
-   "sl_m15_atr": 1.34,
-   "magnet": null,
-   "opposing_htf": null,
-   "warnings": [
-    "H4 fractal (\u2191) ke khilaaf",
-    "1m impulse (3m se halka signal)"
-   ],
-   "block_reason": null
-  },
-  "bos_swept": false,
-  "status": "EXECUTED",
-  "filters": {
-   "M15_BOS": "PASS",
-   "IMPULSE_FVG": "PASS",
-   "QUALITY_SCORE": "A (73/100)"
-  },
-  "sl": 47052.45,
-  "tp": 46452.45,
-  "tp_1_to_2": 46452.45,
-  "capped": false,
-  "cap_note": "Clean path to 1:2",
-  "net_rr": 1.5,
-  "actual_outcome": "LOSS",
-  "fixed_1_2_outcome": "LOSS",
-  "time_ist": "2026-12-14 19:01:33 IST",
-  "version": "v2.3-ICT-Quality",
-  "net_pnl": -36.0,
-  "trade_diag": {
-   "outcome": "LOSS",
-   "exit_candle_utc": "2026-12-14 13:50:00+00:00",
-   "exit_time_utc": "2026-12-14 13:51:00+00:00",
-   "exit_time_ist": "2026-12-14 19:21:00 IST",
-   "duration_mins": 26,
-   "mfe_pts": 18.83,
-   "mae_pts": 217.67,
-   "mfe_rr": 0.09,
-   "mae_rr": 1.09
-  }
- },
- {
-  "id": "EVT-1797261370",
-  "status": "NO_SETUP",
-  "reason": "BOS mila par impulse+untouched FVG nahi",
-  "counts_as_signal": false,
-  "direction": "SELL",
-  "bos_level": 46640.26,
-  "diag": {
-   "3m": {
-    "candles_scanned": 14,
-    "not_impulsive": 12,
-    "wrong_direction": 1,
-    "fvg_too_small": 1,
-    "fvg_already_touched": 0
-   },
-   "1m": {
-    "candles_scanned": 45,
-    "not_impulsive": 40,
-    "wrong_direction": 3,
-    "fvg_too_small": 0,
-    "fvg_already_touched": 2
-   }
-  },
-  "time_ist": "2026-12-14 20:46:10 IST",
-  "version": "v2.3-ICT-Quality"
- }
 ]
