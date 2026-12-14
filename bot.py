@@ -787,4 +787,9 @@ def resolve_pending(df_m1c, df_m5c, df_m15c, fractals, htf_zones):
         struct_sl = struct_high + 0.2 * m15_atr if m15_atr > 0 else struct_high
         struct_pts = abs(struct_sl - entry)
     final_sl_pts = round(max(MIN_SL_PTS, 1.5 * m15_atr if m15_atr > 0 else MIN_SL_PTS, struct_pts), 2)
-    sl = r2(entry - final_sl_pts if d 
+        if d == "BUY":
+        sl = r2(entry - final_sl_pts)
+        tp12 = r2(entry + TARGET_RR * final_sl_pts)
+    else:
+        sl = r2(entry + final_sl_pts)
+        tp12 = r2(entry - TARGET_RR * final_sl_pts) 
