@@ -877,5 +877,62 @@
   },
   "time_ist": "2026-12-14 05:56:02 IST",
   "version": "v2.3-ICT-Quality"
+ },
+ {
+  "id": "SIG-8",
+  "status": "BLOCKED",
+  "reason": "OFF_SESSION_HOURS",
+  "counts_as_signal": true,
+  "direction": "BUY",
+  "bos_level": 47855.41,
+  "impulse": {
+   "tf": "1m",
+   "time": "2026-12-14 00:06:00+00:00",
+   "body": 50.43,
+   "atr": 36.37,
+   "body_atr": 1.39,
+   "opp_wick_pct": 3.1,
+   "fvg_zone": [
+    47614.47,
+    47632.43
+   ],
+   "sl_base": 47615.19
+  },
+  "fvg_zone": [
+   47614.47,
+   47632.43
+  ],
+  "entry": 47632.43,
+  "sl": 47432.43,
+  "tp": 48032.43,
+  "fractals": {
+   "M": "RANGE",
+   "W": "UP",
+   "D": "DOWN",
+   "H4": "UP",
+   "H1": "DOWN",
+   "M15": "RANGE"
+  },
+  "quality": {
+   "score": 61,
+   "grade": "B",
+   "bias_aligned": "khilaaf",
+   "daily_bias": "BEARISH",
+   "in_session": false,
+   "sl_m15_atr": 1.68,
+   "magnet": null,
+   "opposing_htf": null,
+   "warnings": [
+    "Daily bias (BEARISH) ke khilaaf",
+    "H1 fractal (\u2193) ke khilaaf",
+    "1m impulse (3m se halka signal)",
+    "Off-hours (06:xx IST \u2014 active 09:00-23:00)"
+   ],
+   "block_reason": "OFF_SESSION_HOURS"
+  },
+  "hypothetical_entry": 47743.79,
+  "hypothetical_outcome": "PENDING",
+  "time_ist": "2026-12-14 06:05:56 IST",
+  "version": "v2.3-ICT-Quality"
  }
 ]
