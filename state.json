@@ -3,7 +3,19 @@
   "balance": 10018.0,
   "open_trade": null,
   "pending_setup": null,
-  "shadow_trades": [],
+  "shadow_trades": [
+    {
+      "log_id": "SIG-9",
+      "direction": "SELL",
+      "entry": 47261.62,
+      "sl": 47461.62,
+      "tp": 46861.62,
+      "sl_pts": 200.0,
+      "tp_pts": 400.0,
+      "since": "2026-12-14 02:01:45.703867+00:00",
+      "field": "hypothetical_outcome"
+    }
+  ],
   "trailing_sims": [],
   "daily_brief": {
     "date_utc": "2026-12-14",
@@ -115,11 +127,12 @@
     "2026-12-14 00:15:00+00:00",
     "2026-12-14 00:30:00+00:00",
     "2026-12-14 01:00:00+00:00",
-    "2026-12-14 01:30:00+00:00"
+    "2026-12-14 01:30:00+00:00",
+    "2026-12-14 01:45:00+00:00"
   ],
   "wins": 1,
   "losses": 1,
-  "total_signals": 8,
+  "total_signals": 9,
   "report_sent_30": false,
   "report_sent_50": false
 }
