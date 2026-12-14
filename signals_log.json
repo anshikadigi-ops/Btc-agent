@@ -1299,5 +1299,80 @@
   },
   "time_ist": "2026-12-14 13:01:30 IST",
   "version": "v2.3-ICT-Quality"
+ },
+ {
+  "id": "SIG-11",
+  "counts_as_signal": true,
+  "direction": "SELL",
+  "bos_level": 47250.12,
+  "impulse": {
+   "tf": "3m",
+   "time": "2026-12-14 07:24:00+00:00",
+   "body": 73.27,
+   "atr": 57.42,
+   "body_atr": 1.28,
+   "opp_wick_pct": 0.9,
+   "fvg_zone": [
+    47249.99,
+    47307.82
+   ],
+   "sl_base": 47313.97
+  },
+  "fvg_zone": [
+   47249.99,
+   47307.82
+  ],
+  "entry": 47249.99,
+  "fractals": {
+   "M": "RANGE",
+   "W": "UP",
+   "D": "DOWN",
+   "H4": "UP",
+   "H1": "DOWN",
+   "M15": "DOWN"
+  },
+  "quality": {
+   "score": 77,
+   "grade": "A",
+   "bias_aligned": "saath",
+   "daily_bias": "BEARISH",
+   "in_session": true,
+   "sl_m15_atr": 1.32,
+   "magnet": null,
+   "opposing_htf": null,
+   "warnings": [
+    "H4 fractal (\u2191) ke khilaaf"
+   ],
+   "block_reason": null
+  },
+  "bos_swept": false,
+  "status": "EXECUTED",
+  "filters": {
+   "M15_BOS": "PASS",
+   "IMPULSE_FVG": "PASS",
+   "QUALITY_SCORE": "A (77/100)"
+  },
+  "sl": 47449.99,
+  "tp": 46849.99,
+  "tp_1_to_2": 46849.99,
+  "capped": false,
+  "cap_note": "Clean path to 1:2",
+  "net_rr": 1.5,
+  "actual_outcome": "LOSS",
+  "fixed_1_2_outcome": "LOSS",
+  "time_ist": "2026-12-14 13:06:03 IST",
+  "version": "v2.3-ICT-Quality",
+  "net_pnl": -36.0,
+  "trade_diag": {
+   "outcome": "LOSS",
+   "exit_candle_utc": "2026-12-14 07:35:00+00:00",
+   "exit_time_utc": "2026-12-14 07:36:00+00:00",
+   "exit_time_ist": "2026-12-14 13:06:00 IST",
+   "duration_mins": 5,
+   "mfe_pts": 0.0,
+   "mae_pts": 209.85,
+   "mfe_rr": 0.0,
+   "mae_rr": 1.05
+  }
  }
 ]
