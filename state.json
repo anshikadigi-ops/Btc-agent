@@ -3,19 +3,7 @@
   "balance": 10018.0,
   "open_trade": null,
   "pending_setup": null,
-  "shadow_trades": [
-    {
-      "log_id": "SIG-8",
-      "direction": "BUY",
-      "entry": 47632.43,
-      "sl": 47432.43,
-      "tp": 48032.43,
-      "sl_pts": 200.0,
-      "tp_pts": 400.0,
-      "since": "2026-12-14 00:35:56.812572+00:00",
-      "field": "hypothetical_outcome"
-    }
-  ],
+  "shadow_trades": [],
   "trailing_sims": [],
   "daily_brief": {
     "date_utc": "2026-12-14",
