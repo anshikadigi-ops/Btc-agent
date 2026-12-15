@@ -7280,5 +7280,95 @@
     "score": 0,
     "reason": "COUNTER_DAILY",
     "time": "2026-12-15T15:21:12.471058+05:30"
+  },
+  {
+    "id": "SIG-625",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45480.78,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-15T15:26:03.609581+05:30"
+  },
+  {
+    "id": "SIG-626",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45470.23,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-15T15:26:03.609581+05:30"
+  },
+  {
+    "id": "SIG-627",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45229.88,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-15T15:26:03.609581+05:30"
+  },
+  {
+    "id": "SIG-628",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45045.57,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-15T15:26:03.609581+05:30"
+  },
+  {
+    "id": "SIG-629",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 44584.61,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-15T15:26:03.609581+05:30"
+  },
+  {
+    "id": "SIG-630",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 44476.17,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-15T15:26:03.609581+05:30"
+  },
+  {
+    "id": "SIG-631",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 44172.08,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-15T15:26:03.609581+05:30"
+  },
+  {
+    "id": "SIG-632",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 44145.9,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-15T15:26:03.609581+05:30"
+  },
+  {
+    "id": "SIG-633",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44188.01,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-15T15:26:03.609581+05:30"
+  },
+  {
+    "id": "SIG-634",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44477.44,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-15T15:26:03.609581+05:30"
   }
 ]
