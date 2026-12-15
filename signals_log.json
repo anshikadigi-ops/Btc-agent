@@ -10493,5 +10493,95 @@
     "score": 50,
     "reason": "NO_IMPULSE",
     "time": "2026-12-15T19:51:15.110698+05:30"
+  },
+  {
+    "id": "SIG-982",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45232.67,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-15T19:56:01.576130+05:30"
+  },
+  {
+    "id": "SIG-983",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45046.56,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-15T19:56:01.576130+05:30"
+  },
+  {
+    "id": "SIG-984",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 44574.49,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-15T19:56:01.576130+05:30"
+  },
+  {
+    "id": "SIG-985",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 44471.93,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-15T19:56:01.576130+05:30"
+  },
+  {
+    "id": "SIG-986",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44472.04,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-15T19:56:01.576130+05:30"
+  },
+  {
+    "id": "SIG-987",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44824.85,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-15T19:56:01.576130+05:30"
+  },
+  {
+    "id": "SIG-988",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44933.73,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-15T19:56:01.576130+05:30"
+  },
+  {
+    "id": "SIG-989",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45174.33,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-15T19:56:01.576130+05:30"
+  },
+  {
+    "id": "SIG-990",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45661.67,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-15T19:56:01.576130+05:30"
+  },
+  {
+    "id": "SIG-991",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45571.17,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-15T19:56:01.576130+05:30"
   }
 ]
