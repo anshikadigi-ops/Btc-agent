@@ -4598,5 +4598,23 @@
     "score": 50,
     "reason": "NO_IMPULSE",
     "time": "2026-12-15T12:06:00.416521+05:30"
+  },
+  {
+    "id": "SIG-327",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 44471.93,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-15T12:11:09.848040+05:30"
+  },
+  {
+    "id": "SIG-328",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 44172.29,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-15T12:11:09.848040+05:30"
   }
 ]
