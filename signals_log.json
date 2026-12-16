@@ -20150,5 +20150,23 @@
     "score": 50,
     "reason": "NO_IMPULSE",
     "time": "2026-12-16T12:35:57.355132+05:30"
+  },
+  {
+    "id": "SIG-2055",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44406.23,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-16T12:41:33.627214+05:30"
+  },
+  {
+    "id": "SIG-2056",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 44401.96,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-16T12:41:33.627214+05:30"
   }
 ]
