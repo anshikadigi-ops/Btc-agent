@@ -28232,5 +28232,14 @@
     "score": 50,
     "reason": "NO_IMPULSE",
     "time": "2026-12-16T21:25:57.656144+05:30"
+  },
+  {
+    "id": "SIG-2953",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 43073.02,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-16T21:31:43.755375+05:30"
   }
 ]
