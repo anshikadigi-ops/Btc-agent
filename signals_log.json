@@ -17243,5 +17243,122 @@
     "score": 50,
     "reason": "NO_IMPULSE",
     "time": "2026-12-16T10:16:14.750450+05:30"
+  },
+  {
+    "id": "SIG-1732",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44933.73,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-16T10:21:14.509967+05:30"
+  },
+  {
+    "id": "SIG-1733",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45174.33,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-16T10:21:14.509967+05:30"
+  },
+  {
+    "id": "SIG-1734",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45264.25,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-16T10:21:14.509967+05:30"
+  },
+  {
+    "id": "SIG-1735",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45378.85,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-16T10:21:14.509967+05:30"
+  },
+  {
+    "id": "SIG-1736",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45381.14,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-16T10:21:14.509967+05:30"
+  },
+  {
+    "id": "SIG-1737",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45273.82,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-16T10:21:14.509967+05:30"
+  },
+  {
+    "id": "SIG-1738",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45084.25,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-16T10:21:14.509967+05:30"
+  },
+  {
+    "id": "SIG-1739",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 44801.45,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-16T10:21:14.509967+05:30"
+  },
+  {
+    "id": "SIG-1740",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 44545.08,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-16T10:21:14.509967+05:30"
+  },
+  {
+    "id": "SIG-1741",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44407.76,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-16T10:21:14.509967+05:30"
+  },
+  {
+    "id": "SIG-1742",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44710.11,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-16T10:21:14.509967+05:30"
+  },
+  {
+    "id": "SIG-1743",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44876.77,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-16T10:21:14.509967+05:30"
+  },
+  {
+    "id": "SIG-1744",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 44938.77,
+    "score": 50,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-16T10:21:14.509967+05:30"
   }
 ]
