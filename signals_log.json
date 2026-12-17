@@ -31535,5 +31535,50 @@
     "score": 0,
     "reason": "DAILY_NEUTRAL",
     "time": "2026-12-17T16:55:53.049204+05:30"
+  },
+  {
+    "id": "SIG-3320",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45117.55,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T16:56:43.401442+05:30"
+  },
+  {
+    "id": "SIG-3321",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45062.45,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T16:56:43.401442+05:30"
+  },
+  {
+    "id": "SIG-3322",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45188.34,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T16:56:43.401442+05:30"
+  },
+  {
+    "id": "SIG-3323",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45283.06,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T16:56:43.401442+05:30"
+  },
+  {
+    "id": "SIG-3324",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45524.74,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T16:56:43.401442+05:30"
   }
 ]
