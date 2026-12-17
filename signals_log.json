@@ -30347,5 +30347,41 @@
     "score": 45,
     "reason": "NO_IMPULSE",
     "time": "2026-12-17T14:49:52.889617+05:30"
+  },
+  {
+    "id": "SIG-3188",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44756.05,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T14:51:13.683495+05:30"
+  },
+  {
+    "id": "SIG-3189",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44919.84,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T14:51:13.683495+05:30"
+  },
+  {
+    "id": "SIG-3190",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45115.11,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T14:51:13.683495+05:30"
+  },
+  {
+    "id": "SIG-3191",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45002.41,
+    "score": 45,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-17T14:51:13.683495+05:30"
   }
 ]
