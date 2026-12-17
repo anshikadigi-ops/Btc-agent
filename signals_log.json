@@ -37178,5 +37178,95 @@
     "score": 0,
     "reason": "DAILY_NEUTRAL",
     "time": "2026-12-17T22:31:53.285836+05:30"
+  },
+  {
+    "id": "SIG-3947",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45115.11,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T22:35:59.378080+05:30"
+  },
+  {
+    "id": "SIG-3948",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45184.24,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T22:35:59.378080+05:30"
+  },
+  {
+    "id": "SIG-3949",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45284.58,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T22:35:59.378080+05:30"
+  },
+  {
+    "id": "SIG-3950",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45523.21,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T22:35:59.378080+05:30"
+  },
+  {
+    "id": "SIG-3951",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45588.79,
+    "score": 25,
+    "reason": "COUNTER_H1",
+    "time": "2026-12-17T22:35:59.378080+05:30"
+  },
+  {
+    "id": "SIG-3952",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45386.46,
+    "score": 25,
+    "reason": "COUNTER_H1",
+    "time": "2026-12-17T22:35:59.378080+05:30"
+  },
+  {
+    "id": "SIG-3953",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45299.88,
+    "score": 25,
+    "reason": "COUNTER_H1",
+    "time": "2026-12-17T22:35:59.378080+05:30"
+  },
+  {
+    "id": "SIG-3954",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45412.16,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T22:35:59.378080+05:30"
+  },
+  {
+    "id": "SIG-3955",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45526.54,
+    "score": 25,
+    "reason": "COUNTER_H1",
+    "time": "2026-12-17T22:35:59.378080+05:30"
+  },
+  {
+    "id": "SIG-3956",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 45711.81,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T22:35:59.378080+05:30"
   }
 ]
