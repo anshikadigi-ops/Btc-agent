@@ -28970,5 +28970,23 @@
     "score": 0,
     "reason": "COUNTER_DAILY",
     "time": "2026-12-17T10:11:02.218363+05:30"
+  },
+  {
+    "id": "SIG-3035",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44756.05,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T10:16:09.961364+05:30"
+  },
+  {
+    "id": "SIG-3036",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44919.84,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T10:16:09.961364+05:30"
   }
 ]
