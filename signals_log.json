@@ -29573,5 +29573,23 @@
     "score": 0,
     "reason": "COUNTER_DAILY",
     "time": "2026-12-17T12:31:59.255234+05:30"
+  },
+  {
+    "id": "SIG-3102",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44756.05,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T12:36:16.560076+05:30"
+  },
+  {
+    "id": "SIG-3103",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44919.84,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-17T12:36:16.560076+05:30"
   }
 ]
