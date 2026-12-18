@@ -1,38 +1,66 @@
-import os, json, requests
+import os, json, traceback
+import requests
 import pandas as pd
 import yfinance as yf
 import matplotlib
-matplotlib.use('Agg')
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from datetime import datetime, timezone, timedelta
 
-VERSION = "v2.6-APlus-Forming"
+# =====================================================
+#  BTC Paper Tip Bot  v3.0-Alerts
+#  Maksad: market up/down/range kuch bhi ho, roz kam se kam 1-2 alert aaye.
+#  Alert ke 4 raaste: 🌅 Daily Bias, 👀 Setup ban raha hai, 🚨 TIP (A+ ya B),
+#  📭 Raat ki summary. Trade sirf paper pe hota hai.
+# =====================================================
+
+VERSION = "v3.0-Alerts"
 START_BALANCE = 10000
 LOT = 0.15
 COMMISSION = 6.0
-MIN_SL_PTS = 250.0
-MIN_QUALITY_SCORE = 85
+MIN_SL_PTS = 200.0
+MAX_SL_PTS = 500.0
 TARGET_RR = 2.0
-MIN_NET_RR = 1.8
-MAX_TRADES_PER_DAY = 1
-MAX_LOSSES_PER_DAY = 1
-ACTIVE_SESSION_IST = (9, 23)
-TIME_EXIT_HOURS = 24
+MIN_NET_RR = 1.5
+
+SCORE_A = 75            # A+ tip
+SCORE_B = 55            # B tip (chhota grade, phir bhi tip)
+WATCH_SCORE = 40        # 👀 alert ke liye
+WATCH_SCORE_LATE = 30   # din me ek bhi alert na aaya ho to
+MAX_TIPS_PER_DAY = 2
+MAX_LOSSES_PER_DAY = 2
+MAX_WATCH_PER_DAY = 3
+SESSION_IST = (8, 23)
+PENDING_EXPIRE_H = 6
+TIME_EXIT_H = 24
+TIP_DIST_ATR = 2.0      # tip ke liye zone price se itna paas ho
+WATCH_DIST_ATR = 2.5
+WATCH_DIST_LATE = 5.0
+LATE_HOUR = 15          # is ke baad tak koi alert nahi to filter dheela
+BIAS_TIME = (5, 30)     # IST
+REPORT_EVERY = 50
 
 TOKEN = os.getenv("TELEGRAM_TOKEN", "")
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
 
+
+# ---------------- helpers ----------------
 def ist_now():
     return datetime.now(timezone(timedelta(hours=5, minutes=30)))
+
 
 def send_msg(text):
     if not TOKEN or not CHAT_ID:
         print(text)
         return
     try:
-        requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage", json={"chat_id": CHAT_ID, "text": text, "parse_mode": "HTML"}, timeout=15)
+        r = requests.post(f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+                          json={"chat_id": CHAT_ID, "text": text}, timeout=15)
+        if r.status_code != 200:
+            print("TG error", r.status_code, r.text[:200])
     except Exception as e:
         print("TG error", e)
+
 
 def send_photo(path, caption):
     if not TOKEN or not CHAT_ID:
@@ -40,38 +68,76 @@ def send_photo(path, caption):
         return
     try:
         with open(path, "rb") as f:
-            requests.post(f"https://api.telegram.org/bot{TOKEN}/sendPhoto", data={"chat_id": CHAT_ID, "caption": caption, "parse_mode": "HTML"}, files={"photo": f}, timeout=30)
+            r = requests.post(f"https://api.telegram.org/bot{TOKEN}/sendPhoto",
+                              data={"chat_id": CHAT_ID, "caption": caption},
+                              files={"photo": f}, timeout=30)
+        if r.status_code != 200:
+            print("TG photo error", r.status_code, r.text[:200])
+            send_msg(caption)
     except Exception as e:
         print("TG photo error", e)
+        send_msg(caption)
+
+
+DEFAULT_STATE = {
+    "balance": START_BALANCE, "open_trade": None, "pending": None, "bias": "NEUTRAL",
+    "last_bias_date": None, "last_day": None, "trades_today": 0, "losses_today": 0,
+    "tips_today": 0, "watch_today": 0, "alerts_today": 0, "zones_today": [],
+    "last_watch_key": None, "last_watch_time": None, "no_tip_msg_date": None,
+    "last_error_time": None, "sig_counter": 0, "report_from": None, "reports_sent": 0,
+}
+
 
 def load_state():
-    default = {"balance": START_BALANCE, "open_trade": None, "last_bias_date": None, "bias": "NEUTRAL", "bias_invalidated": False, "trades_today": 0, "losses_today": 0, "last_trade_date": None, "limit_msg_date": None, "sig_counter": 0, "last_forming_alert": None, "last_forming_zone": None, "no_trade_msg_date": None}
+    s = {}
     try:
         with open("state.json", "r") as f:
             s = json.load(f)
-        for k, v in default.items():
-            if k not in s:
-                s[k] = v
-        return s
-    except:
-        return default
+    except Exception:
+        pass
+    for k, v in DEFAULT_STATE.items():
+        if k not in s:
+            s[k] = list(v) if isinstance(v, list) else v
+    return s
+
 
 def save_state(s):
     with open("state.json", "w") as f:
         json.dump(s, f, indent=2)
 
+
 def load_log():
     try:
         with open("signals_log.json", "r") as f:
             d = json.load(f)
-            return d if isinstance(d, list) else []
-    except:
+        if not isinstance(d, list):
+            return []
+        # purane BLOCKED kachre hata do, log chhota rahega
+        d = [e for e in d if e.get("status") != "BLOCKED"]
+        return d[-1000:]
+    except Exception:
         return []
+
 
 def save_log(log):
     with open("signals_log.json", "w") as f:
-        json.dump(log, f, indent=2)
+        json.dump(log[-1000:], f, indent=2)
 
+
+def utc(ts):
+    t = pd.Timestamp(ts)
+    return t.tz_localize("UTC") if t.tzinfo is None else t.tz_convert("UTC")
+
+
+def candles_since(df, t):
+    t = utc(t).floor("5min")
+    idx = df.index
+    if idx.tz is None:
+        idx = idx.tz_localize("UTC")
+    return df[idx >= t]
+
+
+# ---------------- data ----------------
 def fetch(interval, period):
     try:
         df = yf.download("BTC-USD", interval=interval, period=period, progress=False, auto_adjust=False)
@@ -84,6 +150,15 @@ def fetch(interval, period):
         print("fetch error", interval, e)
         return pd.DataFrame()
 
+
+def to_h4(df1h):
+    try:
+        return df1h.resample("4h").agg({"Open": "first", "High": "max", "Low": "min", "Close": "last"}).dropna()
+    except Exception as e:
+        print("h4 error", e)
+        return pd.DataFrame()
+
+
 def calc_atr(df, n=14):
     if len(df) < n + 1:
         return 150.0
@@ -92,102 +167,191 @@ def calc_atr(df, n=14):
     v = tr.rolling(n).mean().iloc[-1]
     return float(v) if pd.notna(v) and v > 0 else 150.0
 
-def get_trend(df):
-    if len(df) < 55:
+
+def get_trend(df, min_len=55):
+    """Dheela trend: EMA20/EMA50 ki dishaa + close EMA50 ke kis taraf. Rangebound ho to hi NEUTRAL."""
+    if len(df) < min_len:
         return "NEUTRAL"
     try:
-        e20 = df["Close"].ewm(span=20).mean().iloc[-1]
-        e50 = df["Close"].ewm(span=50).mean().iloc[-1]
-        c = df["Close"].iloc[-1]
-        if c > e20 > e50:
+        e20 = float(df["Close"].ewm(span=20).mean().iloc[-1])
+        e50 = float(df["Close"].ewm(span=50).mean().iloc[-1])
+        c = float(df["Close"].iloc[-1])
+        if e20 > e50 and c > e50:
             return "UP"
-        if c < e20 < e50:
+        if e20 < e50 and c < e50:
             return "DOWN"
         return "NEUTRAL"
-    except:
+    except Exception:
         return "NEUTRAL"
 
-def find_fvgs(df):
-    fvgs = []
-    if len(df) < 10:
-        return fvgs
-    for i in range(2, len(df)):
-        try:
-            if df["Low"].iloc[i] > df["High"].iloc[i-2]:
-                fvgs.append({"top": float(df["Low"].iloc[i]), "bottom": float(df["High"].iloc[i-2]), "dir": "BUY", "idx": i, "mitigated": False})
-            if df["High"].iloc[i] < df["Low"].iloc[i-2]:
-                fvgs.append({"top": float(df["Low"].iloc[i-2]), "bottom": float(df["High"].iloc[i]), "dir": "SELL", "idx": i, "mitigated": False})
-        except:
-            pass
-    return fvgs[-15:]
 
-def find_obs(df):
-    obs = []
-    if len(df) < 10:
-        return obs
-    for i in range(1, len(df)-1):
-        try:
-            rng = df["High"].iloc[i] - df["Low"].iloc[i]
-            if rng <= 0:
-                continue
-            if df["Close"].iloc[i+1] > df["High"].iloc[i] and df["Close"].iloc[i] < df["Open"].iloc[i]:
-                obs.append({"top": float(df["High"].iloc[i]), "bottom": float(df["Low"].iloc[i]), "dir": "BUY"})
-            if df["Close"].iloc[i+1] < df["Low"].iloc[i] and df["Close"].iloc[i] > df["Open"].iloc[i]:
-                obs.append({"top": float(df["High"].iloc[i]), "bottom": float(df["Low"].iloc[i]), "dir": "SELL"})
-        except:
-            pass
-    return obs[-10:]
+def overall_bias(d, h4, h1):
+    votes = [d, h4, h1]
+    up, dn = votes.count("UP"), votes.count("DOWN")
+    if up > dn:
+        return "UP"
+    if dn > up:
+        return "DOWN"
+    return d if d != "NEUTRAL" else "NEUTRAL"
 
-def check_bos(df, direction):
-    if len(df) < 20:
-        return False
-    try:
-        recent_high = df["High"].iloc[-20:-5].max()
-        recent_low = df["Low"].iloc[-20:-5].min()
-        last_close = df["Close"].iloc[-1]
-        if direction == "BUY" and last_close > recent_high:
-            return True
-        if direction == "SELL" and last_close < recent_low:
-            return True
-        return False
-    except:
-        return False
 
-def impulse_present(df3m, direction):
-    if len(df3m) < 15:
-        return False
-    try:
-        atr = calc_atr(df3m, 14)
-        last = df3m.iloc[-5:]
-        for _, r in last.iterrows():
-            body = abs(r["Close"] - r["Open"])
-            rng = r["High"] - r["Low"]
-            if direction == "BUY" and r["Close"] > r["Open"] and body > 1.2 * atr and rng > 1.5 * atr:
-                return True
-            if direction == "SELL" and r["Close"] < r["Open"] and body > 1.2 * atr and rng > 1.5 * atr:
-                return True
-        return False
-    except:
-        return False
-
-def nearest_poi(price, fvgs, obs, direction):
-    best = None
-    best_dist = 1e18
-    for z in fvgs + obs:
-        if z["dir"] != direction:
+# ---------------- zones ----------------
+def find_fvgs(df, lookback=96):
+    """Sirf wo FVG jo abhi poori tarah bhare nahi (unmitigated)."""
+    n = len(df)
+    if n < 10:
+        return []
+    H = df["High"].to_numpy(dtype=float)
+    L = df["Low"].to_numpy(dtype=float)
+    out = []
+    for i in range(max(2, n - lookback), n):
+        if L[i] > H[i - 2]:
+            bottom, top, d = H[i - 2], L[i], "BUY"
+            filled = any(L[j] <= bottom for j in range(i + 1, n))
+        elif H[i] < L[i - 2]:
+            bottom, top, d = H[i], L[i - 2], "SELL"
+            filled = any(H[j] >= top for j in range(i + 1, n))
+        else:
             continue
-        mid = (z["top"] + z["bottom"]) / 2
-        d = abs(mid - price)
-        if d < best_dist:
-            best_dist = d
-            best = z
-    return best, best_dist
+        if not filled:
+            out.append({"top": float(top), "bottom": float(bottom), "dir": d, "idx": i})
+    return out
+
+
+def find_obs(df, lookback=60):
+    n = len(df)
+    obs = []
+    if n < 10:
+        return obs
+    O = df["Open"].to_numpy(dtype=float)
+    C = df["Close"].to_numpy(dtype=float)
+    H = df["High"].to_numpy(dtype=float)
+    L = df["Low"].to_numpy(dtype=float)
+    for i in range(max(1, n - lookback), n - 1):
+        if C[i] < O[i] and C[i + 1] > H[i]:
+            obs.append({"top": float(H[i]), "bottom": float(L[i]), "dir": "BUY"})
+        elif C[i] > O[i] and C[i + 1] < L[i]:
+            obs.append({"top": float(H[i]), "bottom": float(L[i]), "dir": "SELL"})
+    return obs
+
+
+def has_bos(df15, d):
+    if len(df15) < 60:
+        return False
+    hi = float(df15["High"].iloc[-48:-16].max())
+    lo = float(df15["Low"].iloc[-48:-16].min())
+    closes = df15["Close"].iloc[-16:]
+    return bool((closes > hi).any()) if d == "BUY" else bool((closes < lo).any())
+
+
+def has_impulse(df5, d, atr5):
+    if len(df5) < 30:
+        return False
+    for _, r in df5.iloc[-24:].iterrows():
+        body = float(r["Close"] - r["Open"])
+        if d == "BUY" and body > 1.0 * atr5:
+            return True
+        if d == "SELL" and -body > 1.0 * atr5:
+            return True
+    return False
+
+
+def tf_pts(tr, d, full):
+    want = "UP" if d == "BUY" else "DOWN"
+    if tr == want:
+        return full
+    if tr == "NEUTRAL":
+        return full / 2.0
+    return 0.0
+
+
+def evaluate(z, c):
+    """Ek zone ka score, SL/TP aur kya baaki hai."""
+    d = z["dir"]
+    price, a15 = c["price"], c["atr15"]
+    size = z["top"] - z["bottom"]
+    if size < 0.1 * a15:
+        return None
+    if d == "BUY":
+        dist = max(0.0, price - z["top"])
+        entry = min(z["top"], price)
+    else:
+        dist = max(0.0, z["bottom"] - price)
+        entry = max(z["bottom"], price)
+    r = {"zone": z, "dir": d, "dist": dist, "dist_atr": dist / a15, "entry": entry, "block": None, "missing": []}
+
+    opp_tr = "DOWN" if d == "BUY" else "UP"
+    if c["h4"] == opp_tr and c["h1"] == opp_tr:
+        r["block"] = "COUNTER_TREND"
+    if size > 2.5 * a15:
+        r["block"] = r["block"] or "ZONE_TOO_BIG"
+
+    # SL / TP
+    if d == "BUY":
+        swing = float(c["df15"]["Low"].iloc[-8:].min())
+        sl = min(z["bottom"], swing) - 0.25 * a15
+        sl_pts = max(entry - sl, MIN_SL_PTS)
+        sl = entry - sl_pts
+        tp = entry + sl_pts * TARGET_RR
+        cuts = [o["bottom"] for o in c["opp_zones"] if o["dir"] == "SELL" and entry < o["bottom"] < tp]
+        if cuts:
+            tp = min(cuts)
+    else:
+        swing = float(c["df15"]["High"].iloc[-8:].max())
+        sl = max(z["top"], swing) + 0.25 * a15
+        sl_pts = max(sl - entry, MIN_SL_PTS)
+        sl = entry + sl_pts
+        tp = entry - sl_pts * TARGET_RR
+        cuts = [o["top"] for o in c["opp_zones"] if o["dir"] == "BUY" and tp < o["top"] < entry]
+        if cuts:
+            tp = max(cuts)
+    reward = abs(tp - entry) * LOT - COMMISSION
+    risk = sl_pts * LOT + COMMISSION
+    net_rr = reward / risk if risk > 0 else 0
+    if sl_pts > MAX_SL_PTS:
+        r["block"] = r["block"] or "SL_WIDE"
+    if net_rr < MIN_NET_RR - 1e-9:
+        r["block"] = r["block"] or "LOW_RR"
+
+    # Score (max 100)
+    score = tf_pts(c["d"], d, 20) + tf_pts(c["h4"], d, 20) + tf_pts(c["h1"], d, 15)
+    if has_bos(c["df15"], d):
+        score += 15
+    else:
+        r["missing"].append("M15 BOS nahi mila")
+    if has_impulse(c["df5"], d, c["atr5"]):
+        score += 10
+    else:
+        r["missing"].append("5m impulse candle nahi aayi")
+    if any(o["dir"] == d and not (o["top"] < z["bottom"] or o["bottom"] > z["top"]) for o in c["obs"]):
+        score += 10
+    else:
+        r["missing"].append("zone ke saath OB nahi")
+    if 0.25 * a15 <= size <= 1.5 * a15:
+        score += 10
+    else:
+        r["missing"].append("zone ka size theek nahi")
+    if dist > 0:
+        r["missing"].append(f"price ko zone tak pullback chahiye ({dist:.0f} pts)")
+    want = "UP" if d == "BUY" else "DOWN"
+    if c["h4"] != want:
+        r["missing"].append(f"H4 {c['h4']}")
+    if c["d"] != want:
+        r["missing"].append(f"Daily {c['d']}")
+
+    r.update({"score": round(score), "sl": sl, "tp": tp, "sl_pts": sl_pts, "net_rr": net_rr})
+    return r
+
+
+def zone_key(z):
+    return f"{z['dir']}_{int(z['top'])}"
+
 
 def make_chart(df, entry, sl, tp, direction, zone=None):
     try:
         plt.figure(figsize=(10, 5))
-        d = df.tail(80)
-        plt.plot(d.index, d["Close"], label="Close", linewidth=1.2)
+        dd = df.tail(80)
+        plt.plot(dd.index, dd["Close"], label="Close", linewidth=1.2)
         plt.axhline(entry, color="blue", linestyle="--", label="Entry")
         plt.axhline(sl, color="red", linestyle="--", label="SL")
         plt.axhline(tp, color="green", linestyle="--", label="TP")
@@ -203,282 +367,269 @@ def make_chart(df, entry, sl, tp, direction, zone=None):
         print("chart error", e)
         return None
 
+
+def closed_trades(log):
+    return [e for e in log if e.get("status") in ("WIN", "LOSS")]
+
+
+def maybe_report(state, log):
+    cl = closed_trades(log)
+    if state.get("report_from") is None:
+        state["report_from"] = len(cl)
+    n = len(cl) - state["report_from"]
+    if n >= REPORT_EVERY * (state["reports_sent"] + 1):
+        batch = cl[state["report_from"] + REPORT_EVERY * state["reports_sent"]:
+                   state["report_from"] + REPORT_EVERY * (state["reports_sent"] + 1)]
+        wins = sum(1 for e in batch if e["status"] == "WIN")
+        pnl = sum(e.get("pnl", 0) for e in batch)
+        wr = wins / len(batch) * 100
+        send_msg(f"📈 {REPORT_EVERY} TRADE REPORT [{VERSION}]\nJeet: {wins} | Haar: {len(batch)-wins}\n"
+                 f"Win rate: {wr:.0f}% (barabari ka bindu lagbhag 40%)\nPnL: ${pnl:.2f}\n"
+                 f"Balance: ${state['balance']}")
+        state["reports_sent"] += 1
+
+
+# ---------------- trade management ----------------
+def close_trade(state, log, ot, result, pnl, price, now):
+    state["balance"] = round(state["balance"] + pnl, 2)
+    if result == "LOSS":
+        state["losses_today"] += 1
+    sl_pts = abs(ot["entry"] - ot["sl"]) or 1
+    log.append({"id": ot["id"], "status": result, "direction": ot["direction"], "entry": ot["entry"],
+                "sl": ot["sl"], "tp": ot["tp"], "score": ot.get("score"), "grade": ot.get("grade"),
+                "pnl": round(pnl, 2), "mfe_R": round(ot.get("mfe", 0) / sl_pts, 2),
+                "mae_R": round(ot.get("mae", 0) / sl_pts, 2), "open_time": ot.get("fill_time") or ot.get("entry_time"),
+                "close_time": now.isoformat(), "close_price": round(price, 2)})
+    icon = {"WIN": "✅ TP HIT", "LOSS": "❌ SL HIT"}.get(result, "⏱ TIME EXIT")
+    send_msg(f"🔔 {icon} [{VERSION}]\nID: {ot['id']} | {ot['direction']}\nPnL: ${round(pnl, 2)}\nBalance: ${state['balance']}")
+    if result == "WIN":
+        send_msg("➡️ Aage kya? Manual trade me ho to profit book karo ya SL entry ke upar le jao. "
+                 "Naya tip tabhi aayega jab naya setup bane.")
+    state["open_trade"] = None
+    maybe_report(state, log)
+
+
+def manage(state, log, df5, price, now):
+    p = state.get("pending")
+    if p:
+        d, entry, sl, tp = p["direction"], p["entry"], p["sl"], p["tp"]
+        placed = datetime.fromisoformat(p["placed_time"])
+        fill_ts = None
+        cancel = None
+        for ts, r in candles_since(df5, placed).iterrows():
+            hi, lo = float(r["High"]), float(r["Low"])
+            if d == "BUY":
+                if hi >= tp and lo > entry:
+                    cancel = "TP pehle chhoo gaya, entry nahi mili"
+                    break
+                if lo <= entry:
+                    fill_ts = utc(ts)
+                    break
+            else:
+                if lo <= tp and hi < entry:
+                    cancel = "TP pehle chhoo gaya, entry nahi mili"
+                    break
+                if hi >= entry:
+                    fill_ts = utc(ts)
+                    break
+        if fill_ts is None and cancel is None and (now - placed).total_seconds() / 3600 > PENDING_EXPIRE_H:
+            cancel = f"{PENDING_EXPIRE_H} ghante me entry nahi mili"
+        if cancel:
+            send_msg(f"❎ TIP CANCEL [{VERSION}]\nID: {p['id']} | {d}\nWajah: {cancel}")
+            state["pending"] = None
+            state["tips_today"] = max(0, state["tips_today"] - 1)
+            return
+        if fill_ts is None:
+            print(f"Pending {p['id']} {d} entry {entry}, price {price}")
+            return
+        state["open_trade"] = {"id": p["id"], "direction": d, "entry": entry, "sl": sl, "tp": tp,
+                               "entry_time": p["placed_time"], "fill_time": fill_ts.isoformat(),
+                               "score": p["score"], "grade": p["grade"], "mfe": 0.0, "mae": 0.0, "flags": []}
+        state["pending"] = None
+        state["trades_today"] += 1
+        send_msg(f"✅ ENTRY LAG GAYI [{VERSION}]\nID: {p['id']} | {d}\nEntry: {entry:.0f} | SL: {sl:.0f} | TP: {tp:.0f}")
+
+    ot = state.get("open_trade")
+    if not ot:
+        return
+    d, entry, sl, tp = ot["direction"], ot["entry"], ot["sl"], ot["tp"]
+    ft_raw = ot.get("fill_time") or ot["entry_time"]
+    fill_t = datetime.fromisoformat(ft_raw)
+    fill_idx = utc(fill_t)
+    sl_pts = abs(entry - sl) or 1
+    ot.setdefault("mfe", 0.0)
+    ot.setdefault("mae", 0.0)
+    ot.setdefault("flags", [])
+    for ts, r in candles_since(df5, fill_t).iterrows():
+        hi, lo = float(r["High"]), float(r["Low"])
+        if d == "BUY":
+            fav, adv, sl_hit, tp_hit = hi - entry, entry - lo, lo <= sl, hi >= tp
+        else:
+            fav, adv, sl_hit, tp_hit = entry - lo, hi - entry, hi >= sl, lo <= tp
+        ot["mfe"] = max(ot["mfe"], fav)
+        ot["mae"] = max(ot["mae"], adv)
+        if utc(ts) == fill_idx:
+            tp_hit = False  # entry wali candle me pehle kya hua pata nahi, TP nahi gino
+        if sl_hit:  # SL aur TP dono ek candle me ho to bhi LOSS (surakshit tareeka)
+            pnl = -(sl_pts * LOT + COMMISSION)
+            close_trade(state, log, ot, "LOSS", pnl, price, now)
+            return
+        if tp_hit:
+            pnl = abs(tp - entry) * LOT - COMMISSION
+            close_trade(state, log, ot, "WIN", pnl, price, now)
+            return
+    age_h = (now - fill_t).total_seconds() / 3600
+    if age_h > TIME_EXIT_H:
+        pnl = ((price - entry) if d == "BUY" else (entry - price)) * LOT - COMMISSION
+        close_trade(state, log, ot, "TIME_EXIT", pnl, price, now)
+        return
+    r_now = ot["mfe"] / sl_pts
+    if r_now >= 1.0 and "R1" not in ot["flags"]:
+        ot["flags"].append("R1")
+        sign = 40 if d == "BUY" else -40
+        send_msg(f"🔔 +1R HO GAYA [{VERSION}]\nID: {ot['id']} | {d}\nManual trade ho to SL ko {entry + sign:.0f} par le jao "
+                 f"(entry + 40 pts). Paper trade me SL nahi badalta.")
+    if r_now >= 1.5 and "R15" not in ot["flags"]:
+        ot["flags"].append("R15")
+        lvl = entry + 0.5 * sl_pts if d == "BUY" else entry - 0.5 * sl_pts
+        send_msg(f"🔔 +1.5R HO GAYA [{VERSION}]\nID: {ot['id']} | {d}\nManual trade ho to SL ko {lvl:.0f} par le jao (+0.5R).")
+    print(f"Open trade {ot['id']} {d} entry {entry} price {price} mfe {r_now:.2f}R")
+
+
+# ---------------- messages ----------------
+def poi_text(price, fvgs):
+    below = [z for z in fvgs if z["dir"] == "BUY" and z["top"] <= price]
+    above = [z for z in fvgs if z["dir"] == "SELL" and z["bottom"] >= price]
+    b = max(below, key=lambda z: z["top"]) if below else None
+    a = min(above, key=lambda z: z["bottom"]) if above else None
+    bt = f"{b['bottom']:.0f}-{b['top']:.0f}" if b else "nahi mila"
+    at = f"{a['bottom']:.0f}-{a['top']:.0f}" if a else "nahi mila"
+    return bt, at
+
+
+def send_bias(state, price, d_tr, h4_tr, h1_tr, dfd, df1h, atr1h, today):
+    dfw = fetch("1wk", "2y")
+    dfm = fetch("1mo", "5y")
+    w_tr = get_trend(dfw, 30)
+    m_tr = get_trend(dfm, 25)
+    bias = overall_bias(d_tr, h4_tr, h1_tr)
+    state["bias"] = bias
+    try:
+        ph, pl = float(dfd["High"].iloc[-2]), float(dfd["Low"].iloc[-2])
+    except Exception:
+        ph, pl = price, price
+    fv = [z for z in find_fvgs(df1h, 200) if (z["top"] - z["bottom"]) <= 3 * atr1h]
+    bt, at = poi_text(price, fv)
+    plan = {"UP": "BUY wale pullback zones dekho", "DOWN": "SELL wale pullback zones dekho",
+            "NEUTRAL": "Range jaisa hai, dono taraf ke zone dekho (tip B grade ho sakte hain)"}[bias]
+    send_msg(f"🌅 AAJ KA BIAS — {bias} [{VERSION}]\n"
+             f"Monthly: {m_tr} | Weekly: {w_tr} | Daily: {d_tr}\n"
+             f"H4: {h4_tr} | H1: {h1_tr}\n"
+             f"Price: {price:.0f} | Kal ka High: {ph:.0f} | Low: {pl:.0f}\n"
+             f"⬇️ Neeche BUY zone: {bt}\n⬆️ Upar SELL zone: {at}\n"
+             f"Plan: {plan}\nAaj kam se kam 1-2 alert (👀 ya 🚨) aayenge.")
+    state["last_bias_date"] = today
+    state["alerts_today"] += 1
+
+
+def tip_message(sig_id, r, grade, state):
+    d = r["dir"]
+    return (f"🚨 TIP [{grade}] [{VERSION}]\nID: {sig_id} | {d}\n"
+            f"Limit order: {r['entry']:.0f}\nSL: {r['sl']:.0f} ({r['sl_pts']:.0f} pts)\nTP: {r['tp']:.0f}\n"
+            f"Net RR: {r['net_rr']:.2f} | Score: {r['score']}/100\n"
+            f"Order {PENDING_EXPIRE_H} ghante tak valid. Entry lagte hi ✅ message aayega.\n"
+            f"Balance: ${state['balance']} | Aaj ke tip: {state['tips_today']}/{MAX_TIPS_PER_DAY}")
+
+
+# ---------------- main ----------------
 def main():
     state = load_state()
     log = load_log()
     now = ist_now()
     today = now.strftime("%Y-%m-%d")
-    if state.get("last_trade_date") != today:
-        state["trades_today"] = 0
-        state["losses_today"] = 0
-        state["last_trade_date"] = today
+    if state.get("last_day") != today:
+        state.update({"trades_today": 0, "losses_today": 0, "tips_today": 0, "watch_today": 0,
+                      "alerts_today": 0, "zones_today": [], "last_day": today})
+    if state.get("report_from") is None:
+        state["report_from"] = len(closed_trades(log))
     print(f"[{VERSION}] Run at {now} Balance {state['balance']}")
-    df_mo = fetch("1mo", "1y")
-    df_w = fetch("1wk", "6mo")
-    df_d = fetch("1d", "3mo")
-    df_h4 = fetch("4h", "1mo")
-    df_h1 = fetch("1h", "1mo")
-    df_m15 = fetch("15m", "15d")
-    df_3m = fetch("3m", "2d")
-    if len(df_m15) < 30 or len(df_d) < 10:
-        print("Data not enough, exit")
-        save_state(state)
-        return
-    price = float(df_m15["Close"].iloc[-1])
-    atr15 = calc_atr(df_m15, 14)
-    ot = state.get("open_trade")
-    if ot:
-        entry = ot["entry"]
-        sl = ot["sl"]
-        tp = ot["tp"]
-        d = ot["direction"]
-        entry_time = datetime.fromisoformat(ot["entry_time"])
-        age_h = (now - entry_time).total_seconds() / 3600
-        result = None
-        for _, r in df_m15.tail(10).iterrows():
-            hi, lo = float(r["High"]), float(r["Low"])
-            if d == "BUY":
-                sl_hit = lo <= sl
-                tp_hit = hi >= tp
-            else:
-                sl_hit = hi >= sl
-                tp_hit = lo <= tp
-            if sl_hit and tp_hit:
-                result = "AMBIGUOUS"
-                break
-            if sl_hit:
-                result = "LOSS"
-                break
-            if tp_hit:
-                result = "WIN"
-                break
-        if result is None and age_h > TIME_EXIT_HOURS:
-            result = "TIME_EXIT"
-        if result:
-            if result == "WIN":
-                pnl = (tp - entry) * LOT - COMMISSION if d == "BUY" else (entry - tp) * LOT - COMMISSION
-            elif result == "LOSS":
-                pnl = -((entry - sl) * LOT + COMMISSION) if d == "BUY" else -((sl - entry) * LOT + COMMISSION)
-            elif result == "AMBIGUOUS":
-                pnl = -COMMISSION
-            else:
-                pnl = (price - entry) * LOT - COMMISSION if d == "BUY" else (entry - price) * LOT - COMMISSION
-            state["balance"] = round(state["balance"] + pnl, 2)
-            if result in ("LOSS", "AMBIGUOUS"):
-                state["losses_today"] += 1
-            log.append({"id": ot["id"], "status": result, "pnl": round(pnl, 2), "close_time": now.isoformat(), "close_price": price})
-            send_msg(f"📊 Trade Close [{VERSION}]\nID: {ot['id']} | {d}\nResult: {result}\nPnL: ${round(pnl,2)}\nBalance: ${state['balance']}")
-            state["open_trade"] = None
-            save_state(state)
-            save_log(log)
-            return
-        else:
-            print(f"Open trade active {ot['id']} {d} entry {entry} price {price}")
-            save_state(state)
-            return
-    m_tr = get_trend(df_mo)
-    w_tr = get_trend(df_w)
-    d_tr = get_trend(df_d)
-    h4_tr = get_trend(df_h4)
-    h1_tr = get_trend(df_h1)
-    try:
-        prev_high = float(df_d["High"].iloc[-2])
-        prev_low = float(df_d["Low"].iloc[-2])
-    except:
-        prev_high, prev_low = price, price
-    bias = d_tr
-    if state.get("bias") == "UP" and price < prev_low:
-        bias = "NEUTRAL"
-        state["bias_invalidated"] = True
-    elif state.get("bias") == "DOWN" and price > prev_high:
-        bias = "NEUTRAL"
-        state["bias_invalidated"] = True
-    else:
-        bias = d_tr
-    state["bias"] = bias
-    if state.get("last_bias_date") != today and now.hour >= 8:
-        fvgs_h4 = find_fvgs(df_h4)
-        obs_h4 = find_obs(df_h4)
-        below, _ = nearest_poi(price, fvgs_h4, obs_h4, "BUY")
-        above, _ = nearest_poi(price, fvgs_h4, obs_h4, "SELL")
-        below_txt = f"{below['bottom']:.0f}-{below['top']:.0f}" if below else "N/A"
-        above_txt = f"{above['bottom']:.0f}-{above['top']:.0f}" if above else "N/A"
-        inv = f"Daily close below {prev_low:.0f}" if bias == "UP" else (f"Daily close above {prev_high:.0f}" if bias == "DOWN" else "NEUTRAL - No trade")
-        msg = (f"🌅 AAJ KA BIAS — {bias}\n"
-               f"📅 Monthly: {m_tr} | Weekly: {w_tr} | Daily: {d_tr}\n"
-               f"📊 Prev High: {prev_high:.0f} | Prev Low: {prev_low:.0f}\n"
-               f"⬇️ Neeche POI: {below_txt}\n"
-               f"⬆️ Upar POI: {above_txt}\n"
-               f"❌ Invalidation: {inv}\n"
-               f"📌 Action: Sirf A+ (85+) setup mile to hi 1 trade, warna NO TRADE\n"
-               f"[{VERSION}]")
-        send_msg(msg)
-        state["last_bias_date"] = today
-    if now.hour >= 22 and state["trades_today"] == 0 and state.get("no_trade_msg_date") != today:
-        send_msg(f"📭 Aaj koi A+ setup nahi bana — NO TRADE DAY\nBias: {bias} | Price: {price:.0f}\nKal phir check hoga. [{VERSION}]")
-        state["no_trade_msg_date"] = today
-    if state["trades_today"] >= MAX_TRADES_PER_DAY:
-        if state.get("limit_msg_date") != today:
-            send_msg(f"✅ Aaj ka 1 A+ trade ho gaya hai. Ab aur trade nahi. Kal phir check hoga. [{VERSION}]")
-            state["limit_msg_date"] = today
+
+    df5 = fetch("5m", "5d")
+    df15 = fetch("15m", "15d")
+    df1h = fetch("1h", "3mo")
+    dfd = fetch("1d", "6mo")
+    if len(df5) < 50 or len(df15) < 60 or len(df1h) < 60 or len(dfd) < 30:
+        print("Data kam hai, exit")
         save_state(state)
         save_log(log)
         return
-    if state["losses_today"] >= MAX_LOSSES_PER_DAY:
+    df4h = to_h4(df1h)
+    price = float(df5["Close"].iloc[-1])
+    atr15, atr5, atr1h = calc_atr(df15), calc_atr(df5), calc_atr(df1h)
+    d_tr, h4_tr, h1_tr = get_trend(dfd), get_trend(df4h), get_trend(df1h)
+
+    # 1) Roz ka bias (guaranteed alert)
+    if state.get("last_bias_date") != today and (now.hour, now.minute) >= BIAS_TIME:
+        send_bias(state, price, d_tr, h4_tr, h1_tr, dfd, df1h, atr1h, today)
+
+    fvgs = find_fvgs(df15, 96)
+    obs = find_obs(df15, 60)
+
+    # 2) Raat ki summary agar koi tip nahi bana
+    if now.hour >= 22 and state["tips_today"] == 0 and not state.get("open_trade") \
+            and not state.get("pending") and state.get("no_tip_msg_date") != today:
+        bt, at = poi_text(price, fvgs)
+        send_msg(f"📭 Aaj koi tip nahi bana [{VERSION}]\nPrice: {price:.0f}\nDaily: {d_tr} | H4: {h4_tr} | H1: {h1_tr}\n"
+                 f"⬇️ Neeche BUY zone: {bt}\n⬆️ Upar SELL zone: {at}\nKal phir check hoga.")
+        state["no_tip_msg_date"] = today
+
+    # 3) Pending / open trade sambhalo
+    if state.get("pending") or state.get("open_trade"):
+        manage(state, log, df5, price, now)
         save_state(state)
+        save_log(log)
         return
-    if not (ACTIVE_SESSION_IST[0] <= now.hour < ACTIVE_SESSION_IST[1]):
-        print("Outside session")
+
+    # 4) Limits aur session
+    if state["tips_today"] >= MAX_TIPS_PER_DAY or state["losses_today"] >= MAX_LOSSES_PER_DAY:
         save_state(state)
+        save_log(log)
         return
-    fvgs = find_fvgs(df_m15)
-    obs = find_obs(df_m15)
-    last_candle = df_m15.iloc[-2]
-    o, c = float(last_candle["Open"]), float(last_candle["Close"])
-    lo_c, hi_c = float(last_candle["Low"]), float(last_candle["High"])
-    candidates = []
+    if not (SESSION_IST[0] <= now.hour < SESSION_IST[1]):
+        print("Session ke bahar")
+        save_state(state)
+        save_log(log)
+        return
+
+    # 5) Zones evaluate karo
+    ctx = {"price": price, "atr15": atr15, "atr5": atr5, "d": d_tr, "h4": h4_tr, "h1": h1_tr,
+           "df15": df15, "df5": df5, "obs": obs, "opp_zones": fvgs + obs}
+    results = []
     for z in fvgs:
-        if z["mitigated"]:
+        if zone_key(z) in state["zones_today"]:
             continue
-        mid = (z["top"] + z["bottom"]) / 2
-        if abs(mid - price) > 3 * atr15:
-            continue
-        candidates.append(z)
-    if not candidates:
-        print("No fresh FVG near price")
-        save_state(state)
-        save_log(log)
-        return
-    for z in candidates:
-        direction = z["dir"]
-        entry = (z["top"] + z["bottom"]) / 2
-        block = None
-        score = 0
-        if bias == "NEUTRAL":
-            block = "DAILY_NEUTRAL"
-        elif (bias == "UP" and direction != "BUY") or (bias == "DOWN" and direction != "SELL"):
-            block = "COUNTER_DAILY"
-        else:
-            score += 20
-        if not block:
-            if (h4_tr == "UP" and direction != "BUY") or (h4_tr == "DOWN" and direction != "SELL"):
-                block = "COUNTER_H4"
-            elif h4_tr == "NEUTRAL":
-                score += 5
-            else:
-                score += 20
-        if not block:
-            if (h1_tr == "UP" and direction != "BUY") or (h1_tr == "DOWN" and direction != "SELL"):
-                block = "COUNTER_H1"
-            elif h1_tr == "NEUTRAL":
-                score += 5
-            else:
-                score += 10
-        if not block:
-            if impulse_present(df_3m, direction):
-                score += 15
-            else:
-                block = "NO_IMPULSE"
-        if not block:
-            size = z["top"] - z["bottom"]
-            if size > 0.3 * atr15:
-                score += 15
-            else:
-                score += 5
-        if not block:
-            has_ob = any(ob["dir"] == direction and not (ob["top"] < z["bottom"] or ob["bottom"] > z["top"]) for ob in obs)
-            has_bos = check_bos(df_m15, direction)
-            if has_ob:
-                score += 10
-            if has_bos:
-                score += 10
-            if not has_ob and not has_bos:
-                block = "NO_OB_BOS"
-        if not block:
-            inside = (lo_c <= z["top"] and hi_c >= z["bottom"])
-            if direction == "BUY":
-                if not (inside and c > o):
-                    block = "NO_CONFIRMATION"
-            else:
-                if not (inside and c < o):
-                    block = "NO_CONFIRMATION"
-        if direction == "BUY":
-            swing = float(df_m15["Low"].iloc[-10:].min())
-            struct_sl = swing - 0.2 * atr15
-            sl_pts = max(MIN_SL_PTS, 1.5 * atr15, abs(entry - struct_sl))
-            sl = entry - sl_pts
-            tp = entry + sl_pts * TARGET_RR
-        else:
-            swing = float(df_m15["High"].iloc[-10:].max())
-            struct_sl = swing + 0.2 * atr15
-            sl_pts = max(MIN_SL_PTS, 1.5 * atr15, abs(struct_sl - entry))
-            sl = entry + sl_pts
-            tp = entry - sl_pts * TARGET_RR
-        if not block:
-            if sl_pts / atr15 < 1.2:
-                block = "SL_TOO_TIGHT"
-        if not block:
-            gross_p = sl_pts * TARGET_RR * LOT
-            gross_l = sl_pts * LOT
-            net_rr = (gross_p - COMMISSION) / (gross_l + COMMISSION) if (gross_l + COMMISSION) > 0 else 0
-            if net_rr < MIN_NET_RR:
-                block = "LOW_RR"
-        if not block:
-            if direction == "BUY":
-                magnet = float(df_m15["High"].iloc[-20:].max())
-                if abs(magnet - sl) < 1.0 * sl_pts:
-                    block = "MAGNET_NEAR"
-            else:
-                magnet = float(df_m15["Low"].iloc[-20:].min())
-                if abs(magnet - sl) < 1.0 * sl_pts:
-                    block = "MAGNET_NEAR"
-        if not block:
-            opp_dir = "SELL" if direction == "BUY" else "BUY"
-            opp, opp_dist = nearest_poi(entry, fvgs, obs, opp_dir)
-            if opp and opp_dist < 1.0 * sl_pts:
-                block = "OPP_POI_NEAR"
-        if not block and score < MIN_QUALITY_SCORE:
-            block = f"LOW_SCORE_{score}"
+        r = evaluate(z, ctx)
+        if r:
+            results.append(r)
+
+    # 5a) TIP
+    tips = [r for r in results if not r["block"] and r["score"] >= SCORE_B and r["dist_atr"] <= TIP_DIST_ATR]
+    if tips:
+        best = max(tips, key=lambda r: (r["score"], -r["dist"]))
+        grade = "A+" if best["score"] >= SCORE_A else "B"
         state["sig_counter"] += 1
         sig_id = f"SIG-{state['sig_counter']}"
-        if block:
-            print(f"{sig_id} BLOCKED {direction} score {score} reason {block}")
-            log.append({"id": sig_id, "status": "BLOCKED", "direction": direction, "entry": round(entry, 2), "score": score, "reason": block, "time": now.isoformat()})
-            try:
-                if score >= 60 and block not in ("COUNTER_DAILY", "COUNTER_H4", "COUNTER_H1", "DAILY_NEUTRAL", "MAGNET_NEAR", "OPP_POI_NEAR"):
-                    zone_key = f"{direction}_{int(z['top'])}"
-                    last_t = state.get("last_forming_alert")
-                    last_z = state.get("last_forming_zone")
-                    recent = False
-                    if last_t and last_z == zone_key:
-                        try:
-                            if (now - datetime.fromisoformat(last_t)).total_seconds() < 7200:
-                                recent = True
-                        except:
-                            pass
-                    if not recent:
-                        if block == "NO_CONFIRMATION":
-                            missing = "Confirmation candle ka wait hai"
-                        elif str(block).startswith("LOW_SCORE"):
-                            missing = f"Score {score}/85 hai, A+ ke liye aur points chahiye"
-                        else:
-                            missing = f"Abhi {block} hai, A+ nahi bana"
-                        dist = abs(entry - price)
-                        send_msg(f"👀 SETUP BAN RAHA HAI — Dhyan Do!\nDirection: {direction}\nZone: {z['bottom']:.0f}-{z['top']:.0f}\nPrice: {price:.0f} ({dist:.0f} pts door)\nScore: {score}/85\nKya baki hai: {missing}\nA+ bane to turant 🔥 SIGNAL aayega\n[{VERSION}]")
-                        state["last_forming_alert"] = now.isoformat()
-                        state["last_forming_zone"] = zone_key
-            except Exception as e:
-                print("forming alert error", e)
-            continue
-        grade = "A+"
-        state["open_trade"] = {"id": sig_id, "direction": direction, "entry": round(entry, 2), "sl": round(sl, 2), "tp": round(tp, 2), "entry_time": now.isoformat(), "score": score, "grade": grade}
-        state["trades_today"] += 1
-        log.append({"id": sig_id, "status": "EXECUTED", "direction": direction, "entry": round(entry, 2), "sl": round(sl, 2), "tp": round(tp, 2), "score": score, "grade": grade, "time": now.isoformat()})
-        chart = make_chart(df_m15, entry, sl, tp, direction, z)
-        caption = (f"🔥 A+ SIGNAL [{VERSION}]\nID: {sig_id} | {direction}\n"
-                   f"Entry: {entry:.0f} | SL: {sl:.0f} | TP: {tp:.0f}\n"
-                   f"Score: {score}/100 Grade: {grade}\n"
-                   f"Balance: ${state['balance']} | Aaj ka trade: {state['trades_today']}/1")
+        state["tips_today"] += 1
+        state["alerts_today"] += 1
+        state["zones_today"].append(zone_key(best["zone"]))
+        state["pending"] = {"id": sig_id, "direction": best["dir"], "entry": round(best["entry"], 2),
+                            "sl": round(best["sl"], 2), "tp": round(best["tp"], 2), "placed_time": now.isoformat(),
+                            "score": best["score"], "grade": grade}
+        log.append({"id": sig_id, "status": "TIP", "direction": best["dir"], "entry": round(best["entry"], 2),
+                    "sl": round(best["sl"], 2), "tp": round(best["tp"], 2), "score": best["score"],
+                    "grade": grade, "time": now.isoformat()})
+        caption = tip_message(sig_id, best, grade, state)
+        chart = make_chart(df15, best["entry"], best["sl"], best["tp"], best["dir"], best["zone"])
         if chart:
             send_photo(chart, caption)
         else:
@@ -486,13 +637,58 @@ def main():
         save_state(state)
         save_log(log)
         return
+
+    # 5b) 👀 WATCH alert
+    late = now.hour >= LATE_HOUR and state["alerts_today"] == 0
+    wscore = WATCH_SCORE_LATE if late else WATCH_SCORE
+    wdist = WATCH_DIST_LATE if late else WATCH_DIST_ATR
+    watch = [r for r in results if not r["block"] and r["score"] >= wscore and r["dist_atr"] <= wdist]
+    if watch and state["watch_today"] < MAX_WATCH_PER_DAY:
+        best = max(watch, key=lambda r: (r["score"], -r["dist"]))
+        key = zone_key(best["zone"])
+        recent = False
+        if state.get("last_watch_key") == key and state.get("last_watch_time"):
+            try:
+                recent = (now - datetime.fromisoformat(state["last_watch_time"])).total_seconds() < 3 * 3600
+            except Exception:
+                pass
+        if not recent:
+            z = best["zone"]
+            miss = "; ".join(best["missing"][:3]) or "bas confirmation ka wait"
+            if best["score"] >= SCORE_B:
+                need = "score tip layak hai, bas price ko zone ke paas aana baaki"
+            else:
+                need = f"tip ke liye {SCORE_B}+ chahiye"
+            send_msg(f"👀 SETUP BAN RAHA HAI [{VERSION}]\nDirection: {best['dir']}\n"
+                     f"Zone: {z['bottom']:.0f}-{z['top']:.0f}\nPrice: {price:.0f} ({best['dist']:.0f} pts door)\n"
+                     f"Score: {best['score']}/100 ({need})\n"
+                     f"Daily: {d_tr} | H4: {h4_tr} | H1: {h1_tr}\nKya baaki hai: {miss}")
+            state["watch_today"] += 1
+            state["alerts_today"] += 1
+            state["last_watch_key"] = key
+            state["last_watch_time"] = now.isoformat()
+
     save_state(state)
     save_log(log)
+
+
+def notify_error(e):
+    try:
+        state = load_state()
+        now = ist_now()
+        last = state.get("last_error_time")
+        if last and (now - datetime.fromisoformat(last)).total_seconds() < 3600:
+            return
+        send_msg(f"❌ Bot Error [{VERSION}]: {e}")
+        state["last_error_time"] = now.isoformat()
+        save_state(state)
+    except Exception:
+        pass
+
 
 if __name__ == "__main__":
     try:
         main()
     except Exception as e:
-        import traceback
         traceback.print_exc()
-        send_msg(f"❌ Bot Error [{VERSION}]: {e}")
+        notify_error(e)
