@@ -39977,5 +39977,104 @@
     "score": 0,
     "reason": "COUNTER_DAILY",
     "time": "2026-12-18T11:31:46.889979+05:30"
+  },
+  {
+    "id": "SIG-4258",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45275.28,
+    "score": 45,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-18T11:34:58.642543+05:30"
+  },
+  {
+    "id": "SIG-4259",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45001.64,
+    "score": 45,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-18T11:34:58.642543+05:30"
+  },
+  {
+    "id": "SIG-4260",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44961.32,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-18T11:34:58.642543+05:30"
+  },
+  {
+    "id": "SIG-4261",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45228.85,
+    "score": 45,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-18T11:34:58.642543+05:30"
+  },
+  {
+    "id": "SIG-4262",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 45059.59,
+    "score": 45,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-18T11:34:58.642543+05:30"
+  },
+  {
+    "id": "SIG-4263",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 44761.79,
+    "score": 45,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-18T11:34:58.642543+05:30"
+  },
+  {
+    "id": "SIG-4264",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44575.95,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-18T11:34:58.642543+05:30"
+  },
+  {
+    "id": "SIG-4265",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44619.58,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-18T11:34:58.642543+05:30"
+  },
+  {
+    "id": "SIG-4266",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 44643.96,
+    "score": 45,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-18T11:34:58.642543+05:30"
+  },
+  {
+    "id": "SIG-4267",
+    "status": "BLOCKED",
+    "direction": "SELL",
+    "entry": 44614.46,
+    "score": 45,
+    "reason": "NO_IMPULSE",
+    "time": "2026-12-18T11:34:58.642543+05:30"
+  },
+  {
+    "id": "SIG-4268",
+    "status": "BLOCKED",
+    "direction": "BUY",
+    "entry": 44648.21,
+    "score": 0,
+    "reason": "COUNTER_DAILY",
+    "time": "2026-12-18T11:34:58.642543+05:30"
   }
 ]
