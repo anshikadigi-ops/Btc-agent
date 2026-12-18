@@ -134,5 +134,17 @@
   "sig_counter": 5090,
   "last_forming_alert": null,
   "last_forming_zone": null,
-  "no_trade_msg_date": "2026-12-17"
+  "no_trade_msg_date": "2026-12-17",
+  "pending": null,
+  "last_day": "2026-12-18",
+  "tips_today": 0,
+  "watch_today": 1,
+  "alerts_today": 1,
+  "zones_today": [],
+  "last_watch_key": "SELL_45277",
+  "last_watch_time": "2026-12-18T17:36:07.489577+05:30",
+  "no_tip_msg_date": null,
+  "last_error_time": null,
+  "report_from": 0,
+  "reports_sent": 0
 }
