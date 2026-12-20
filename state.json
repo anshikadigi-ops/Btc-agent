@@ -138,13 +138,13 @@
   "pending": null,
   "last_day": "2026-12-20",
   "tips_today": 0,
-  "watch_today": 1,
-  "alerts_today": 3,
+  "watch_today": 2,
+  "alerts_today": 4,
   "zones_today": [
     "SELL_46765"
   ],
-  "last_watch_key": "SELL_46765",
-  "last_watch_time": "2026-12-20T08:51:13.387453+05:30",
+  "last_watch_key": "SELL_46468",
+  "last_watch_time": "2026-12-20T15:31:41.645741+05:30",
   "no_tip_msg_date": null,
   "last_error_time": null,
   "report_from": 0,
