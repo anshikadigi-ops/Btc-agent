@@ -1,23 +1,7 @@
 {
   "version": "v2.3-ICT-Quality",
-  "balance": 9905.05,
-  "open_trade": {
-    "id": "SIG-5097",
-    "direction": "SELL",
-    "entry": 45219.36,
-    "sl": 45419.36,
-    "tp": 44819.36,
-    "entry_time": "2026-12-21T17:06:00.497843+05:30",
-    "fill_time": "2026-12-21T14:00:00+00:00",
-    "score": 90,
-    "grade": "A+",
-    "mfe": 380.8795312500006,
-    "mae": 99.78062499999942,
-    "flags": [
-      "R1",
-      "R15"
-    ]
-  },
+  "balance": 9959.05,
+  "open_trade": null,
   "pending_setup": null,
   "shadow_trades": [],
   "trailing_sims": [],
