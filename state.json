@@ -135,18 +135,9 @@
   "last_forming_alert": null,
   "last_forming_zone": null,
   "no_trade_msg_date": "2026-12-17",
-  "pending": {
-    "id": "SIG-5096",
-    "direction": "SELL",
-    "entry": 45435.75,
-    "sl": 45635.75,
-    "tp": 45035.75,
-    "placed_time": "2026-12-21T16:41:14.795531+05:30",
-    "score": 90,
-    "grade": "A+"
-  },
+  "pending": null,
   "last_day": "2026-12-21",
-  "tips_today": 2,
+  "tips_today": 1,
   "watch_today": 0,
   "alerts_today": 3,
   "zones_today": [
