@@ -135,18 +135,9 @@
   "last_forming_alert": null,
   "last_forming_zone": null,
   "no_trade_msg_date": "2026-12-17",
-  "pending": {
-    "id": "SIG-5101",
-    "direction": "BUY",
-    "entry": 47875.15,
-    "sl": 47675.15,
-    "tp": 48275.15,
-    "placed_time": "2026-12-24T15:16:15.281238+05:30",
-    "score": 70,
-    "grade": "B"
-  },
+  "pending": null,
   "last_day": "2026-12-24",
-  "tips_today": 2,
+  "tips_today": 1,
   "watch_today": 0,
   "alerts_today": 4,
   "zones_today": [
