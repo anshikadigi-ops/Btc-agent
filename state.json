@@ -131,17 +131,27 @@
   "losses_today": 0,
   "last_trade_date": "2026-12-18",
   "limit_msg_date": null,
-  "sig_counter": 5099,
+  "sig_counter": 5100,
   "last_forming_alert": null,
   "last_forming_zone": null,
   "no_trade_msg_date": "2026-12-17",
-  "pending": null,
+  "pending": {
+    "id": "SIG-5100",
+    "direction": "BUY",
+    "entry": 47392.22,
+    "sl": 46960.61,
+    "tp": 48255.43,
+    "placed_time": "2026-12-24T11:06:02.948509+05:30",
+    "score": 60,
+    "grade": "B"
+  },
   "last_day": "2026-12-24",
-  "tips_today": 0,
+  "tips_today": 1,
   "watch_today": 0,
-  "alerts_today": 2,
+  "alerts_today": 3,
   "zones_today": [
-    "BUY_47075"
+    "BUY_47075",
+    "BUY_47392"
   ],
   "last_watch_key": "SELL_47728",
   "last_watch_time": "2026-12-23T08:11:24.237941+05:30",
