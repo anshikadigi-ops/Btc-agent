@@ -1,23 +1,7 @@
 {
   "version": "v2.3-ICT-Quality",
-  "balance": 9959.05,
-  "open_trade": {
-    "id": "SIG-5100",
-    "direction": "BUY",
-    "entry": 47392.22,
-    "sl": 46960.61,
-    "tp": 48255.43,
-    "entry_time": "2026-12-24T11:06:02.948509+05:30",
-    "fill_time": "2026-12-24T05:35:00+00:00",
-    "score": 60,
-    "grade": "B",
-    "mfe": 827.1589062499988,
-    "mae": 85.52859375000116,
-    "flags": [
-      "R1",
-      "R15"
-    ]
-  },
+  "balance": 10082.53,
+  "open_trade": null,
   "pending_setup": null,
   "shadow_trades": [],
   "trailing_sims": [],
