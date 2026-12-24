@@ -1,7 +1,20 @@
 {
   "version": "v2.3-ICT-Quality",
   "balance": 10082.53,
-  "open_trade": null,
+  "open_trade": {
+    "id": "SIG-5102",
+    "direction": "BUY",
+    "entry": 48117.76,
+    "sl": 47837.7,
+    "tp": 48677.88,
+    "entry_time": "2026-12-24T15:31:46.872027+05:30",
+    "fill_time": "2026-12-24T10:15:00+00:00",
+    "score": 60,
+    "grade": "B",
+    "mfe": 122.02124999999796,
+    "mae": 51.56078125000204,
+    "flags": []
+  },
   "pending_setup": null,
   "shadow_trades": [],
   "trailing_sims": [],
@@ -93,7 +106,7 @@
       }
     ]
   },
-  "trades_today": 1,
+  "trades_today": 2,
   "processed_bos": [
     "2026-12-13 16:30:00+00:00",
     "2026-12-13 17:00:00+00:00",
@@ -135,16 +148,7 @@
   "last_forming_alert": null,
   "last_forming_zone": null,
   "no_trade_msg_date": "2026-12-17",
-  "pending": {
-    "id": "SIG-5102",
-    "direction": "BUY",
-    "entry": 48117.76,
-    "sl": 47837.7,
-    "tp": 48677.88,
-    "placed_time": "2026-12-24T15:31:46.872027+05:30",
-    "score": 60,
-    "grade": "B"
-  },
+  "pending": null,
   "last_day": "2026-12-24",
   "tips_today": 2,
   "watch_today": 0,
