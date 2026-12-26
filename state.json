@@ -93,7 +93,7 @@
       }
     ]
   },
-  "trades_today": 1,
+  "trades_today": 0,
   "processed_bos": [
     "2026-12-13 16:30:00+00:00",
     "2026-12-13 17:00:00+00:00",
@@ -128,7 +128,7 @@
   "last_bias_date": "2026-12-26",
   "bias": "UP",
   "bias_invalidated": true,
-  "losses_today": 1,
+  "losses_today": 0,
   "last_trade_date": "2026-12-18",
   "limit_msg_date": null,
   "sig_counter": 5105,
@@ -136,13 +136,11 @@
   "last_forming_zone": null,
   "no_trade_msg_date": "2026-12-17",
   "pending": null,
-  "last_day": "2026-12-26",
-  "tips_today": 1,
+  "last_day": "2026-12-27",
+  "tips_today": 0,
   "watch_today": 0,
-  "alerts_today": 2,
-  "zones_today": [
-    "SELL_49385"
-  ],
+  "alerts_today": 0,
+  "zones_today": [],
   "last_watch_key": "BUY_48752",
   "last_watch_time": "2026-12-25T08:31:54.050282+05:30",
   "no_tip_msg_date": "2026-12-23",
