@@ -135,18 +135,9 @@
   "last_forming_alert": null,
   "last_forming_zone": null,
   "no_trade_msg_date": "2026-12-17",
-  "pending": {
-    "id": "SIG-5108",
-    "direction": "SELL",
-    "entry": 49008.09,
-    "sl": 49436.97,
-    "tp": 48150.34,
-    "placed_time": "2026-12-28T08:05:59.181004+05:30",
-    "score": 62,
-    "grade": "B"
-  },
+  "pending": null,
   "last_day": "2026-12-28",
-  "tips_today": 1,
+  "tips_today": 0,
   "watch_today": 1,
   "alerts_today": 3,
   "zones_today": [
