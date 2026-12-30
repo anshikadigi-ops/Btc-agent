@@ -11,9 +11,11 @@
     "fill_time": "2026-12-30T09:00:00+00:00",
     "score": 62,
     "grade": "B",
-    "mfe": 357.66171875000146,
+    "mfe": 400.66171875000146,
     "mae": 284.70156249999854,
-    "flags": []
+    "flags": [
+      "R1"
+    ]
   },
   "pending_setup": null,
   "shadow_trades": [],
