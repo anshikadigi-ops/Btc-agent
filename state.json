@@ -1,22 +1,7 @@
 {
   "version": "v2.3-ICT-Quality",
-  "balance": 9904.91,
-  "open_trade": {
-    "id": "SIG-5113",
-    "direction": "BUY",
-    "entry": 48777.6,
-    "sl": 48385.82,
-    "tp": 49561.16,
-    "entry_time": "2026-12-30T14:31:47.214227+05:30",
-    "fill_time": "2026-12-30T09:00:00+00:00",
-    "score": 62,
-    "grade": "B",
-    "mfe": 403.72031250000146,
-    "mae": 294.09999999999854,
-    "flags": [
-      "R1"
-    ]
-  },
+  "balance": 9840.14,
+  "open_trade": null,
   "pending_setup": null,
   "shadow_trades": [],
   "trailing_sims": [],
@@ -143,7 +128,7 @@
   "last_bias_date": "2026-12-30",
   "bias": "DOWN",
   "bias_invalidated": true,
-  "losses_today": 1,
+  "losses_today": 2,
   "last_trade_date": "2026-12-18",
   "limit_msg_date": null,
   "sig_counter": 5113,
