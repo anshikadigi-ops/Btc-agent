@@ -12,7 +12,7 @@
     "score": 70,
     "grade": "B",
     "mfe": 382.37109375,
-    "mae": 40.8984375,
+    "mae": 150.05859375,
     "flags": []
   },
   "pending_setup": null,
