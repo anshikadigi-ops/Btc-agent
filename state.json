@@ -138,13 +138,13 @@
   "pending": null,
   "last_day": "2026-12-31",
   "tips_today": 1,
-  "watch_today": 1,
-  "alerts_today": 3,
+  "watch_today": 2,
+  "alerts_today": 4,
   "zones_today": [
     "BUY_51000"
   ],
-  "last_watch_key": "BUY_49914",
-  "last_watch_time": "2026-12-31T08:05:58.453569+05:30",
+  "last_watch_key": "BUY_48693",
+  "last_watch_time": "2026-12-31T21:41:07.828866+05:30",
   "no_tip_msg_date": "2026-12-23",
   "last_error_time": null,
   "report_from": 0,
